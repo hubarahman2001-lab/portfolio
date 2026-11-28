@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huba Rahman · 2026</title>
+<style>
+/* VOICE: cinematic, proud, a little cosmic: the Canva look, pushed further
+   IDEA: a studio showreel set in a night sky: one glowing planet, orbiting projects
+   PICTURE: the orb with orbiting moons and a starfield, then framed screenshots glowing in their own colour
+   COLOUR and TYPE: night navy #070d1f, gold #e2b46a, signal red #e3243b, magenta-violet glow, teal tags; Anton + Instrument Serif italic accents + Plus Jakarta Sans
+   LAYOUT: tabs (Home, Work, Timeline, About); home = hero, tool marquee, stats, a one-at-a-time showreel; projects open as sheets */
+@font-face{font-family:'Anton';src:url(fonts/anton-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url(fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-style:italic;font-display:swap}
+@font-face{font-family:'Plus Jakarta Sans';src:url(fonts/plus-jakarta-sans-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Plus Jakarta Sans';src:url(fonts/plus-jakarta-sans-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Plus Jakarta Sans';src:url(fonts/plus-jakarta-sans-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Plus Jakarta Sans';src:url(fonts/plus-jakarta-sans-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Plus Jakarta Sans';src:url(fonts/plus-jakarta-sans-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
+:root{--df:'Anton','Futura-CondensedExtraBold',Impact,'Arial Narrow',sans-serif;--sf:'Instrument Serif',Georgia,serif;color-scheme:dark;--bg:#070d1f;--bg2:#0d1530;--panel:rgba(17,26,54,.72);--line:rgba(120,140,210,.18);--ink:#f3f4fb;--mute:#9ba5c6;--soft:#c6cce0;--gold:#e2b46a;--red:#e3243b;--teal:#58d3c8;--vio:#7b5cff;--pink:#f0466e;--mx:50%;--my:30%}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#sky{position:fixed;inset:0;z-index:-2;width:100%;height:100%}
+.aura{position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 75% 25%,rgba(123,92,255,.20),transparent 70%),radial-gradient(35% 30% at 15% 85%,rgba(227,36,59,.13),transparent 70%),radial-gradient(30% 25% at 55% 60%,rgba(240,70,110,.08),transparent 70%);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4%,-3%) rotate(6deg)}}
+.glow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(226,180,106,.07),transparent 60%)}
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.d{font-family:var(--df);text-transform:uppercase;letter-spacing:.004em;line-height:.95;font-weight:400}
+html{font-synthesis:none}
+.acc{font-family:var(--sf);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;font-size:1.12em;line-height:.8;background:linear-gradient(100deg,#f6d7a0 0%,var(--gold) 40%,#c98a3a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.07em}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold);font:700 12px/1.3 'Plus Jakarta Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.eyebrow::before{content:"";width:30px;height:2px;background:linear-gradient(90deg,var(--red),var(--pink));flex:none}
+.out{color:transparent;-webkit-text-stroke:1.5px currentColor}
+/* header */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:20px;padding:16px max(4vw,18px);background:linear-gradient(rgba(7,13,31,.9),rgba(7,13,31,.6));backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.logo{font:400 21px var(--df);letter-spacing:.06em;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe2c4,#f0466e 40%,#5a2ea8 85%);box-shadow:0 0 18px rgba(240,70,110,.6)}
+.logo b{color:var(--gold)}
+.nav{display:flex;gap:4px;margin-left:auto;align-items:center}
+.nav a{position:relative;text-decoration:none;color:var(--mute);font:700 12px 'Plus Jakarta Sans';letter-spacing:.16em;text-transform:uppercase;padding:12px 14px;min-height:44px;display:flex;align-items:center;transition:color .2s}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current=page]{color:var(--ink)}
+.nav a[aria-current=page]::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:2px;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:2px}
+.pill{border:1px solid rgba(226,180,106,.4);border-radius:999px;padding:9px 16px;color:var(--gold);font:700 12px 'Plus Jakarta Sans';letter-spacing:.12em;text-decoration:none;white-space:nowrap;min-height:40px;display:flex;align-items:center;gap:8px;background:rgba(226,180,106,.06)}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+main{max-width:1260px;margin:0 auto;padding:0 max(4vw,18px) 120px}
+.view{display:none}.view.on{display:block}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;min-height:calc(100vh - 150px);padding:36px 0 10px}
+.hero h1{font-size:clamp(58px,8.2vw,116px);margin:24px 0 24px;font-weight:400}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.12s}.hero h1 .ln:nth-child(3)>span{animation-delay:.24s}
+@keyframes up{to{transform:none}}
+.hero h1 .ln{padding-top:.06em}
+.lede{color:var(--soft);font-size:18px;max-width:54ch;margin:0 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;border-radius:8px;padding:14px 22px;min-height:50px;font-weight:700;font-size:14px;letter-spacing:.02em;text-decoration:none;cursor:pointer;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03);backdrop-filter:blur(6px);transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.07)}
+.btn.red{background:linear-gradient(135deg,#ff3b52,#c4122a);border-color:transparent;color:#fff;box-shadow:0 14px 34px -10px rgba(227,36,59,.8),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.red:hover{box-shadow:0 18px 44px -10px rgba(227,36,59,.95),inset 0 1px 0 rgba(255,255,255,.25)}
+.scene{position:relative;aspect-ratio:1/1;max-height:620px;width:100%;transition:transform .4s ease-out}
+.halo{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(240,70,110,.35),rgba(123,92,255,.15) 45%,transparent 70%);filter:blur(30px);animation:breathe 7s ease-in-out infinite}
+.orb{position:absolute;inset:19%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 34% 30%,#fff1de 0,#ffb39a 8%,#f0466e 26%,#b02a8f 46%,#5a2ea8 68%,#21164f 88%);box-shadow:0 0 120px 10px rgba(227,36,59,.35),inset -34px -44px 80px rgba(8,8,40,.6),inset 10px 12px 30px rgba(255,220,200,.25);animation:breathe 7s ease-in-out infinite}
+.orb::before{content:"";position:absolute;inset:-30%;background:conic-gradient(from 0deg,transparent 0 20%,rgba(255,255,255,.14) 30%,transparent 40% 70%,rgba(123,92,255,.25) 80%,transparent 90%);animation:spin 18s linear infinite;mix-blend-mode:screen}
+.orb::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 70% 80%,rgba(88,211,200,.35),transparent 40%)}
+@keyframes breathe{50%{transform:scale(1.035)}}
+.rings{position:absolute;inset:0;width:100%;height:100%;animation:spin 80s linear infinite}
+.moon{position:absolute;inset:6%;border-radius:50%;animation:spin var(--t,14s) linear infinite}
+.moon::after{content:"";position:absolute;left:50%;top:-6px;width:var(--s,12px);height:var(--s,12px);border-radius:50%;background:var(--c);box-shadow:0 0 16px var(--c),0 0 40px var(--c)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ftag{position:absolute;z-index:2;border:1px solid rgba(255,255,255,.14);background:rgba(10,16,36,.66);backdrop-filter:blur(10px);padding:11px 15px;font:700 11px 'Plus Jakarta Sans';letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:float 6s ease-in-out infinite}
+.ftag.a{right:1%;top:15%}.ftag.b{left:3%;bottom:17%;color:var(--teal);animation-delay:-3s}
+@keyframes float{50%{transform:translateY(-10px)}}
+.yr{position:absolute;right:0;bottom:1%;font:400 clamp(60px,8vw,120px)/1 var(--df);color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.2)}
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);margin:28px calc(-1*max(4vw,18px)) 0;padding:18px 0;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mtrack{display:flex;gap:34px;width:max-content;animation:slide 50s linear infinite}
+.mtrack span{font:400 clamp(28px,3vw,42px)/1.1 var(--df);text-transform:uppercase;white-space:nowrap;display:flex;align-items:center;gap:34px}
+.mtrack span:nth-child(odd){color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.4)}
+.mtrack span::after{content:"";width:12px;height:12px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 14px var(--gold)}
+@keyframes slide{to{transform:translateX(-50%)}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:56px 0 70px}
+.stat{position:relative;padding:24px 22px;border-radius:16px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.stat::before{content:"";position:absolute;width:140px;height:140px;right:-40px;top:-50px;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 70%);opacity:.35}
+.stat b{display:block;font:400 clamp(46px,5vw,70px)/1 var(--df);background:linear-gradient(180deg,#fff,#b9c0dc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--mute);font-size:14px}
+.sechead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.sechead h2{font-size:clamp(46px,5.8vw,82px);margin:12px 0 0}
+.arrows{display:flex;gap:10px;align-items:center}
+.ab{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);cursor:pointer;font-size:18px;transition:background .2s,transform .2s}
+.ab:hover{background:var(--red);border-color:var(--red);transform:scale(1.06)}
+/* showreel */
+.show{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:20px;border-radius:26px}
+.show::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(24px,4vw,52px);border-radius:26px;border:1px solid var(--line);background:radial-gradient(70% 90% at 85% 50%,color-mix(in srgb,var(--c) 32%,transparent),transparent 70%),linear-gradient(160deg,rgba(20,30,62,.9),rgba(9,14,32,.95));overflow:hidden;min-height:480px}
+.slide .num{position:absolute;right:28px;bottom:6px;font:400 160px/1 var(--df);color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.07);pointer-events:none}
+.slide h3{font-size:clamp(40px,4.6vw,68px);margin:12px 0 14px}
+.slide p{color:var(--soft);margin:0 0 20px;font-size:17px}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:18px}
+.dots button{width:10px;height:10px;border-radius:999px;border:0;background:rgba(255,255,255,.22);cursor:pointer;padding:0;transition:width .3s,background .3s}
+.dots button[aria-current=true]{width:34px;background:linear-gradient(90deg,var(--red),var(--gold))}
+.dots button::before{content:"";display:block;margin:-17px;width:44px;height:44px}
+/* device frames */
+.frame{position:relative;border-radius:14px;overflow:hidden;background:#0b1230;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.4),0 30px 80px -40px var(--c,#7b5cff)}
+.frame .bar{display:flex;align-items:center;gap:6px;height:28px;padding:0 12px;background:linear-gradient(#1b2446,#141b38);border-bottom:1px solid rgba(255,255,255,.08)}
+.frame .bar i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.frame .bar i:nth-child(2){background:#febc2e}.frame .bar i:nth-child(3){background:#28c840}
+.frame .bar u{margin-left:10px;text-decoration:none;font:500 11px 'Plus Jakarta Sans';color:var(--mute);background:rgba(255,255,255,.06);padding:3px 10px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70%}
+.frame .vp{position:relative;aspect-ratio:16/10;overflow:hidden}
+.frame .vp img,.frame .vp svg.mk{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.tilt{transform:perspective(1400px) rotateY(-9deg) rotateX(4deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.slide:hover .tilt{transform:perspective(1400px) rotateY(-3deg) rotateX(1deg) scale(1.02)}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+.card{position:relative;display:flex;flex-direction:column;text-align:left;padding:0;border:0;background:transparent;cursor:pointer;border-radius:18px;isolation:isolate;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.card::before{content:"";position:absolute;inset:0;border-radius:18px;padding:1px;background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.04) 40%,color-mix(in srgb,var(--c) 70%,transparent));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:2;pointer-events:none}
+.card .in{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(170deg,rgba(22,32,66,.95),rgba(11,17,38,.98));height:100%;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-8px)}
+.card:hover .in{box-shadow:0 34px 70px -30px color-mix(in srgb,var(--c) 80%,transparent)}
+.cv{position:relative;padding:18px 18px 0;background:radial-gradient(90% 100% at 50% 0%,color-mix(in srgb,var(--c) 35%,transparent),transparent 75%)}
+.cv .frame{border-radius:10px 10px 0 0;border-bottom:0;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover .cv .frame{transform:translateY(-4px) scale(1.02)}
+.cv .frame .bar{height:20px}.cv .frame .bar i{width:7px;height:7px}
+.badge{position:absolute;z-index:3;right:26px;top:26px;font:700 10px 'Plus Jakarta Sans';letter-spacing:.16em;padding:6px 9px;border-radius:4px;background:rgba(7,13,31,.78);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14)}
+.cb{padding:18px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1;border-top:1px solid var(--line)}
+.cat{color:var(--gold);font:700 11px 'Plus Jakarta Sans';letter-spacing:.17em;text-transform:uppercase}
+.card h3{font-size:28px;margin:0;line-height:1}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:12px;font-size:13px;color:var(--mute)}
+.dot{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.dot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--s,#9ba5c6);box-shadow:0 0 10px var(--s,transparent)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chip{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;font:700 11px 'Plus Jakarta Sans';letter-spacing:.14em;text-transform:uppercase;color:var(--mute);transition:all .2s}
+.chip:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}
+.chip[aria-pressed=true]{border-color:transparent;color:#fff;background:linear-gradient(135deg,#ff3b52,#a3163a);box-shadow:0 8px 24px -8px rgba(227,36,59,.8)}
+.chip small{opacity:.7;margin-left:6px}
+.search{width:100%;max-width:460px;font-size:16px;padding:15px 18px 15px 46px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(13,21,48,.8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%239ba5c6' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") no-repeat 16px 50%;color:var(--ink)}
+.tag{display:inline-block;font:700 11px 'Plus Jakarta Sans';letter-spacing:.12em;text-transform:uppercase;padding:7px 11px;border:1px solid rgba(88,211,200,.35);color:var(--teal);border-radius:4px;white-space:nowrap;background:rgba(88,211,200,.05)}
+.pagehead{padding:60px 0 10px;position:relative}
+.pagehead h2{font-size:clamp(58px,8.6vw,124px);margin:14px 0 14px}
+.pagehead .ghost{position:absolute;right:0;top:30px;font:400 clamp(90px,16vw,230px)/1 var(--df);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);pointer-events:none;text-transform:uppercase}
+/* timeline */
+.tlw{position:relative}
+.month{position:relative;display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:30px;padding:38px 0;border-top:1px solid var(--line)}
+.month h3{margin:0;font-size:clamp(72px,9vw,126px);color:transparent;-webkit-text-stroke:1.5px var(--gold);position:sticky;top:90px;align-self:start}
+.month h3 small{display:block;-webkit-text-stroke:0;color:var(--mute);font:500 14px/1.5 'Plus Jakarta Sans';text-transform:none;margin-top:10px}
+.month h3 small b{color:var(--ink);font-weight:700}
+.tli{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.tli button{display:flex;gap:14px;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px;cursor:pointer;min-height:68px;transition:transform .2s,border-color .2s,background .2s}
+.tli button:hover{transform:translateX(4px);border-color:color-mix(in srgb,var(--c) 70%,transparent);background:rgba(25,36,74,.8)}
+.tli .th{width:76px;height:52px;border-radius:8px;overflow:hidden;position:relative;flex:none;box-shadow:0 6px 18px -6px var(--c)}
+.tli .th img,.tli .th svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.tli b{display:block;font-size:14.5px;line-height:1.25}.tli span span{color:var(--mute);font-size:12px}
+/* about */
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px}
+.panel{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px;overflow:hidden}
+.panel::before{content:"";position:absolute;width:260px;height:260px;right:-90px;top:-110px;border-radius:50%;background:radial-gradient(circle,rgba(240,70,110,.3),transparent 70%)}
+.panel h3{font-size:40px;margin:0 0 16px;position:relative}
+.panel p{color:var(--soft);margin:0 0 12px;position:relative}
+.panel .tools{margin:0;position:relative}
+.split{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.split .stat b{font-size:52px}
+.foot{color:var(--mute);font-size:13px;margin-top:40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.career{position:relative;display:grid;gap:14px;padding-left:34px}
+.career::before{content:"";position:absolute;left:10px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--red),var(--gold) 40%,rgba(255,255,255,.08))}
+.job{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.job::before{content:"";position:absolute;left:-30px;top:28px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--c,var(--gold));box-shadow:0 0 14px var(--c,var(--gold))}
+.job.now{background:radial-gradient(60% 120% at 100% 0%,rgba(227,36,59,.22),transparent 70%),var(--panel);border-color:rgba(227,36,59,.4)}
+.job header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.job h4{margin:0;font:400 27px/1.05 var(--df);letter-spacing:.01em;text-transform:uppercase}
+.job .when{font:700 11px 'Plus Jakarta Sans';letter-spacing:.14em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.job .org{color:var(--soft);font-weight:500;margin:4px 0 0}
+.job ul{margin:12px 0 0;padding-left:18px;color:var(--mute)}.job li{margin-bottom:4px}
+.job .now-tag{display:inline-block;margin-left:10px;font:700 10px 'Plus Jakarta Sans';letter-spacing:.14em;color:#fff;background:var(--red);padding:4px 8px;border-radius:4px;vertical-align:middle}
+.small-jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.small-jobs .job{padding:16px 18px}.small-jobs .job::before{display:none}.small-jobs h4{font-size:22px}
+.trio{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;margin-top:22px}
+.edu{padding:14px 0;border-top:1px solid var(--line);position:relative}.edu:first-child{border-top:0}
+.edu b{display:block;font:400 24px/1.05 var(--df);text-transform:uppercase}.edu span{color:var(--mute);font-size:14px}
+.lang{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);position:relative}.lang:first-child{border-top:0}
+.lang b{font:400 24px var(--df);text-transform:uppercase}.meter{display:flex;gap:4px}.meter i{width:22px;height:6px;border-radius:3px;background:rgba(255,255,255,.12)}.meter i.on{background:linear-gradient(90deg,var(--red),var(--gold))}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.cert{display:flex;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:transform .2s,border-color .2s}
+.cert:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 70%,transparent)}
+.cert i{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:400 15px var(--df);font-style:normal;color:#fff;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 40%,#0a1124));box-shadow:0 8px 20px -8px var(--c)}
+.cert b{display:block;font-size:14.5px;line-height:1.3}.cert span{color:var(--mute);font-size:12px}
+@media(max-width:900px){.trio{grid-template-columns:1fr}}
+.frame .vp,.th{isolation:isolate}
+video.clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .45s;z-index:3;background:#0b1230}
+video.clip.on{opacity:1}
+/* one colour grade for every cover, lifted on hover */
+.vp>img,.vp>svg.mk,.th>img,.th>svg.mk{filter:saturate(.7) brightness(.78) contrast(1.06);transition:filter .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.vp>img.lite,.th>img.lite{filter:saturate(.6) brightness(.52) contrast(1.15)}
+.vp::after,.th::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--c);mix-blend-mode:color;opacity:.4;transition:opacity .5s}
+.vp::before,.th::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,31,.05) 30%,rgba(7,13,31,.6));transition:opacity .5s}
+.card:hover .vp>img.lite,.slide:hover .vp>img.lite,.tli button:hover .th>img.lite{filter:none}
+.card:hover .vp>img,.card:hover .vp>svg.mk,.slide:hover .vp>img,.slide:hover .vp>svg.mk,.case:hover .vp>img,.case:hover .vp>svg.mk,.tli button:hover .th>img,.tli button:hover .th>svg.mk,.rel button:hover .th>img,.rel button:hover .th>svg.mk{filter:none}
+.card:hover .vp::after,.card:hover .vp::before,.slide:hover .vp::after,.slide:hover .vp::before,.case:hover .vp::after,.case:hover .vp::before,.tli button:hover .th::after,.tli button:hover .th::before,.rel button:hover .th::after,.rel button:hover .th::before{opacity:0}
+.card:hover .vp>img,.card:hover .vp>svg.mk{transform:scale(1.04)}
+.stage .vp>img,.stage .vp>svg.mk{filter:none}.stage .vp::after,.stage .vp::before{display:none}
+.livetag{position:absolute;left:10px;bottom:10px;z-index:4;display:flex;align-items:center;gap:7px;transition:opacity .3s;font:700 10px 'Plus Jakarta Sans';letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:rgba(7,13,31,.75);backdrop-filter:blur(6px);color:var(--teal);border:1px solid rgba(88,211,200,.35)}
+.imp{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;font-weight:600;color:var(--gold);line-height:1.4;margin-top:2px}
+.imp::before{content:"↗";flex:none;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:12px;background:rgba(226,180,106,.14);color:var(--gold)}
+.imp.big{font-size:15px;margin:-6px 0 18px}
+.impf{background:linear-gradient(135deg,rgba(226,180,106,.14),rgba(226,180,106,.03));border-color:rgba(226,180,106,.35)!important}
+.impf span{display:block;font-weight:600;color:var(--gold);margin-top:4px;line-height:1.4}
+.cases{display:grid;gap:20px}
+.case{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center;text-align:left;padding:clamp(20px,3vw,36px);border-radius:24px;border:1px solid var(--line);background:radial-gradient(60% 100% at 0% 50%,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%),linear-gradient(160deg,rgba(20,30,62,.9),rgba(9,14,32,.95));cursor:pointer;overflow:hidden;transition:transform .35s,border-color .35s}
+.case:nth-child(even){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.case:nth-child(even) .cimg{order:2}
+.case:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--c) 60%,transparent)}
+.cnum{position:absolute;right:22px;top:-10px;font:400 150px/1 var(--df);color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.07);pointer-events:none}
+.case h3{font-size:clamp(40px,4.4vw,64px);margin:10px 0 10px}.case p{color:var(--soft);margin:0 0 18px;font-size:17px}
+.cstats{display:flex;gap:10px;flex-wrap:wrap}
+.cstats span{flex:1 1 90px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--mute);font-size:12px;background:rgba(255,255,255,.03)}
+.cstats b{display:block;font:400 30px/1.05 var(--df);color:var(--ink);white-space:nowrap}
+.cstats.big b{font-size:40px}
+.more{display:inline-block;margin-top:18px;font-weight:700;color:var(--gold)}
+.cbody{padding:30px clamp(20px,4vw,44px) 40px}
+.cbody h2{font-size:clamp(46px,6vw,80px);margin:12px 0 10px}.cbody .sum{font-size:18px;color:var(--soft);margin:0 0 20px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.step{position:relative;border:1px solid var(--line);border-radius:16px;padding:22px 20px;background:rgba(255,255,255,.025);overflow:hidden}
+.step:nth-child(3){background:radial-gradient(80% 80% at 100% 0%,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%),rgba(255,255,255,.025);border-color:color-mix(in srgb,var(--c) 45%,transparent)}
+.sn{position:absolute;right:14px;top:6px;font:400 56px/1 var(--df);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.14)}
+.step h3{font-size:30px;margin:0 0 12px}.step ul{margin:0;padding-left:18px;color:var(--soft)}.step li{margin-bottom:8px}
+.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px}
+.rel button{display:flex;gap:12px;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;min-height:60px}
+.rel .th{width:68px;height:46px;border-radius:7px;overflow:hidden;position:relative;flex:none}.rel .th img,.rel .th svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.rel b{display:block;font-size:14px;line-height:1.25}.rel span span{color:var(--mute);font-size:12px}
+.hello{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:34px;align-items:center}
+.hello .eyebrow,.hello h2,.hello .lede{grid-column:2}.hello .me{grid-row:1/span 3}
+.me{position:relative;width:clamp(130px,16vw,200px);aspect-ratio:1}
+.me img{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid rgba(7,13,31,.9);transition:transform .4s cubic-bezier(.2,.7,.2,1)}.me:hover img{transform:scale(1.05) rotate(-3deg)}
+.me i{position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(var(--red),var(--gold),var(--vio),var(--pink),var(--red));animation:spin 8s linear infinite;filter:blur(.5px)}
+.me::after{content:"";position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,rgba(240,70,110,.35),transparent 70%);z-index:-1}
+@media(max-width:900px){.case,.case:nth-child(even){grid-template-columns:1fr}.case:nth-child(even) .cimg{order:0}.steps{grid-template-columns:1fr}}
+@media(max-width:640px){.hello{grid-template-columns:1fr}.hello .eyebrow,.hello h2,.hello .lede,.hello .me{grid-column:1;grid-row:auto}.me{margin-bottom:18px}}
+.livetag i{width:0;height:0;border-left:7px solid var(--teal);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.livetag .t{display:none}.stage .livetag .h{display:none}.stage .livetag .t{display:inline}
+.card:hover .livetag,.slide:hover .livetag{opacity:0}
+@media(hover:none){.livetag .h{display:none}.livetag .t{display:inline}}
+.stream{margin-bottom:18px}.stream h4{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:700 12px 'Plus Jakarta Sans';letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.stream h4 span{color:var(--mute);font-weight:600;letter-spacing:0}
+.stream h4::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.month h3 small .nt{color:var(--mute);font-size:13px}
+.grid{grid-auto-flow:dense}
+@media(min-width:1000px){.card.wide{grid-column:span 2}.card.wide .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.card.wide .cv{padding:22px 0 22px 22px;display:flex;align-items:center;background:radial-gradient(90% 100% at 0% 50%,color-mix(in srgb,var(--c) 38%,transparent),transparent 75%)}.card.wide .cv .frame{border-radius:10px;border-bottom:1px solid rgba(255,255,255,.14);width:100%}.card.wide .cb{border-top:0;justify-content:center;padding:26px 28px}.card.wide h3{font-size:38px}.card.wide .badge{right:auto;left:34px;top:34px}}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;gap:18px;align-items:baseline;padding:22px 4px;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq .qn{flex:none;font:700 12px 'Plus Jakarta Sans';letter-spacing:.12em;color:var(--gold);width:26px}
+.faq .qt{flex:1;font-weight:600;font-size:18px;line-height:1.35;transition:color .2s}
+.faq summary::after{content:"";flex:none;align-self:center;width:12px;height:12px;background:linear-gradient(var(--mute),var(--mute)) center/12px 1.5px no-repeat,linear-gradient(var(--mute),var(--mute)) center/1.5px 12px no-repeat;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:hover .qt,.faq details[open] .qt{color:var(--gold)}
+.faq p{margin:-6px 0 24px 48px;color:var(--soft);max-width:68ch}
+.contact{position:relative;margin-top:70px;padding:clamp(28px,5vw,60px);border-radius:26px;border:1px solid rgba(227,36,59,.35);background:radial-gradient(60% 120% at 100% 0%,rgba(227,36,59,.28),transparent 70%),radial-gradient(50% 100% at 0% 100%,rgba(123,92,255,.22),transparent 70%),var(--panel);overflow:hidden;scroll-margin-top:90px}
+.contact h2{font-size:clamp(58px,8vw,110px);margin:12px 0 10px}
+.mail{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.addr{font:400 clamp(26px,4vw,44px)/1.1 var(--df);letter-spacing:.01em;text-decoration:none;color:var(--ink);border-bottom:2px solid var(--gold);overflow-wrap:anywhere}
+.askbtn{position:fixed;right:20px;bottom:20px;z-index:45;display:flex;align-items:center;gap:10px;padding:10px 18px 10px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(13,21,48,.92);backdrop-filter:blur(12px);cursor:pointer;font-weight:700;font-size:14px;box-shadow:0 18px 40px -12px rgba(240,70,110,.6);min-height:52px}
+.ao{flex:none;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe2c4,#f0466e 40%,#5a2ea8 85%);box-shadow:0 0 16px rgba(240,70,110,.7);animation:breathe 4s ease-in-out infinite}
+.ask{position:fixed;right:20px;bottom:86px;z-index:46;width:min(400px,calc(100vw - 24px));height:min(580px,calc(100vh - 120px));display:flex;flex-direction:column;border-radius:22px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(170deg,rgba(20,30,64,.98),rgba(9,14,34,.98));box-shadow:0 40px 100px rgba(0,0,0,.6);overflow:hidden;animation:pop .3s ease}
+.ask[hidden]{display:none}
+.ask header{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;border-bottom:1px solid var(--line)}
+.ask header div{flex:1}.ask header b{display:block}.ask header small{color:var(--mute);font-size:12px}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:11px 14px;border-radius:16px;font-size:14.5px;line-height:1.5;white-space:pre-wrap}
+.m.bot{background:rgba(255,255,255,.06);border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.m.me{background:linear-gradient(135deg,#ff3b52,#a3163a);align-self:flex-end;border-bottom-right-radius:4px}
+.m .go{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;white-space:normal}
+.m .go button,.sugg button{border:1px solid rgba(226,180,106,.4);background:rgba(226,180,106,.08);color:var(--gold);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:600;cursor:pointer;min-height:36px}
+.sugg{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px}
+.ask form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.ask input{flex:1;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(7,13,31,.7);color:var(--ink)}
+.ask form .btn{min-height:46px;padding:0 16px}
+.dots3{display:inline-flex;gap:4px}.dots3 i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:pulse 1s infinite}.dots3 i:nth-child(2){animation-delay:.2s}.dots3 i:nth-child(3){animation-delay:.4s}
+.tour{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:47;width:min(460px,calc(100vw - 24px));padding:20px 22px;border-radius:18px;border:1px solid rgba(226,180,106,.45);background:linear-gradient(170deg,rgba(24,34,70,.98),rgba(10,16,38,.98));box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pop .3s ease}
+.tour[hidden]{display:none}
+.tstep{color:var(--gold);font:700 11px 'Plus Jakarta Sans';letter-spacing:.16em;text-transform:uppercase}
+.tour h4{margin:6px 0 6px;font:400 30px/1 var(--df);text-transform:uppercase}.tour p{margin:0 0 14px;color:var(--soft)}
+.tb{display:flex;gap:8px;align-items:center}.tb .ic{margin-left:auto}
+.lit{position:relative;z-index:5;outline:2px solid var(--gold);outline-offset:8px;border-radius:18px;box-shadow:0 0 0 9999px rgba(3,6,16,.55);transition:box-shadow .3s}
+@media(max-width:640px){.askbtn{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 66px);right:12px;padding:8px}.askbtn .al{display:none}.ask{right:12px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 128px);height:min(520px,calc(100vh - 200px))}.tour{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 70px)}}
+.card.poster .in{min-height:480px;justify-content:flex-end}
+.card.poster .vp{position:absolute;inset:0;overflow:hidden}
+.card.poster .vp>img,.card.poster .vp video.clip{object-position:center}
+.card.poster .vp::before{background:linear-gradient(180deg,rgba(7,13,31,0) 25%,rgba(7,13,31,.75) 60%,rgba(7,13,31,.97));z-index:2}
+.card.poster:hover .vp::before{opacity:.75}
+.card.poster .cb{position:relative;z-index:4;border-top:0;background:none;padding-top:120px;flex:0 0 auto}
+.card.poster .badge{right:16px;top:16px}.card.poster .livetag{top:16px;bottom:auto;left:16px}
+.card.stat .in{background:radial-gradient(90% 70% at 100% 0%,color-mix(in srgb,var(--c) 45%,transparent),transparent 70%),linear-gradient(170deg,rgba(22,32,66,.95),rgba(11,17,38,.98))}
+.card.stat .big{display:block;padding:30px 24px 6px}
+.card.stat .big b{display:block;font:400 clamp(72px,8vw,108px)/.9 var(--df);background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--c) 55%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card.stat .big span{display:block;margin-top:8px;color:var(--gold);font-weight:700;font-size:14px}
+.card.stat .cb{border-top:0;padding-top:10px}.card.stat h3{color:var(--ink)}
+.ghostc{position:absolute;right:16px;top:12px;font:400 40px/1 var(--df);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.18)}
+.card.mini .in{background:linear-gradient(170deg,rgba(18,27,56,.9),rgba(11,17,38,.96))}
+.card.mini .mrow{display:flex;align-items:center;justify-content:space-between;padding:20px 22px 0}
+.card.mini .th{position:relative;width:84px;height:56px;border-radius:10px;overflow:hidden;box-shadow:0 10px 24px -10px var(--c);display:block}
+.card.mini .th img,.card.mini .th svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card.mini .badge{position:static}
+.card.mini .cb{border-top:0}
+.card.mini h3{font-size:25px}
+.card.mini:hover .th::after,.card.mini:hover .th::before{opacity:0}.card.mini:hover .th>svg.mk,.card.mini:hover .th>img{filter:none}
+.faqwrap{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:clamp(24px,5vw,70px);align-items:start}
+.faqside{position:sticky;top:100px}
+.ao.face{background:url(images/huba-avatar.jpg) center/cover;box-shadow:0 0 0 2px rgba(226,180,106,.8),0 0 16px rgba(240,70,110,.6);animation:none}
+@media(max-width:900px){.faqwrap{grid-template-columns:1fr}.faqside{position:static}.faq p{margin-left:0}}
+/* sheet */
+.veil{position:fixed;inset:0;z-index:50;background:rgba(3,6,16,.8);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
+.veil.on{display:flex}
+.sheet{width:min(1040px,100%);max-height:calc(100vh - 40px);overflow-y:auto;background:linear-gradient(170deg,#121b3a,#0a1027);border:1px solid rgba(255,255,255,.12);border-radius:24px;box-shadow:0 60px 140px rgba(0,0,0,.7);animation:pop .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.98)}}
+.stage{position:relative;padding:clamp(22px,4vw,46px) clamp(18px,6vw,80px) 0;background:radial-gradient(70% 100% at 50% 0%,color-mix(in srgb,var(--c) 45%,transparent),transparent 75%);border-bottom:1px solid var(--line)}
+.stage .frame{border-radius:14px 14px 0 0;border-bottom:0;max-width:780px;margin:0 auto}
+.sbar{position:absolute;z-index:3;top:14px;right:14px;display:flex;gap:8px}
+.ic{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(7,13,31,.75);backdrop-filter:blur(6px);cursor:pointer;font-size:18px;display:grid;place-items:center;text-decoration:none;transition:background .2s}
+.ic:hover{background:var(--red)}
+.sbody{padding:30px clamp(20px,4vw,44px) 36px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:34px}
+.sbody h2{font-size:clamp(42px,5.4vw,70px);margin:12px 0 14px}
+.sbody .sum{font-size:18px;color:var(--soft);margin:0 0 18px}
+.sbody ul{margin:0;padding:0;list-style:none}
+.sbody li{position:relative;padding:11px 0 11px 28px;border-top:1px solid var(--line)}
+.sbody li::before{content:"";position:absolute;left:4px;top:20px;width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--red),var(--gold))}
+.facts{display:grid;gap:12px;align-content:start}
+.fact{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:rgba(255,255,255,.02)}
+.fact small{display:block;color:var(--mute);font:700 10px 'Plus Jakarta Sans';letter-spacing:.16em;text-transform:uppercase}
+.fact b{font:400 28px/1.1 var(--df);text-transform:uppercase}
+.up{font-size:13px;color:var(--mute)}
+/* builds-by-area chart (Apache ECharts) and layered wave dividers (Haikei-style SVG) */
+.chartwrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(22px,3vw,36px);border-radius:24px;border:1px solid var(--line);background:radial-gradient(60% 100% at 100% 50%,rgba(123,92,255,.18),transparent 70%),var(--panel);margin-bottom:70px}
+.chartwrap h2{font-size:clamp(40px,4.6vw,64px);margin:12px 0 12px}.chartwrap p{color:var(--soft);margin:0}
+.chartbox{position:relative;height:clamp(300px,34vw,400px)}
+.chartbox>div{position:absolute;inset:0}
+.chartfall{display:grid;gap:9px;align-content:center;height:100%}
+.chartfall div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:13px;color:var(--soft)}
+.chartfall i{height:14px;border-radius:7px;background:var(--c)}.chartfall b{text-align:right}
+.wave{display:block;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent);width:calc(100% + 2*max(4vw,18px));margin:10px calc(-1*max(4vw,18px)) 0;height:clamp(60px,9vw,120px);pointer-events:none}
+@media(max-width:900px){.chartwrap{grid-template-columns:1fr}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0;padding-top:24px}.scene{max-width:420px;margin:0 auto;order:-1}.two,.sbody,.slide{grid-template-columns:1fr}.slide{min-height:0}.slide>div:last-of-type{order:-1}.tilt{transform:none}.month{grid-template-columns:1fr;gap:14px}.month h3{position:static}.stats,.split{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+ .top{padding:12px 16px;backdrop-filter:none;background:rgba(7,13,31,.96)}.pill{display:none}.scene{max-width:310px}
+ .nav{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));margin:0;justify-content:space-between;background:rgba(13,21,48,.95);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+ .nav a{flex:1;justify-content:center;padding:12px 4px;font-size:11px;letter-spacing:.08em;border-radius:999px}
+ .nav a[aria-current=page]{background:linear-gradient(135deg,#ff3b52,#a3163a);color:#fff}.nav a[aria-current=page]::after{display:none}
+ .ftag{font-size:9px;padding:7px 9px}.slide .num{font-size:110px}
+ .grid{grid-template-columns:1fr}
+ .veil{padding:0;align-items:flex-end}.sheet{border-radius:22px 22px 0 0;max-height:94vh}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero h1 .ln>span{transform:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas><div class="aura"></div><div class="glow"></div><div class="grain"></div>
+<header class="top">
+  <a class="logo" href="#home"><i></i><span>HUBA<b>.</b> RAHMAN</span></a>
+  <nav class="nav" aria-label="Sections"><a href="#home">Home</a><a href="#work">Work</a><a href="#timeline">Timeline</a><a href="#about">About</a></nav>
+  <a class="pill" href="#contact">Contact ↗</a>
+</header>
+
+<main>
+<section class="view" id="v-home">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Application &amp; Infrastructure Advisor · Dubai</div>
+      <h1 class="d"><span class="ln"><span>Things I've</span></span><span class="ln"><span><em class="acc">designed</em> &amp;</span></span><span class="ln"><span>built</span></span></h1>
+      <p class="lede">A 2026 portfolio of digital experiences, automations, learning games, dashboards, apps and experiments.</p>
+      <div class="btns"><a class="btn red" href="#work">Explore the work ↓</a><a class="btn" href="#timeline">Jump to timeline ↗</a><a class="btn" href="cv/Huba_Rahman_CV.pdf" target="_blank" rel="noopener">CV ↓</a><a class="btn" href="https://www.linkedin.com/in/huba-rahman-070424189/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+    </div>
+    <div class="scene" id="scene" aria-hidden="true">
+      <div class="halo"></div>
+      <svg class="rings" viewBox="0 0 400 400"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#f0466e" stop-opacity=".6"/><stop offset="1" stop-color="#7b5cff" stop-opacity=".1"/></linearGradient></defs><ellipse cx="200" cy="200" rx="192" ry="118" fill="none" stroke="url(#rg)" stroke-width="1.2" transform="rotate(-20 200 200)"/><ellipse cx="200" cy="200" rx="178" ry="178" fill="none" stroke="rgba(255,255,255,.07)" stroke-dasharray="2 6"/><ellipse cx="200" cy="200" rx="148" ry="192" fill="none" stroke="rgba(123,92,255,.32)" transform="rotate(30 200 200)"/></svg>
+      <div class="orb"></div>
+      <div class="moon" style="--t:16s;--c:#e2b46a;--s:12px"></div>
+      <div class="moon" style="--t:24s;--c:#58d3c8;--s:8px;inset:12%;animation-direction:reverse"></div>
+      <div class="moon" style="--t:34s;--c:#f0466e;--s:6px;inset:1%"></div>
+      <div class="ftag a">Design + Systems + Play</div>
+      <div class="ftag b">Digital experience / In motion</div>
+      <div class="yr">2026</div>
+    </div>
+  </div>
+  <div class="marq" aria-hidden="true"><div class="mtrack" id="marq"></div></div>
+  <div class="stats rv" id="stats"></div>
+  <section class="chartwrap rv" aria-labelledby="mixh"><div><div class="eyebrow">By the numbers</div><h2 class="d" id="mixh">What I <em class="acc">build</em></h2><p>Every project in this portfolio, counted by area. Tap a bar to see that area's work.</p></div><div class="chartbox" id="mix"></div></section>
+  <svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C150 30 300 100 450 72 S750 20 900 58 S1100 96 1200 60 V120 H0Z" fill="rgba(123,92,255,.10)"/><path d="M0 86 C200 56 340 112 520 90 S820 50 980 80 S1140 104 1200 86 V120 H0Z" fill="rgba(240,70,110,.10)"/><path d="M0 102 C180 86 360 118 560 104 S880 82 1040 100 S1160 112 1200 104 V120 H0Z" fill="rgba(226,180,106,.10)"/></svg>
+  <div class="sechead rv"><div><div class="eyebrow">Featured · Showreel</div><h2 class="d">Selected <em class="acc">work</em></h2></div><div class="arrows"><button class="ab" id="prev" aria-label="Previous">←</button><button class="ab" id="next" aria-label="Next">→</button></div></div>
+  <div class="show rv" id="show"></div>
+  <div class="dots" id="dots"></div>
+  <svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C150 30 300 100 450 72 S750 20 900 58 S1100 96 1200 60 V120 H0Z" fill="rgba(123,92,255,.10)"/><path d="M0 86 C200 56 340 112 520 90 S820 50 980 80 S1140 104 1200 86 V120 H0Z" fill="rgba(240,70,110,.10)"/><path d="M0 102 C180 86 360 118 560 104 S880 82 1040 100 S1160 112 1200 104 V120 H0Z" fill="rgba(226,180,106,.10)"/></svg>
+  <div class="sechead rv" style="margin-top:40px"><div><div class="eyebrow">Deep dives</div><h2 class="d">Case <em class="acc">studies</em></h2></div></div>
+  <div class="cases" id="cases"></div>
+</section>
+
+<section class="view" id="v-work">
+  <div class="pagehead"><span class="ghost">Work</span><div class="eyebrow">All projects</div><h2 class="d">The <em class="acc">work</em></h2></div>
+  <input class="search" id="q" type="search" placeholder="Search a project or tool, like Power BI or VR" aria-label="Search projects">
+  <div class="tools" id="chips"></div>
+  <div class="grid" id="grid"></div>
+  <p class="lede" id="empty" hidden>Nothing matches that yet.</p>
+</section>
+
+<section class="view" id="v-timeline">
+  <div class="pagehead"><span class="ghost">2021–26</span><div class="eyebrow">Role by role</div><h2 class="d">The <em class="acc">journey</em></h2><p class="lede">From a salary calculator in my first HR internship in 2021 to VR games in 2026, role by role.</p></div>
+  <div id="tl" class="tlw"></div>
+</section>
+
+<section class="view" id="v-about">
+  <div class="pagehead hello"><span class="ghost">Hello</span><div class="me"><img src="images/huba-avatar.jpg" alt="Illustrated portrait of Huba Rahman"><i></i></div><div class="eyebrow">About</div><h2 class="d">Hi, I'm <em class="acc">Huba</em></h2><p class="lede">Application &amp; Infrastructure Advisor in Dubai. An HR professional and MBA graduate in Systems and HR, with 3+ years across HR operations, digital learning systems and data analytics.</p></div>
+  <div class="two">
+    <div class="panel"><h3 class="d">What I do</h3>
+      <p>I look after the digital learning platforms for a global workforce: designing and running them, analysing how people use them, and automating the work around them.</p>
+      <p>Before that I worked in talent acquisition and HR operations, from screening and interviews to onboarding and UAE visa coordination. That's why so much of what I build is about people: learning games, onboarding trackers and tools that make support faster.</p>
+      <p class="btns" style="margin:18px 0 0"><a class="btn red" href="cv/Huba_Rahman_CV.pdf" target="_blank" rel="noopener">Download CV ↓</a><a class="btn" href="#contact">Contact ↓</a><a class="btn" href="https://www.linkedin.com/in/huba-rahman-070424189/" target="_blank" rel="noopener">LinkedIn ↗</a></p>
+    </div>
+    <div class="panel"><h3 class="d">Toolkit</h3><div class="tools" id="toolkit"></div></div>
+  </div>
+  <div class="split" id="split"></div>
+  <div class="sechead rv" style="margin-top:70px"><div><div class="eyebrow">Experience</div><h2 class="d">The <em class="acc">career</em> so far</h2></div></div>
+  <div class="career" id="career"></div>
+  <div class="trio">
+    <div class="panel rv"><h3 class="d">Education</h3><div id="edu"></div></div>
+    <div class="panel rv"><h3 class="d">Languages</h3><div id="lang"></div></div>
+  </div>
+  <div class="sechead rv" style="margin-top:70px"><div><div class="eyebrow">Certifications</div><h2 class="d"><span id="ccount"></span> <em class="acc">certified</em></h2></div></div>
+  <div class="certs" id="certs"></div>
+  <div class="sechead rv" id="faq" style="margin-top:70px"><div><div class="eyebrow">Questions</div><h2 class="d">Good to <em class="acc">know</em></h2></div></div>
+  <div class="faqwrap"><aside class="faqside rv"><p class="lede" style="margin:0 0 18px">Quick answers to what people usually ask. Can't find yours?</p><div class="btns"><button class="btn red" type="button" id="faqask">Ask the guide</button><a class="btn" href="#contact">Email me</a></div></aside><div class="faq" id="faqlist"></div></div>
+  <section class="contact rv" id="contact"><div class="eyebrow">Contact</div><h2 class="d">Let's <em class="acc">talk</em></h2><p class="lede">Email me, or connect with me on LinkedIn.</p>
+   <div class="mail"><a class="addr" href="mailto:hubarahman2001@gmail.com">hubarahman2001@gmail.com</a><button class="btn red" id="copymail" type="button">Copy email</button><a class="btn" href="https://www.linkedin.com/in/huba-rahman-070424189/" target="_blank" rel="noopener">LinkedIn ↗</a></div><p class="up" id="copied" aria-live="polite"></p></section>
+  <p class="foot"><span>Screenshots taken from my live builds</span><span>Last updated 28 November 2026</span></p>
+</section>
+</main>
+
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="s-title"><article class="sheet" id="sheet"></article></div>
+<button class="askbtn" id="askbtn" type="button" aria-expanded="false" aria-controls="ask"><span class="ao face"></span><span class="al">Ask about my work</span></button>
+<section class="ask" id="ask" aria-label="Portfolio guide" hidden>
+ <header><span class="ao face"></span><div><b>Portfolio guide</b><small id="askmode">Answers come from this portfolio</small></div><button class="ic" id="askx" type="button" aria-label="Close guide">✕</button></header>
+ <div class="msgs" id="msgs" aria-live="polite"></div>
+ <div class="sugg" id="sugg"></div>
+ <form id="askf"><input id="askq" type="text" autocomplete="off" placeholder="Ask anything, like 'show me the games'" aria-label="Your question"><button class="btn red" type="submit" aria-label="Send">↑</button></form>
+</section>
+<div class="tour" id="tour" hidden role="dialog" aria-live="polite"><div class="tstep" id="tstep"></div><h4 id="ttitle"></h4><p id="ttext"></p><div class="tb"><button class="btn" id="tback" type="button">Back</button><button class="btn red" id="tnext" type="button">Next</button><button class="ic" id="tx" type="button" aria-label="End tour">✕</button></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+<script>
+{
+const CATS={pilot:['New LMS pilot','NP','#7a7fd6'],mlz:['LMS','LM','#e3243b'],apps:['Power Apps','PA','#7b5cff'],ops:['Productivity & archive','OP','#2bb3c4'],games:['Learning games','LG','#f0466e'],collab:['Challenges','CC','#e2b46a'],personal:['Personal builds','PB','#21c3a0'],early:['Earlier roles','ER','#d16ba5']};
+const SHOTS=new Set(['hr-millionaire','voice-runner','Jul–Aug 2026','memory-book','box-stacking','privacy-vr','hand-games','hg-rps','hg-tidy','hg-puzzle','hg-tennis','hg-fruit','privacy-escape','gym-coach']);
+const MK={'pilot-leaderboard':'dash','pilot-powerbi':'dash','pilot-pipeline':'flow','pilot-flows':'flow','pilot-email':'mail','linkedin-hub':'app','mlz-recon':'sheet','governance':'dash','course-revision':'app','course-list':'app','faq':'faq','one-app':'app','de-intake':'app','rollout':'app','mailbox':'mail','actuals':'cal','sapjam':'archive','dangerous-goods':'game','counter-intel':'game','datawings':'dash','ai-coach':'chat','guess-who':'faces','seasonal-cards':'card','apparel-recruit':'sheet','apparel-buddy':'faces','apparel-visa':'flow','gaotek-reports':'dash','gaotek-records':'sheet','gaotek-audit':'archive','aavtr-reports':'dash','aavtr-newjoiner':'app','aavtr-sourcing':'faces','salary-calc':'calc','phish-guard':'mail','spot-phish':'mail','aisle-run':'game','dead-ward':'game','last-refuge':'game','study-hub':'faq','reel-maker':'app'};
+const GH='https://hubarahman2001-lab.github.io/';
+const CLIPS=new Set(['hg-fruit','hg-tennis','hg-puzzle','2026','hg-rps','voice-runner','hr-millionaire','privacy-escape','privacy-vr']);
+const CLIPOF={'hand-games':'hg-fruit'};
+const LITE=new Set(['watch-tracker','memory-book']);
+const IMPACT={'privacy-vr':'Runs on Meta Quest and as a SCORM course in an LMS','privacy-escape':'A mandatory course turned into a game: 30+ question pool, no repeats','hr-millionaire':'15 questions, 3 lifelines and 7 original music tracks','pilot-leaderboard':'1,024 participants ranked; top 100 earned reward vouchers','hand-games':'5 games you play with nothing but a webcam','hg-fruit':'3 modes, including 2-player split screen','hg-tennis':'Play a friend or the computer, hands only','hg-puzzle':'Turns any photo into a 6–24 piece puzzle','hg-tidy':'3 difficulty levels of memory play','hg-rps':'A computer opponent that learns your habits','box-stacking':'Built at my boss\'s request','voice-runner':'Played entirely by voice: "jump" and "duck"','gym-coach':'Camera rep counting and next-weight suggestions','watch-tracker':'6 media types, with lookups from 3 free databases','memory-book':'100% on-device: no uploads, ever','pilot-powerbi':'One view of a 1,055-user pilot across 4 pillars','pilot-pipeline':'4 weeks of survey data merged into one model','pilot-flows':'Points, surveys and screenshot checks automated for 1,055 users','pilot-email':'Branded replies with built-in loop protection','linkedin-hub':'Cut a 30–60 minute manual import to a few clicks','mlz-recon':'Courses and staff matched across two systems','governance':'A 170,000-row report turned into one clear view','course-revision':'Flags every course due for its 12-month review','one-app':'4 apps → 1, with role-based access','mailbox':'Live report refreshed every 5 minutes','actuals':'Designed to scale to 25+ people','sapjam':'384 pages · 124,160 files · ~33 GB preserved','counter-intel':'3 learning formats in one game','datawings':'All 7 challenge datasets used','apparel-recruit':'20% faster recruitment data retrieval','apparel-buddy':'Every new joiner paired with a buddy','apparel-visa':'Offer to first day, without loose ends','gaotek-reports':'5 HR reports every week','gaotek-records':'500+ employee records managed','gaotek-audit':'100% audit compliance','aavtr-reports':'Headcount, attendance and onboarding in one place','aavtr-newjoiner':'50+ new hires tracked every quarter','aavtr-sourcing':'70+ qualified candidates sourced a week','salary-calc':'Pay worked out from time and days worked','phish-guard':'14 messages across Beginner and Advanced, plus a timer mode','spot-phish':'Every message explains its clue: domain, deadline or attachment','study-hub':'5 textbooks · 172 chapters · 456 pages','reel-maker':'Up to 14 clips cut into a 12, 20 or 30 second reel','dead-ward':'Four objectives, one dark hospital, sound-led horror'};
+const CASES=[
+ {id:'case-pilot',n:'01',title:'New LMS pilot',sub:'Running a 1,055-person pilot with no premium tools',c:'#7a7fd6',img:'pilot-leaderboard',
+  problem:['A 4-week pilot of a new learning platform for 1,055 people needed points, rewards, surveys and reporting.','There were no premium connectors, no IT-managed environment and sharing was restricted.'],
+  built:['A points and leaderboard system in Power Automate and Excel, with AI Builder checking screenshot submissions','The Pilot Journey leaderboard, hosted on GitHub Pages with semi-automated JSON updates','A survey sync flow and a W1–W4 Power Query pipeline','Two Power BI dashboards built on Adoption, Capability, Experience and Perceived Value','A branded support auto-reply with loop protection'],
+  result:['1,024 participants ranked in learning miles; the top 100 earned reward vouchers','Leaders saw the whole pilot in one dashboard','Flagged that future pilots need an IT-managed environment'],
+  stats:[['1,055','users'],['5+','flows'],['2','dashboards']],rel:['pilot-leaderboard','pilot-powerbi','pilot-pipeline','pilot-flows','pilot-email']},
+ {id:'case-privacy',n:'02',title:'Data Privacy, gamified',sub:'From a boring quiz to an escape room you can walk through in VR',c:'#f0466e',img:'privacy-vr',
+  problem:['The Data Privacy course is mandatory for every staff member, at every grade and in every job.','It already had a standard quiz, and quizzes are easy to click through without learning.'],
+  built:['An escape room set on my real commute: car park, reception, ID gates, lift and desk','Hand gestures and voice controls, or a mouse','A sourced question bank built only from the organisation\'s official privacy material, with levels, a boss round, bonus and danger questions','A full 3D version for Meta Quest, exported as a SCORM package'],
+  result:['A real game instead of another quiz, with nothing invented','Live on GitHub Pages and running as a SCORM course activity in an LMS','Less hand-holding: players work things out for themselves'],
+  stats:[['2','versions'],['30+','questions'],['VR','ready']],rel:['privacy-escape','privacy-vr','voice-runner']},
+ {id:'case-oneapp',n:'03',title:'LMS One App',sub:'Four Power Apps becoming one, role by role',c:'#7b5cff',img:'one-app',
+  problem:['One course process was spread across four separate Power Apps: request intake, rollouts, course governance and the business intake form.','Sharing is capped at 20 people, and the work had to be done without IT.'],
+  built:['One app that follows the real process: request → course creation → course code → rollout','Role-based access: everyone sees the intake form, admins see everything','Safe write-back that only changes status and partner assignment','Versioned course updates (C-2001, ver1, ver2) instead of a separate list','Automations designed and ready: course codes, requester emails and yearly reviews'],
+  result:['One place for the whole course journey instead of four','Automations ready to switch on when approved','Works on any device, built for laptops and big monitors'],
+  stats:[['4 → 1','apps'],['20','user limit'],['No','IT needed']],rel:['one-app','de-intake','rollout','2026']}];
+const P=[
+['privacy-vr','games','Data Privacy Escape Room VR','2026','Live','The Data Privacy escape room rebuilt in 3D for Meta Quest, and packaged for an LMS.',['Walk the route from the car park to the server room with your own hands, in a headset','Find and fix every privacy risk, collect the four-digit all-clear code and lock down the office in 15 minutes','Works on a Meta Quest or on a normal screen, with a seated mode and a comfort mode','Exported as SCORM and uploaded to an LMS as a real course activity'],['WebXR','3D','SCORM','GitHub Pages'],GH+'Data-privacy-escape-room-3D-VR-vr/'],
+['privacy-escape','games','Data Privacy Escape Room','2026','Live','The mandatory Data Privacy course turned into an escape room you play with your hands and voice.',['Story: it\'s 7:45 pm, you came back for your charger, and a visitor badge has gone missing','Rooms follow my real commute: car park, escalator, reception, ID gates, lift, office door, desk','Hand gestures: pinch to grab, point to move, open palm to stop, fist to lock','Voice read-aloud and voice commands, or play with a mouse','Built only from the organisation\'s official privacy material, with a sourced question bank','Less hand-holding: players work things out, like tapping the ID card themselves'],['Hand tracking','Voice','HTML/JS','GitHub Pages'],GH+'Mini-trivia-escape-room-game/'],
+['hr-millionaire','games','HR Values Millionaire','2026','Live','A game-show quiz on our HR values, styled after Who Wants to Be a Millionaire.',['15 questions climbing from $100 to $1,000,000, with safe havens at question 5 and 10','Three lifelines: 50:50, Ask the Audience and Phone a Friend, plus Walk Away','A full studio stage and seven original music tracks','One self-contained file, ready to embed on any site'],['HTML/CSS/JS','Game design','Audio'],GH+'Who-s-the-Next-Millionaire/'],
+['pilot-leaderboard','pilot','Pilot Journey Leaderboard','Jul–Aug 2026','Live','A leaderboard for 1,024 pilot participants, ranked in "learning miles" as a journey to the goal.',['Week-by-week journey track from Week 1 to Week 4','Search box so anyone can find themselves','Top 100 earn a reward voucher when the 4-week pilot ends','Reads its data from a JSON file, updated semi-automatically from the points system','Hosted on GitHub Pages, a workaround for restricted sharing and premium-locked connectors'],['HTML/CSS/JS','JSON','Power Automate','GitHub Pages']],
+['hand-games','personal','Hand Games Collection','2026','Live','Five browser games in one app, played with your hands through the webcam.',['One menu, five games: Fruit Ninja, Tennis, Puzzle, Tidy Up and Rock Paper Scissors','MediaPipe hand tracking follows your thumb, index and ring fingertips','Hand check screen shows how well the camera reads your open hand, fist and pinch','Settings for slicing speed, fist and pinch sensitivity and steadiness, saved on your device','Auto-pause when your hand leaves the camera, and top-5 high scores for every game','Touch and mouse mode too, and the camera picture never leaves the device'],['MediaPipe','Hand tracking','JavaScript','GitHub Pages'],GH+'Hand-gmaes/'],
+['hg-fruit','personal','Fruit Ninja','2026','Live','Slice flying fruit with your fingertips. Part of the Hand Games collection.',['Classic (3 lives), Arcade (60 seconds) or two players on a split screen','Slice the ice fruit for slow motion and the star for double points','Avoid the bombs; one or two hands'],['Hand tracking','Canvas','JavaScript'],GH+'Hand-gmaes/'],
+['hg-tennis','personal','Hand Tennis','2026','Live','Raise and lower your hand to move your paddle. Part of the Hand Games collection.',['Two players side by side, or you against the computer','Only the height of your hand counts, so small movements cover the whole court','Auto-framing finds both players\' faces'],['Hand tracking','Canvas','JavaScript'],GH+'Hand-gmaes/'],
+['hg-puzzle','personal','Hand Jigsaw Puzzle','2026','Live','Make a fist to grab a piece, open your hand to drop it. Part of the Hand Games collection.',['6, 12 or 24 pieces','Use the built-in picture or your own photo, which stays on your device','Timer and piece counter'],['Hand tracking','Canvas','JavaScript'],GH+'Hand-gmaes/'],
+['hg-tidy','personal','Tidy Up','2026','Live','Memorise a cosy room, then put everything back where it belongs. Part of the Hand Games collection.',['The room gets thrown around after a short look','Fist to pick things up, open hand to put them down','Easy, Normal or Hard, plus a Peek button'],['Hand tracking','Memory game','JavaScript'],GH+'Hand-gmaes/'],
+['hg-rps','personal','Rock Paper Scissors','2026','Live','Beat the computer using your real hand shape. Part of the Hand Games collection.',['Make a fist to start, then show rock, paper or scissors on "Shoot!"','Best of 3, Best of 5, or Survival with 3 lives','The smart computer learns your habits; it always picks before you throw'],['Hand tracking','Gesture reading','JavaScript'],GH+'Hand-gmaes/'],
+['box-stacking','personal','3D Box Stacking','2026','Built','A 3D hand-gesture game where you lift and stack boxes, made because my boss asked for it.',['Hands on both sides of a box, then squeeze to lift it, just like a real box','Move your hands to carry it, move them apart to put it down','Walk by pointing at a box or holding still; turn at the screen edges','Six build shapes from Wall to Big Pyramid, plus a tutorial'],['3D','Hand tracking','JavaScript']],
+['voice-runner','personal','Voice Runner','2026','Live','A runner game controlled by your voice.',['Say "jump" to clear cactuses and "duck" to dodge birds','A loud shout or clap makes you jump instantly','Say "start" to play again; best score saved in the browser','Uses the browser\'s built-in speech recognition, the groundwork for the escape room\'s voice controls'],['Web Speech API','JavaScript'],GH+'Voice-control/voice-runner.html'],
+['gym-coach','personal','Gym Coach','2026','Built','My own gym plan grown into a coach app with camera tracking and smart weights.',['Day plans (legs and core, arms, full body, walk) with sets, reps and weights','Warm-up and cool-down timers, stretches, log, week and progress views','Camera coach: timed holds and rep counting','Suggests the next weight based on whether you hit your reps','Installable as an app on the phone'],['JavaScript','Camera tracking','PWA']],
+['watch-tracker','personal','Watch Tracker','2026','Built','One list for everything I watch and read: anime, manga, manhwa, webtoons, shows and movies.',['Track status, episode or chapter, ratings, notes and dates','Look titles up in free databases (AniList, Jikan, TMDB) to fill in covers and details','"What next?" suggestions and a random pick','Swipe deck: right for seen, left to skip, up for dropped','Shelves by status or genre, and sharing with friends'],['JavaScript','APIs','Firebase'],GH+'watch-tracker/'],
+['memory-book','personal','Memory Book','2026','Built','Turn your own photos into flip-through memory books, kept only on your device.',['Bookshelf of books by cover; pages with 1 to 4 photos, captions and dates','Full-screen reader with a soft page-turn animation','Themes (plain, scrapbook, polaroid) and a short voice note per page','"On this day" card, backup files and print to PDF'],['JavaScript','IndexedDB','Audio'],GH+'memory-book/'],
+['guess-who','games','Guess Who: Colleague Edition','2026','Built','The classic Guess Who game, played with colleagues as the faces.',['Pick a secret colleague yourself or let the app assign one','Flip cards down as you narrow it down','House rules built in'],['HTML/JS','Game design']],
+['phish-guard','games','Phish Guard','Nov 2026','Built','A phishing awareness game: messages swim in, you reel each one in and decide if it is safe or a scam.',['Reel in a message, inspect the sender, the real link address and any attachment, then stamp it legitimate or phishing','Beginner (6 messages), Advanced (8) or All threats (14), plus a timer mode where the fish speed up','Streaks multiply your points; hints cost half the points for that catch','Swipe left for phishing, right for legit, and an 80% pass mark with a catch log at the end'],['HTML/CSS/JS','Game design','Cyber awareness']],
+['spot-phish','games','Spot the Phish','Nov 2026','Built','An inspection desk where you judge emails one by one and learn the tell-tale clue behind each.',['Realistic emails: parcel fees, password expiry, payroll requests, booking confirmations and sign-in alerts','Every answer explains the clue, like reading a domain from the right or spotting a q in place of a g','Score and streak counter'],['HTML/CSS/JS','Cyber awareness']],
+['aisle-run','games','AISLE RUN','Oct 2026','Built','An arcade game set in a jumbo jet\'s cabin aisle: slide your trolley and deal with what comes down the aisle.',['Drag anywhere on the aisle to slide the trolley','Dodge the wrong items; in the real run a wrong item costs a life','A practice mode with one item at a time, and a harder mode with hints off'],['HTML/CSS/JS','Canvas','Game design']],
+['dead-ward','personal','Dead Ward','Oct 2026','Built','A first-person horror escape set in a quarantined hospital, St. Aurelia.',['Wake in Ward A, find the security keycard and a generator fuse, start the generator and run for the east gate','Health, stamina and a torch to manage; run, shove, throw and use','Story told through notes and night logs; headphones recommended because sound is half the game'],['3D','JavaScript','Game design']],
+['last-refuge','personal','The Last Refuge','Oct 2026','Built','A point-and-click escape room: find the codes, the map and the emergency key before they arrive.',['Tap objects to look closer, drag to look around, and combine items in your bar','A radio companion, Cole, who nudges you when you are stuck; hints cost time','Stay perfectly still when something is in the corridor','Music, sound, full screen and a landscape mode for phones'],['HTML/CSS/JS','Puzzle design','Audio']],
+['study-hub','personal','Power Platform Study Hub','Nov 2026','Built','Five textbooks I made to teach myself the Power Platform, in one study hub.',['Code, Power Apps, Power Automate, Power Query and Power BI textbooks: 172 chapters and 456 pages','Each book starts from zero and builds something real, click by click','Read online with chapters ticked off on the device, or keep the PDF'],['Power Platform','Learning design','HTML']],
+['reel-maker','personal','Reel Maker','Nov 2026','Built','Add your clips and it cuts them into a reel that copies the rhythm of one you love.',['Add up to 14 short clips','Optionally add a screen recording of a reel to copy its cut rhythm and length','Pick 12, 20 or 30 seconds and a cut speed, then save the reel'],['JavaScript','Video','Content creation']],
+['pilot-powerbi','pilot','Pilot Power BI Dashboards','Jul–Aug 2026','Done','Two dashboards: one for pilot surveys, one combining surveys with platform behaviour.',['Survey dashboard on SharePoint-connected MS Forms files, joined to a question map','Combined dashboard on four pillars: Adoption, Capability, Experience and Perceived Value','Two themes: the pilot\'s purple, and a World Cup pitch-green and gold','RANKX rankings, NPS and % Positive in DAX; staff numbers instead of names for privacy','Daily Content and Guides reports land in dated folders and flow into Power BI'],['Power BI','DAX','SharePoint']],
+['pilot-pipeline','pilot','W1–W4 Survey Pipeline','Jul–Aug 2026','Done','A Power Query pipeline that merges four weeks of survey answers into one clean model.',['Fixed staff numbers starting with a letter turning blank (the cause of missing W1 rows)','Handled columns that changed week to week and different staff number spellings','Beat SharePoint timeouts with Table.Buffer()'],['Power Query (M)','Power BI']],
+['pilot-flows','pilot','Pilot Automations & AI Checks','Jul–Aug 2026','Done','The Power Automate engine behind the pilot, including AI screenshot checks.',['Survey sync from Microsoft Forms to Excel','Daily platform export processed by an Office Script','Try Me Activity screenshots verified with AI Builder','Submissions reconciled against the master tracker','Flagged that a 1,055-user pilot needs an IT-managed environment'],['Power Automate','AI Builder','Office Scripts']],
+['pilot-email','pilot','Support Auto-Reply Email','Jul–Aug 2026','Done','A branded HTML auto-reply for the pilot\'s support mailbox.',['Images embedded inside the email, so nothing needs hosting','Loop protection: checks for its own signature so it never replies to itself'],['HTML email','Outlook']],
+['linkedin-hub','mlz','LinkedIn Learning Hub','2026','Done','An offline app that turned a 30–60 minute manual import into a few clicks.',['Content import, retired courses, staff leaver checks and reporting in one place','Builds the connector file and trims titles to 69 characters automatically','Self-contained HTML, no installs or connectors'],['HTML/CSS/JS','SuccessFactors','LinkedIn Learning']],
+['mlz-recon','mlz','LinkedIn × LMS Reconciliation','2026','Done','Workbooks that match LinkedIn Learning against the LMS, course by course and person by person.',['Course gap analysis: match by LinkedIn ID, then by cleaned-up title','Staff cross-reference by Staff ID, then email, across five output sheets','Finds inactive users still holding an activated licence'],['Excel','Data reconciliation']],
+['governance','mlz','Course Governance Dashboard','2026','Done','Every online course, and what approval details are missing.',['Built from the 170,000-row Item Report, with duplicates removed','KPI cards for missing owner, approver or approval date','Audit of the locked courses nobody can be removed from'],['HTML/JS','Excel Online','Copilot']],
+['course-revision','mlz','Course Revision App','2026','Live','A Power App that flags courses due for their 12-month review.',['LMS report → Outlook → SharePoint list → Power App','Shows who last updated each course','Next: names, tick-and-email reminders, a Monday digest'],['Power Apps','Power Automate','SharePoint']],
+['course-list','mlz','LMS Course List App','2026','In progress','A layered app over the LMS Course List: online courses first, then other course types, classroom and LinkedIn Learning.',['Built on the "LMS Course List" SharePoint list','Designed to grow layer by layer from one shared setup'],['Power Apps','SharePoint']],
+['faq','mlz','LMS FAQ Redesign','2026','Done','The LMS FAQ page rebuilt as a modern, single-file page.',['Expandable accordion cards with red accents','Also fixed a homepage tile pointing to the wrong link'],['HTML/CSS','SuccessFactors']],
+['one-app','apps','LMS One App','2026','In progress','Four Power Apps merged into one, where each person only sees what their role allows.',['Brings together Request Intake, Rollout Forms, course governance and the business project intake form','Everyone sees the intake form; admins see everything','Follows the real process: request → course → course code → rollout','Designed for the 20-person sharing limit, with no IT involvement'],['Power Apps','Power Fx','SharePoint']],
+['de-intake','apps','Request Intake Tracker','2026','In progress','A request tracker for my team and its managers.',['Writes back only status and partner assignment, so the source list stays safe','Team and individual workload, business needs and trends screens','Managers get an assign screen, monthly report with Excel download'],['Power Apps','SharePoint']],
+['rollout','apps','Rollout Forms App','2026','In progress','Submit and track course rollouts, with every update kept as a version.',['Splits new courses from course updates; filter by course code, owner or title','Updates from Teams or Outlook become versions: C-2001, ver1, ver2','No course code, no update: a pop-up asks for it'],['Power Apps','SharePoint','Power Automate']],
+['mailbox','ops','Mailbox Report & Reply Desk','2026','Done','Tools for a shared mailbox that gets hundreds of emails.',['Report dashboard refreshed every 5 minutes, 7am–3pm, with daily, weekly and monthly tabs','Reply Desk: drafts replies from past email chains, ready to paste','A prettier Outlook auto-reply, with loop protection'],['Power Automate','Excel','Outlook']],
+['actuals','ops','Actuals Automation','2026','In progress','Logs project hours automatically from calendar meetings.',['Meetings named after a project become hours entries','Creates a .csv the team app can import','A template colleagues can copy'],['Power Automate','Outlook','CSV']],
+['sapjam','ops','SAP Jam Archive & Viewer','2026','In progress','Preserving 384 SAP Jam group pages before the platform retired.',['124,160 files (about 33 GB) and 462 screenshots, organised page by page','Child pages always kept inside their parent','A viewer designed to look like SAP Jam; no company content goes to GitHub'],['Archiving','HTML viewer']],
+['dangerous-goods','games','Dangerous Goods Belt Sort','2026','In progress','A baggage-belt sorting game built from the Dangerous Goods chart.',['Sort items into carry-on, checked, on the person or needs approval','A real game instead of a multiple-choice quiz'],['HTML/JS','Game design']],
+['counter-intel','games','Counter Intelligence','2026','Done','A consultative selling game for a Sales & Retail Learning application.',['A short lesson, a customer conversation game and timed arcade levels in one'],['HTML/JS','Learning design']],
+['datawings','collab','Crew Control','Oct 2026','Built','An app for an internal data & AI challenge on airline crew rostering.',['Uses all 7 datasets provided','Disruption and reassignment, FTL and fatigue, and expiring qualifications in one app'],['Data analysis','App build']],
+['ai-coach','collab','AI Coaching Platform','2026','Collaboration','Invited onto an AI coaching platform for my Power Automate skills.',['From an assessment to a personal development plan, with AI help','Power Platform, Dataverse and Copilot Studio'],['Power Automate','Copilot Studio']],
+['apparel-recruit','early','Recruitment Pipeline Tracker','Winter 2025','Done','An Excel tracker for every candidate, interview and hire at Apparel Group (R&B).',['Pipelines, interview stages and hiring status in one place','Cut data retrieval time by 20%','Supported 70+ profiles screened a week and 20+ interviews a month across corporate and retail roles'],['Excel','Talent acquisition']],
+['apparel-buddy','early','New Joiner Buddy Tracker','Winter 2025','Done','A tracker pairing every new joiner with a buddy and their reporting manager.',['New Joiner Buddy & Reporting Manager Tracker','Made sure nobody started without a named buddy and manager','Strengthened the onboarding experience across business units'],['Excel','Onboarding']],
+['apparel-visa','early','Visa & Onboarding Coordination','Winter 2025','Done','The hand-offs that get a new hire from offer to first day.',['Collected candidate documents and passed them to the PRO team for visa processing','Kept candidates updated on visa status, joining dates, induction schedules and reporting locations','Supported end-to-end onboarding across multiple business units'],['UAE visa process','Onboarding']],
+['gaotek-reports','early','Weekly HR Reports','2024','Done','Five weekly HR reports at GAOTek Inc., built from SQL, Excel and Oracle.',['Five reports every week from Oracle data outputs','Leave, attendance and employee data across all active staff'],['SQL','Excel','Oracle']],
+['gaotek-records','early','HR Records in Oracle','2024','Done','HR and candidate records for 500+ employees, kept in Oracle Autonomous Database.',['Managed the database of 500+ employee and candidate records','Onboarding, document verification and HRIS updates for new joiners'],['Oracle','HRIS']],
+['gaotek-audit','early','Audit Data Extracts','2024','Done','Structured data pulls that supported internal audits.',['Extracted and structured HR data for internal audits','Ensured 100% compliance'],['SQL','Excel','Compliance']],
+['aavtr-reports','early','Headcount & Attendance Reports','2022–24','Done','HR reporting at AAVTR Asia: headcount, attendance and onboarding metrics.',['Regular reports on headcount, attendance and onboarding','HR workflows and employee records kept in Workday HCM'],['Excel','Workday HCM']],
+['aavtr-newjoiner','early','New Joiner Progress Tracker','2022–24','Done','Tracked every new hire through their onboarding milestones.',['Followed 50+ new hires every quarter','Collected documents, completed joining formalities and guided new hires'],['Excel','Onboarding']],
+['aavtr-sourcing','early','Candidate Sourcing Pipeline','2022–24','Done','A steady flow of qualified candidates for multiple departments.',['Sourced 70+ qualified candidates a week from job portals and internal databases','HR screening and first interviews','Coordinated interview rounds and kept candidates informed'],['Sourcing','Screening']],
+['salary-calc','early','Salary Calculator','2021','Done','A pay calculator built during my HR internship at Karkhana Zinda Tilismath.',['Works out pay from the time and days each person worked','Took the manual maths out of a routine payroll task'],['Payroll','Calculator']],
+['seasonal-cards','early','Seasonal Greetings','Winter 2025','Archived','A Christmas card and a Ramadan Kareem greeting, designed during my HR internship at Apparel Group (R&B).',['Christmas card design','Ramadan Kareem greeting design'],['Graphic design']]
+].map(([id,cat,title,date,status,sum,pts,tools,link])=>({id,cat,title,date,status,sum,pts,tools,link}));
+let k={};P.forEach(p=>{k[p.cat]=(k[p.cat]||0)+1;p.code=CATS[p.cat][1]+String(k[p.cat]).padStart(2,'0');p.c=CATS[p.cat][2]});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SC={Live:'#58d3c8',Done:'#7ee08a','In progress':'#e2b46a',Built:'#8fa6ff',Collaboration:'#8fa6ff',Archived:'#9ba5c6'};
+const mine=id=>{try{return localStorage.getItem('shot-'+id)}catch(e){return null}};
+
+/* drawn mockups for builds without a screenshot */
+const mock=(kind,c,seed)=>{let r=seed;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};const bg=`<rect width="320" height="200" fill="#0d1532"/><rect width="320" height="200" fill="url(#g${seed})"/><defs><radialGradient id="g${seed}" cx=".85" cy="0" r="1"><stop offset="0" stop-color="${c}" stop-opacity=".45"/><stop offset=".7" stop-color="${c}" stop-opacity="0"/></radialGradient></defs>`;
+const W='rgba(255,255,255,';let b='';
+if(kind==='dash'){b+=[0,1,2].map(i=>`<rect x="${16+i*98}" y="14" width="90" height="40" rx="6" fill="${W}.06)"/><rect x="${24+i*98}" y="22" width="34" height="5" rx="2" fill="${W}.35)"/><rect x="${24+i*98}" y="33" width="${40+rnd()*30|0}" height="12" rx="3" fill="${i?W+'.85)':c}"/>`).join('');b+=`<rect x="16" y="64" width="186" height="122" rx="8" fill="${W}.05)"/>`+Array.from({length:9},(_,i)=>{const h=20+rnd()*80;return `<rect x="${28+i*19}" y="${174-h}" width="12" height="${h}" rx="3" fill="${i%3?W+'.25)':c}"/>`}).join('');b+=`<rect x="210" y="64" width="94" height="122" rx="8" fill="${W}.05)"/><circle cx="257" cy="112" r="30" fill="none" stroke="${W}.12)" stroke-width="12"/><circle cx="257" cy="112" r="30" fill="none" stroke="${c}" stroke-width="12" stroke-dasharray="120 200" transform="rotate(-90 257 112)"/><rect x="226" y="156" width="62" height="5" rx="2" fill="${W}.3)"/><rect x="236" y="166" width="42" height="5" rx="2" fill="${W}.18)"/>`}
+else if(kind==='app'){b+=`<rect x="16" y="14" width="64" height="172" rx="8" fill="${W}.05)"/>`+[0,1,2,3,4].map(i=>`<rect x="26" y="${28+i*24}" width="${i?36:44}" height="8" rx="4" fill="${i?W+'.22)':c}"/>`).join('')+`<rect x="92" y="14" width="212" height="28" rx="6" fill="${W}.06)"/><rect x="102" y="24" width="90" height="8" rx="4" fill="${W}.5)"/><rect x="262" y="20" width="34" height="16" rx="8" fill="${c}"/>`+[0,1,2,3].map(i=>`<rect x="92" y="${52+i*34}" width="212" height="28" rx="6" fill="${W}.05)"/><circle cx="106" cy="${66+i*34}" r="6" fill="${i==1?c:W+'.25)'}"/><rect x="120" y="${60+i*34}" width="${70+rnd()*60|0}" height="6" rx="3" fill="${W}.55)"/><rect x="120" y="${70+i*34}" width="50" height="4" rx="2" fill="${W}.2)"/><rect x="${258}" y="${60+i*34}" width="38" height="12" rx="6" fill="${i%2?W+'.12)':c}" opacity=".85"/>`).join('')}
+else if(kind==='flow'){const ys=[22,72,122];b+=ys.map((y,i)=>`<rect x="100" y="${y}" width="120" height="34" rx="8" fill="${W}.07)" stroke="${i==1?c:W+'.15)'}"/><rect x="110" y="${y+10}" width="14" height="14" rx="4" fill="${i==1?c:W+'.4)'}"/><rect x="132" y="${y+11}" width="70" height="5" rx="2" fill="${W}.6)"/><rect x="132" y="${y+20}" width="44" height="4" rx="2" fill="${W}.25)"/>`+(i<2?`<path d="M160 ${y+34} V${y+50}" stroke="${W}.35)" stroke-width="2"/><path d="M155 ${y+45} l5 6 5-6" fill="none" stroke="${W}.35)" stroke-width="2"/>`:'')).join('')+`<rect x="30" y="122" width="56" height="34" rx="8" fill="${W}.05)" stroke="${W}.12)"/><rect x="234" y="122" width="56" height="34" rx="8" fill="${W}.05)" stroke="${W}.12)"/><path d="M100 139 H86 M220 139 H234" stroke="${W}.3)" stroke-width="2"/><rect x="40" y="134" width="36" height="5" rx="2" fill="${W}.3)"/><rect x="244" y="134" width="36" height="5" rx="2" fill="${c}"/>`}
+else if(kind==='mail'){b+=`<rect x="16" y="14" width="120" height="172" rx="8" fill="${W}.05)"/>`+[0,1,2,3,4].map(i=>`<rect x="24" y="${24+i*32}" width="104" height="26" rx="5" fill="${i==1?c:W+'.04)'}" opacity="${i==1?.35:1}"/><rect x="32" y="${31+i*32}" width="${50+rnd()*30|0}" height="5" rx="2" fill="${W}.55)"/><rect x="32" y="${40+i*32}" width="70" height="4" rx="2" fill="${W}.2)"/>`).join('')+`<rect x="146" y="14" width="158" height="172" rx="8" fill="${W}.06)"/><path d="M186 58 h78 v50 h-78z" fill="${W}.1)" stroke="${W}.4)"/><path d="M186 58 l39 30 39-30" fill="none" stroke="${c}" stroke-width="3"/><rect x="166" y="126" width="118" height="6" rx="3" fill="${W}.45)"/><rect x="166" y="140" width="96" height="5" rx="2" fill="${W}.2)"/><rect x="166" y="152" width="108" height="5" rx="2" fill="${W}.2)"/><rect x="166" y="166" width="46" height="12" rx="6" fill="${c}"/>`}
+else if(kind==='sheet'){for(let y=0;y<8;y++)for(let x=0;x<6;x++){const hl=(x==2&&y>1&&y<6)||(y==0);b+=`<rect x="${16+x*49}" y="${14+y*22}" width="47" height="20" rx="2" fill="${y==0?W+'.14)':hl?c:W+'.05)'}" opacity="${hl&&y?.55:1}"/>`;if(y&&rnd()>.3)b+=`<rect x="${22+x*49}" y="${22+y*22}" width="${12+rnd()*24|0}" height="4" rx="2" fill="${W}.45)"/>`}}
+else if(kind==='faq'){b+=`<rect x="60" y="14" width="200" height="14" rx="4" fill="${W}.6)"/>`+[0,1,2,3,4].map(i=>`<rect x="40" y="${40+i*30+(i>1?36:0)}" width="240" height="24" rx="6" fill="${W}.06)" stroke="${i==1?c:W+'.1)'}"/><rect x="52" y="${50+i*30+(i>1?36:0)}" width="${100+rnd()*60|0}" height="5" rx="2" fill="${W}.55)"/><path d="M262 ${49+i*30+(i>1?36:0)} l5 5 5-5" fill="none" stroke="${i==1?c:W+'.4)'}" stroke-width="2"/>`).join('')+`<rect x="52" y="96" width="210" height="4" rx="2" fill="${W}.2)"/><rect x="52" y="106" width="180" height="4" rx="2" fill="${W}.2)"/>`}
+else if(kind==='cal'){b+=`<rect x="16" y="14" width="288" height="22" rx="5" fill="${W}.07)"/>`+Array.from({length:5},(_,x)=>`<rect x="${16+x*58}" y="42" width="54" height="144" rx="5" fill="${W}.04)"/>`).join('')+Array.from({length:7},()=>{const x=16+(rnd()*5|0)*58,y=48+(rnd()*5|0)*26;return `<rect x="${x+4}" y="${y}" width="46" height="${20+rnd()*14|0}" rx="4" fill="${rnd()>.5?c:W+'.2)'}" opacity=".8"/>`}).join('')}
+else if(kind==='archive'){b+=[0,1,2].map(i=>`<path d="M${50+i*14} ${60+i*30} h60 l10 12 h120 v${90-i*10} h-190z" fill="${i==2?c:W+(.08+i*.06)+')'}" stroke="${W}.15)"/>`).join('')+`<rect x="120" y="150" width="90" height="6" rx="3" fill="${W}.7)"/><rect x="120" y="162" width="60" height="5" rx="2" fill="${W}.4)"/>`}
+else if(kind==='game'){b+=`<rect x="0" y="130" width="320" height="30" fill="${W}.08)"/>`+Array.from({length:8},(_,i)=>`<rect x="${i*44-10}" y="138" width="34" height="4" fill="${W}.15)"/>`).join('')+[[40,96,'#f2c14e'],[120,88,c],[200,100,'#58d3c8'],[262,92,W+'.7)']].map(([x,y,f],i)=>`<rect x="${x}" y="${y}" width="${36+i*4}" height="${34+i*4}" rx="6" fill="${f}" transform="rotate(${i*7-8} ${x+20} ${y+20})"/>`).join('')+`<rect x="16" y="14" width="90" height="26" rx="13" fill="${W}.08)"/><rect x="28" y="24" width="50" height="6" rx="3" fill="${c}"/><rect x="230" y="14" width="74" height="26" rx="13" fill="${W}.08)"/><rect x="242" y="24" width="40" height="6" rx="3" fill="${W}.6)"/><circle cx="160" cy="54" r="16" fill="none" stroke="${c}" stroke-width="3"/><path d="M152 54 l6 6 10-12" fill="none" stroke="${c}" stroke-width="3"/>`}
+else if(kind==='chat'){b+=[[16,20,180,0],[124,64,180,1],[16,108,150,0],[150,150,154,1]].map(([x,y,w,me])=>`<rect x="${x}" y="${y}" width="${w}" height="34" rx="14" fill="${me?c:W+'.08)'}" opacity="${me?.85:1}"/><rect x="${x+14}" y="${y+10}" width="${w-50}" height="5" rx="2" fill="${W}.7)"/><rect x="${x+14}" y="${y+20}" width="${w-90}" height="4" rx="2" fill="${W}.35)"/>`).join('')}
+else if(kind==='faces'){for(let i=0;i<12;i++){const x=22+(i%6)*48,y=22+(i/6|0)*86;b+=`<rect x="${x}" y="${y}" width="40" height="74" rx="6" fill="${W}.07)" stroke="${i==4?c:W+'.12)'}"/><circle cx="${x+20}" cy="${y+26}" r="11" fill="${i%3?W+'.3)':c}"/><path d="M${x+6} ${y+56} q14 -18 28 0" fill="${W}.25)"/><rect x="${x+8}" y="${y+62}" width="24" height="4" rx="2" fill="${W}.35)"/>`}}
+else if(kind==='calc'){b+=`<rect x="90" y="12" width="140" height="176" rx="14" fill="${W}.07)" stroke="${W}.15)"/><rect x="102" y="24" width="116" height="40" rx="8" fill="#050a1a"/><rect x="150" y="36" width="58" height="14" rx="3" fill="${c}"/>`+Array.from({length:12},(_,i)=>`<rect x="${102+(i%3)*40}" y="${72+(i/3|0)*28}" width="34" height="22" rx="6" fill="${i%3==2?c:W+'.12)'}" opacity="${i%3==2?.8:1}"/>`).join('')+`<rect x="18" y="40" width="60" height="54" rx="8" fill="${W}.05)"/><rect x="26" y="50" width="30" height="5" rx="2" fill="${W}.4)"/><rect x="26" y="62" width="44" height="12" rx="3" fill="${W}.8)"/><rect x="242" y="100" width="60" height="54" rx="8" fill="${W}.05)"/><circle cx="272" cy="127" r="16" fill="none" stroke="${c}" stroke-width="3"/><path d="M272 117 v10 l7 5" stroke="${W}.8)" stroke-width="2.5" fill="none"/>`}
+else if(kind==='card'){b+=`<rect x="52" y="24" width="100" height="152" rx="6" fill="#123c2c" transform="rotate(-6 102 100)"/><path d="M102 50 l14 34 h-28z M102 70 l18 40 h-36z" fill="#2f8f5f" transform="rotate(-6 102 100)"/><circle cx="102" cy="46" r="5" fill="#f2c14e" transform="rotate(-6 102 100)"/><rect x="168" y="24" width="100" height="152" rx="6" fill="#1b1540" transform="rotate(5 218 100)"/><path d="M226 54 a20 20 0 1 0 6 36 a16 16 0 1 1 -6 -36z" fill="#f2c14e" transform="rotate(5 218 100)"/><rect x="186" y="128" width="64" height="6" rx="3" fill="#f2c14e" opacity=".7" transform="rotate(5 218 100)"/>`}
+return `<svg class="mk" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg}${b}</svg>`};
+const seedOf=id=>[...id].reduce((a,ch)=>a+ch.charCodeAt(0),0);
+const vis=(p,clip)=>{const m=mine(p.id);if(m)return `<img alt="" src="${m}">`;const ck=CLIPS.has(p.id)?p.id:CLIPOF[p.id];if(clip&&ck)return `<img alt="Screenshot of ${esc(p.title)}" loading="lazy" src="images/${p.id}.jpg"><video class="clip" data-src="clips/${ck}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="livetag"><i></i><b class="h">Hover to play</b><b class="t">Gameplay clip</b></span>`;if(SHOTS.has(p.id))return `<img alt="Screenshot of ${esc(p.title)}" loading="lazy" src="images/${p.id}.jpg"${LITE.has(p.id)?' class="lite"':''}>`;return mock(MK[p.id]||'app',p.c,seedOf(p.id))};
+const host=p=>p.link?p.link.replace('https://',''):(SHOTS.has(p.id)?'hubarahman2001-lab.github.io':(p.cat==='early'?'design archive':'internal · '+CATS[p.cat][0].toLowerCase()));
+const frame=(p,cls='',clip=true)=>`<div class="frame ${cls}" style="--c:${p.c}"><div class="bar"><i></i><i></i><i></i><u>${esc(host(p))}</u></div><div class="vp">${vis(p,clip)}</div></div>`;
+const WIDE=new Set(['privacy-vr','pilot-leaderboard','one-app','hand-games','sapjam']);
+const STAT={'linkedin-hub':['30–60','minutes saved on every import'],'governance':['170K','report rows turned into one view'],'pilot-powerbi':['1,055','pilot users in one dashboard'],'apparel-recruit':['20%','faster recruitment data'],'gaotek-records':['500+','employee records managed'],'aavtr-newjoiner':['50+','new hires tracked a quarter'],'mailbox':['5 min','live report refresh']};
+const POSTER=new Set(['hr-millionaire','hg-tidy','hg-puzzle','privacy-escape']);
+const kind=p=>WIDE.has(p.id)?'wide':STAT[p.id]?'stat':POSTER.has(p.id)?'poster':(p.cat==='early'||['pilot-email','faq','course-list','ai-coach','counter-intel'].includes(p.id))?'mini':'std';
+const meta=p=>`<span class="meta"><span>${p.date}</span><span class="dot" style="--s:${SC[p.status]}">${p.status}</span></span>`;
+const imp=p=>IMPACT[p.id]?`<span class="imp">${esc(IMPACT[p.id])}</span>`:'';
+const card=p=>{const k=kind(p),cls=`card rv ${k}`,head=`<span class="cat">${CATS[p.cat][0]}</span><h3 class="d">${esc(p.title)}</h3>`;
+ if(k==='poster')return `<button class="${cls}" data-id="${p.id}" style="--c:${p.c}"><span class="in"><span class="vp">${vis(p,true)}</span><span class="badge">${p.code}</span><span class="cb">${head}<p>${esc(p.sum)}</p>${meta(p)}</span></span></button>`;
+ if(k==='stat'){const [n,l]=STAT[p.id];return `<button class="${cls}" data-id="${p.id}" style="--c:${p.c}"><span class="in"><span class="big"><b>${n}</b><span>${l}</span></span><span class="cb">${head}<p>${esc(p.sum)}</p>${meta(p)}</span><span class="ghostc">${p.code}</span></span></button>`}
+ if(k==='mini')return `<button class="${cls}" data-id="${p.id}" style="--c:${p.c}"><span class="in"><span class="mrow"><span class="th">${vis(p,false)}</span><span class="badge">${p.code}</span></span><span class="cb">${head}<p>${esc(p.sum)}</p>${imp(p)}${meta(p)}</span></span></button>`;
+ return `<button class="${cls}" data-id="${p.id}" style="--c:${p.c}"><span class="in"><span class="cv">${frame(p)}<span class="badge">${p.code}</span></span><span class="cb">${head}<p>${esc(p.sum)}</p>${imp(p)}${meta(p)}</span></span></button>`};
+
+/* home */
+const tk=[...new Set(P.flatMap(p=>p.tools))];
+document.getElementById('marq').innerHTML=[...tk,...tk].map(t=>`<span>${esc(t)}</span>`).join('');
+const STATS=[[P.length,'projects & builds','#f0466e'],['1,055','pilot users supported','#7b5cff'],['124K','files archived','#58d3c8'],['170K','report rows tamed','#e2b46a']];
+const STATS2=[['3+','years in HR & digital','#f0466e'],[19,'certifications','#e2b46a'],['4','languages','#58d3c8'],[P.length,'projects & builds','#7b5cff']];
+const statHtml=STATS.map(([b,s,c])=>`<div class="stat" style="--c:${c}"><b>${b}</b><span>${s}</span></div>`).join('');
+document.getElementById('stats').innerHTML=statHtml;document.getElementById('split').innerHTML=STATS2.map(([b,x,c])=>`<div class="stat" style="--c:${c}"><b>${b}</b><span>${x}</span></div>`).join('');
+const FEAT=['privacy-vr','privacy-escape','hr-millionaire','hand-games','pilot-leaderboard','box-stacking','gym-coach'].map(id=>P.find(p=>p.id===id));
+const show=document.getElementById('show'),dots=document.getElementById('dots');
+show.innerHTML=FEAT.map((p,i)=>`<article class="slide" style="--c:${p.c}"><span class="num">${String(i+1).padStart(2,'0')}</span><div><div class="eyebrow">${CATS[p.cat][0]} · ${p.date}</div><h3 class="d">${esc(p.title)}</h3><p>${esc(p.sum)}</p>${IMPACT[p.id]?`<span class="imp big">${esc(IMPACT[p.id])}</span>`:''}<div class="tools" style="margin:0 0 24px">${p.tools.slice(0,4).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><div class="btns"><button class="btn red" data-id="${p.id}">See the project →</button>${p.link?`<a class="btn" href="${p.link}" target="_blank" rel="noopener">Play live ↗</a>`:''}</div></div><div>${frame(p,'tilt')}</div></article>`).join('');
+dots.innerHTML=FEAT.map((p,i)=>`<button aria-label="Show ${esc(p.title)}" data-i="${i}" aria-current="${i===0}"></button>`).join('');
+const go=i=>{const s=show.children[(i+FEAT.length)%FEAT.length];show.scrollTo({left:s.offsetLeft-show.offsetLeft,behavior:'smooth'})};
+const cur=()=>Math.round(show.scrollLeft/(show.clientWidth+20));
+document.getElementById('prev').onclick=()=>go(cur()-1);document.getElementById('next').onclick=()=>go(cur()+1);
+dots.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+show.addEventListener('scroll',()=>{const c=cur();dots.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',i===c))},{passive:true});
+
+/* case studies */
+const caseCard=k=>{const p=P.find(x=>x.id===k.img)||{id:k.img,cat:'apps',c:k.c,title:k.title};return `<button class="case rv" data-id="${k.id}" style="--c:${k.c}"><span class="cnum">${k.n}</span><span class="cimg">${frame({...p,c:k.c},'',false)}</span><span class="ctext"><span class="cat">Case study ${k.n}</span><h3 class="d">${k.title}</h3><p>${k.sub}</p><span class="cstats">${k.stats.map(([a,b])=>`<span><b>${a}</b>${b}</span>`).join('')}</span><span class="more">Read the case study →</span></span></button>`};
+document.getElementById('cases').innerHTML=CASES.map(caseCard).join('');
+const openCase=id=>{const k=CASES.find(x=>x.id===id);if(!k)return false;const i=CASES.indexOf(k),nx=CASES[(i+1)%CASES.length],pr=CASES[(i+2)%CASES.length];const p=P.find(x=>x.id===k.img);
+sheet.style.setProperty('--c',k.c);
+sheet.innerHTML=`<div class="stage">${frame({...p,c:k.c})}<div class="sbar"><a class="ic" href="#${pr.id}" aria-label="Previous case study">←</a><a class="ic" href="#${nx.id}" aria-label="Next case study">→</a><button class="ic" id="x" aria-label="Close">✕</button></div></div>
+<div class="cbody"><div class="eyebrow">Case study ${k.n}</div><h2 class="d" id="s-title">${k.title}</h2><p class="sum">${k.sub}</p>
+<div class="cstats big">${k.stats.map(([a,b])=>`<span><b>${a}</b>${b}</span>`).join('')}</div>
+<div class="steps">${[['The problem',k.problem,'01'],['What I built',k.built,'02'],['The result',k.result,'03']].map(([h,L,n])=>`<section class="step"><span class="sn">${n}</span><h3 class="d">${h}</h3><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`).join('')}</div>
+<div class="eyebrow" style="margin-top:30px">Projects in this story</div><div class="rel">${k.rel.map(r=>{const q=P.find(x=>x.id===r);return `<button data-id="${q.id}" style="--c:${q.c}"><span class="th">${vis(q,false)}</span><span><b>${esc(q.title)}</b><span>${q.date}</span></span></button>`}).join('')}</div></div>`;
+veil.classList.add('on');document.body.style.overflow='hidden';sheet.scrollTop=0;document.getElementById('x').onclick=closeP;document.getElementById('x').focus({preventScroll:true});playVisible();return true};
+
+/* work */
+let cat='all';const chips=document.getElementById('chips'),q=document.getElementById('q');
+const cnt=c=>P.filter(p=>c==='all'||p.cat===c).length;
+chips.innerHTML=[['all','All']].concat(Object.entries(CATS).map(([a,v])=>[a,v[0]])).map(([a,l])=>`<button class="chip" data-c="${a}" aria-pressed="${a==='all'}">${l}<small>${cnt(a)}</small></button>`).join('');
+const renderGrid=()=>{const t=q.value.trim().toLowerCase();const L=P.filter(p=>(cat==='all'||p.cat===cat)&&(!t||[p.title,p.sum,p.tools.join(' '),p.pts.join(' ')].join(' ').toLowerCase().includes(t)));document.getElementById('grid').innerHTML=L.map(card).join('');document.getElementById('empty').hidden=L.length>0;reveal()};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderGrid()});
+q.addEventListener('input',renderGrid);
+
+/* timeline */
+const tlItem=p=>`<button data-id="${p.id}" style="--c:${p.c}"><span class="th">${vis(p,false)}</span><span><b>${esc(p.title)}</b><span>${p.date==='2026'?CATS[p.cat][0]:p.date}</span></span></button>`;
+const CH=[
+ {y:'2026',org:'Emirates Group',role:'Application & Infrastructure Advisor · Mar 2026 – present',note:'Work for the LMS, a new LMS pilot and the teams around them, grouped by stream.',streams:['pilot','mlz','apps','ops','games','collab']},
+ {y:'2026',org:'Side projects',role:'Built in my own time',note:'Games and apps I make to learn new things, from hand tracking to VR.',streams:['personal']},
+ {y:'2025',org:'Apparel Group (R&B)',role:'HR Intern · Nov 2025 – Feb 2026',ids:['apparel-recruit','apparel-buddy','apparel-visa','seasonal-cards']},
+ {y:'2024',org:'GAOTek Inc.',role:'Human Resource Assistant · Jul – Oct 2024',ids:['gaotek-reports','gaotek-records','gaotek-audit']},
+ {y:'2022',org:'AAVTR Asia',role:'Junior HR (Apprenticeship) · Dec 2022 – Mar 2024',ids:['aavtr-sourcing','aavtr-newjoiner','aavtr-reports']},
+ {y:'2021',org:'Karkhana Zinda Tilismath',role:'HR Intern · Jan – Dec 2021',ids:['salary-calc']}];
+document.getElementById('tl').innerHTML=CH.map(c=>{const body=c.streams?c.streams.map(k=>{const L=P.filter(p=>p.cat===k&&!/^hg-/.test(p.id));return L.length?`<div class="stream" style="--c:${CATS[k][2]}"><h4>${CATS[k][0]}<span>${L.length}</span></h4><div class="tli">${L.map(tlItem).join('')}</div></div>`:''}).join(''):`<div class="tli">${c.ids.map(i=>P.find(p=>p.id===i)).map(tlItem).join('')}</div>`;
+return `<div class="month rv"><h3 class="d">${c.y}<small><b>${c.org}</b><br>${c.role}${c.note?`<br><span class="nt">${c.note}</span>`:''}</small></h3><div>${body}</div></div>`}).join('');
+document.getElementById('toolkit').innerHTML=[...tk].sort().map(t=>`<span class="tag">${esc(t)}</span>`).join('');
+
+
+/* career */
+const JOBS=[
+['Application & Infrastructure Advisor','Emirates Group · UAE','Mar 2026 – Present',['Run and improve the digital learning platforms for a global workforce, with the production teams','Analyse platform performance, engagement and efficiency to drive improvements','Manage the shared learning inbox (50+ emails a week) and automate inbox, tracking and reporting work','Build Power BI and Excel dashboards for requests, workflow trends and performance'],'#e3243b',1],
+['HR Intern','Apparel Group (R&B) · UAE','Nov 2025 – Feb 2026',['Screened 70+ candidate profiles a week and coordinated 20+ interviews a month','Built Excel recruitment trackers, cutting data retrieval time by 20%','Handled visa documents with the PRO team and kept new joiners updated','Created a New Joiner Buddy & Reporting Manager tracker; designed seasonal greetings'],'#d16ba5'],
+['Human Resource Assistant','GAOTek Inc. · India','Jul 2024 – Oct 2024',['Managed HR records for 500+ employees in Oracle Autonomous Database','Produced 5 weekly HR reports with SQL, Excel and Oracle','Supported internal audits with 100% compliance'],'#7b5cff'],
+['Junior HR (Apprenticeship)','AAVTR Asia · India','Dec 2022 – Mar 2024',['Sourced 70+ candidates a week and ran first interviews','Tracked onboarding for 50+ new hires a quarter','Processed HR workflows and reports in Workday HCM'],'#58d3c8']];
+const EARLY=[['Junior HR','Younity.in · India','Jul – Oct 2022'],['HR Intern','Karkhana Zinda Tilismath · India','Jan – Dec 2021'],['HR Intern','BlackBuck · India','May – Oct 2020']];
+document.getElementById('career').innerHTML=JOBS.map(([t,o,w,pts,c,now])=>`<article class="job rv${now?' now':''}" style="--c:${c}"><header><h4>${t}${now?'<span class="now-tag">NOW</span>':''}</h4><span class="when">${w}</span></header><p class="org">${o}</p><ul>${pts.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('')+`<div class="small-jobs rv">${EARLY.map(([t,o,w])=>`<article class="job"><header><h4>${t}</h4></header><p class="org">${o}</p><span class="when">${w}</span></article>`).join('')}</div>`;
+document.getElementById('edu').innerHTML=[['CIPD Qualifications','Human Resources Management','CIPD · Oct 2024 – Jan 2026'],['MBA / PGDM','Systems with Business & Data Analysis','Osmania University, Hyderabad · 2022–2024'],['BBA','Management & Human Resources','Osmania University, Hyderabad · 2019–2022']].map(([d,f,u])=>`<div class="edu"><b>${d}</b>${f}<br><span>${u}</span></div>`).join('');
+document.getElementById('lang').innerHTML=[['English',5],['Hindi',5],['Urdu',5],['Arabic',2]].map(([l,n])=>`<div class="lang"><b>${l}</b><span class="meter">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span></div>`).join('');
+const CERTS=[['CIPD Foundation Level','CIPD · 2025','CI','#e3243b'],['UAE Labour Law','KHDA certified','UAE','#e2b46a'],['Power BI Data Analyst','Microsoft','PBI','#f2c14e'],['Business Intelligence Analyst','Tableau','TB','#5b8def'],['Human Resource Associate','HRCI','HR','#7b5cff'],['Generative AI for HR Professionals','','AI','#f0466e'],['Advanced Data Analytics','Google','G','#58d3c8'],['Business Intelligence','Google','G','#58d3c8'],['Data Analytics','Google','G','#58d3c8'],['Project Management','Google','G','#58d3c8'],['Compensation & Benefits Analyst','ADP · entry level','ADP','#e3243b'],['Payroll','ADP · entry level','ADP','#e3243b'],['Designing an SAP Solution','SAP','SAP','#3d8bff'],['Tally Bookkeeper','Tally Education · 2024','TL','#21c3a0'],['PL-300 Exam Preparation and Practice','Microsoft','PL','#f2c14e'],['Extract, Transform and Load Data in Power BI','LinkedIn Learning','ETL','#f2c14e'],['Excel Essential Training','Microsoft 365','XL','#21a366'],['Career Essentials in Administrative Assistance','Microsoft & LinkedIn','MS','#5b8def'],['Employee Relations','LinkedIn Learning','ER','#d16ba5']];
+document.getElementById('ccount').textContent=CERTS.length;
+document.getElementById('certs').innerHTML=CERTS.map(([n,b,i,c])=>`<div class="cert rv" style="--c:${c}"><i>${i}</i><span><b>${n}</b><span>${b}</span></span></div>`).join('');
+
+/* sheet */
+const veil=document.getElementById('veil'),sheet=document.getElementById('sheet');let lastView='home';
+const openP=id=>{const i=P.findIndex(x=>x.id===id);if(i<0)return false;const p=P[i],pr=P[(i-1+P.length)%P.length],nx=P[(i+1)%P.length];
+sheet.style.setProperty('--c',p.c);
+sheet.innerHTML=`<div class="stage">${frame(p)}<div class="sbar"><a class="ic" href="#${pr.id}" aria-label="Previous project">←</a><a class="ic" href="#${nx.id}" aria-label="Next project">→</a><button class="ic" id="x" aria-label="Close">✕</button></div></div>
+<div class="sbody"><div><div class="eyebrow">${CATS[p.cat][0]}</div><h2 class="d" id="s-title">${esc(p.title)}</h2><p class="sum">${esc(p.sum)}</p><ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+<div class="facts">${IMPACT[p.id]?`<div class="fact impf"><small>Impact</small><span>${esc(IMPACT[p.id])}</span></div>`:''}<div class="fact"><small>Project</small><b>${p.code}</b></div><div class="fact"><small>When</small><b>${p.date}</b></div><div class="fact"><small>Status</small><b><span class="dot" style="--s:${SC[p.status]}">${p.status}</span></b></div>
+<div class="tools" style="margin:4px 0">${p.tools.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+${p.link?`<a class="btn red" href="${p.link}" target="_blank" rel="noopener">Open live build ↗</a>`:''}
+<label class="btn" for="file" hidden>Add a screenshot</label><input id="file" type="file" accept="image/*" hidden><span class="up">${SHOTS.has(p.id)?'Screenshot taken from the live build.':'Internal work: the picture shown is an illustration, not a screenshot.'}</span></div></div>`;
+veil.classList.add('on');document.body.style.overflow='hidden';sheet.scrollTop=0;playVisible();
+document.getElementById('x').onclick=closeP;document.getElementById('x').focus({preventScroll:true});
+document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),w=Math.min(1280,im.width);c.width=w;c.height=Math.round(im.height*w/im.width);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',.82);try{localStorage.setItem('shot-'+p.id,d)}catch(err){}openP(p.id);renderGrid()};im.src=r.result};r.readAsDataURL(f)};
+return true};
+function closeP(){sheet.querySelectorAll('video').forEach(v=>v.pause());veil.classList.remove('on');document.body.style.overflow='';location.hash=lastView}
+veil.addEventListener('click',e=>{if(e.target===veil)closeP()});
+document.addEventListener('keydown',e=>{if(!veil.classList.contains('on'))return;if(e.key==='Escape')closeP();const a=sheet.querySelectorAll('.sbar a');if(e.key==='ArrowLeft')a[0].click();if(e.key==='ArrowRight')a[1].click()});
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)location.hash=b.dataset.id});
+
+/* reveal on scroll */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+function reveal(){document.querySelectorAll('.view.on .rv:not(.in)').forEach((el,i)=>{if(io){el.style.transitionDelay=Math.min(i%6,5)*60+'ms';io.observe(el)}else el.classList.add('in')})}
+
+/* clips play only on hover (mouse) or inside an open project */
+const calmV=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const startClip=v=>{if(!v||calmV)return;if(!v.src)v.src=v.dataset.src;v.classList.add('on');const pr=v.play();if(pr)pr.catch(()=>{})};
+const stopClip=v=>{if(!v)return;v.pause();v.classList.remove('on');try{v.currentTime=0}catch(e){}};
+let hovered=null;
+document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const c=e.target.closest('.card,.slide,.case');if(c===hovered)return;if(hovered)stopClip(hovered.querySelector('video.clip'));hovered=c;if(c)startClip(c.querySelector('video.clip'))});
+document.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse'||!hovered)return;if(!e.relatedTarget||!hovered.contains(e.relatedTarget)){stopClip(hovered.querySelector('video.clip'));hovered=null}});
+function playVisible(){const v=sheet.querySelector('.stage video.clip');if(v)startClip(v)}
+
+/* FAQ */
+const EMAIL='hubarahman2001@gmail.com';
+const FAQ=[
+ ['What do you do?','I\'m an Application & Infrastructure Advisor in Dubai. I look after the digital learning platforms (the LMS and a new LMS pilot): designing and running them, analysing how people use them, and automating the work around them. Before that I spent 3+ years in HR operations and talent acquisition.'],
+ ['What tools do you work with?','Mostly the Microsoft Power Platform (Power Automate, Power Apps, Power BI with DAX, Power Query), Excel, SharePoint and AI Builder, plus HTML, CSS and JavaScript for web tools and games. From my HR roles: Workday HCM, Oracle, ADP, SQL and Tableau.'],
+ ['Are these real projects?','Yes. The work projects were built for real teams at my current and earlier employers. The personal projects live on my GitHub, and many of them can be played right now.'],
+ ['Why do some projects show illustrations instead of screenshots?','Many work tools run on internal systems with staff data in them. To keep that private, those projects show a drawn illustration of the kind of tool instead of a real screenshot.'],
+ ['Can I play the games?','Yes. Open a game and press "Open live build". The hand games need a webcam and work best in Chrome or Edge. The VR escape room runs on a Meta Quest, or on a normal screen with a mouse.'],
+ ['Does the webcam record me?','No. The hand-tracking games read your hand on your own device. The camera picture is never recorded or sent anywhere.'],
+ ['How do you build so much with restricted tools?','By finding a smart way through. When premium connectors or sharing were blocked, I used things like GitHub Pages for hosting, CSV imports, offline HTML tools and careful flow design that stays inside the rules.'],
+ ['Can I download your CV?','Yes, use the "Download CV" button on this page.'],
+ ['How can I get in touch?','Email me at '+EMAIL+', or connect with me on LinkedIn.']];
+document.getElementById('faqlist').innerHTML=FAQ.map(([q,a],i)=>`<details class="rv"><summary><span class="qn">${String(i+1).padStart(2,'0')}</span><span class="qt">${esc(q)}</span></summary><p>${esc(a)}</p></details>`).join('');
+document.getElementById('faqask').onclick=()=>toggleAsk(true);
+document.getElementById('copymail').onclick=async()=>{const o=document.getElementById('copied');try{await navigator.clipboard.writeText(EMAIL);o.textContent='Email copied.'}catch(e){o.textContent='Copy this address: '+EMAIL}};
+
+/* guided tour */
+const TOUR=[
+ ['home','.hero','Welcome','This is a portfolio of everything I\'ve designed and built: learning games, apps, dashboards, automations and experiments.'],
+ ['home','#show','The showreel','My favourite builds, one at a time. Use the arrows, and hover a screenshot to watch the game being played.'],
+ ['home','#cases','Case studies','Three deeper stories: the problem, what I built and the result.'],
+ ['work','#chips','All the work','Every project in one place. Filter by area, or search for a tool like Power BI or VR. Tap any card to open it.'],
+ ['timeline','#tl','The journey','Role by role, from my first HR internship in 2021 to my current role today.'],
+ ['about','#career','About me','My career so far, education, languages and certifications.'],
+ ['about','#faq','Questions','Quick answers to the things people usually ask.'],
+ ['about','#contact','Get in touch','Email is the best way to reach me. Thanks for visiting!']];
+let ti=-1;const tour=document.getElementById('tour');
+const unlit=()=>document.querySelectorAll('.lit').forEach(e=>e.classList.remove('lit'));
+const tourGo=i=>{ti=i;unlit();if(i<0||i>=TOUR.length){tour.hidden=true;ti=-1;return}const [v,sel,t,x]=TOUR[i];if(location.hash!=='#'+v)location.hash=v;
+ setTimeout(()=>{const el=document.querySelector(sel);if(el){el.classList.add('in','lit');el.scrollIntoView({behavior:'smooth',block:'center'})}},280);
+ document.getElementById('tstep').textContent=`Step ${i+1} of ${TOUR.length}`;document.getElementById('ttitle').textContent=t;document.getElementById('ttext').textContent=x;
+ document.getElementById('tback').disabled=i===0;document.getElementById('tnext').textContent=i===TOUR.length-1?'Finish':'Next';tour.hidden=false};
+document.getElementById('tnext').onclick=()=>tourGo(ti+1);document.getElementById('tback').onclick=()=>tourGo(ti-1);document.getElementById('tx').onclick=()=>tourGo(-1);
+
+/* portfolio guide: Claude when available, built-in answers otherwise */
+const askbtn=document.getElementById('askbtn'),ask=document.getElementById('ask'),msgs=document.getElementById('msgs'),askq=document.getElementById('askq');
+const toggleAsk=o=>{ask.hidden=!o;askbtn.setAttribute('aria-expanded',o);if(o){if(!msgs.children.length)greet();setTimeout(()=>askq.focus(),50)}};
+askbtn.onclick=()=>toggleAsk(ask.hidden);document.getElementById('askx').onclick=()=>toggleAsk(false);
+const addMsg=(who,text,acts)=>{const d=document.createElement('div');d.className='m '+who;d.textContent=text;if(acts&&acts.length){const g=document.createElement('div');g.className='go';acts.forEach(([l,fn])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.onclick=fn;g.appendChild(b)});d.appendChild(g)}msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d};
+const openId=id=>()=>{location.hash=id;if(innerWidth<640)toggleAsk(false)};
+const SUGG=['Walk me through it','What does Huba do?','Show me the games','Best project to start with?','How do I get in touch?'];
+document.getElementById('sugg').innerHTML=SUGG.map(t=>`<button type="button">${t}</button>`).join('');
+document.getElementById('sugg').onclick=e=>{const b=e.target.closest('button');if(b)askIt(b.textContent)};
+const greet=()=>addMsg('bot','Hi! I can answer questions about Huba\'s work, find a project for you, or walk you through the whole portfolio.',[['Start the tour',()=>{toggleAsk(false);tourGo(0)}]]);
+const norm=t=>t.toLowerCase().replace(/[^a-z0-9 ]/g,' ');
+const STOP=new Set('the a an is are you your do does did what which how can i me my to of in on for and or with about show tell any it this that huba her she s'.split(' '));
+const words=t=>norm(t).split(/\s+/).filter(w=>w.length>1&&!STOP.has(w));
+const local=q=>{const n=norm(q);
+ if(/walk|tour|guide|through|start/.test(n))return ['Let\'s go! I\'ll take you section by section.',[['Start the tour',()=>{toggleAsk(false);tourGo(0)}]]];
+ if(/contact|email|reach|touch|hire|talk|mail/.test(n))return ['You can email Huba at '+EMAIL+', or connect on LinkedIn.',[['Go to contact',()=>{location.hash='contact'}],['Open LinkedIn',()=>{window.open('https://www.linkedin.com/in/huba-rahman-070424189/','_blank','noopener')}]]];
+ if(/study|studied|degree|education|university|mba|bba|college|qualif/.test(n))return ['Huba has an MBA/PGDM in Systems with Business & Data Analysis (2022–2024) and a BBA in Management & Human Resources (2019–2022), both from Osmania University, Hyderabad, plus CIPD Qualifications in Human Resources Management (2024–2026).',[['See About',()=>{location.hash='about'}]]];
+ if(/certif|course|licen/.test(n))return ['Huba holds '+CERTS.length+' certifications, including '+CERTS.slice(0,6).map(c=>c[0]).join(', ')+' and more.',[['See them all',()=>{location.hash='about'}]]];
+ if(/language|speak|arabic|hindi|urdu/.test(n))return ['Huba speaks English, Hindi and Urdu fluently, and basic Arabic.'];
+ if(/experience|career|worked|previous|before|background|history|year/.test(n))return ['Huba has 3+ years across HR and digital: '+JOBS.map(j=>j[0]+' at '+j[1].split(' · ')[0]+' ('+j[2]+')').join('; ')+', plus earlier HR internships.',[['See the career',()=>{location.hash='about'}],['See the journey',()=>{location.hash='timeline'}]]];
+ if(/what (do|does)|who is|who s|job|role|about (her|huba|you)|do for work|position|title/.test(n))return ['In Huba\'s words: '+FAQ[0][1],[['About Huba',()=>{location.hash='about'}]]];
+ if(/tool|skill|software|tech|stack/.test(n))return ['In Huba\'s words: '+FAQ[1][1]];
+ if(/cv|resume/.test(n))return ['You can download Huba\'s CV from the About page.',[['Open About',()=>{location.hash='about'}]]];
+ if(/game|play|fun/.test(n)){const L=P.filter(p=>p.cat==='games'||p.cat==='personal'&&/game|tennis|ninja|puzzle|tidy|rock|runner|box/i.test(p.title));return ['Here are the games. The hand games use your webcam, and the escape room also comes in VR:',L.slice(0,8).map(p=>[p.title,openId(p.id)])]}
+ if(/best|start|favourite|favorite|proud|highlight|top/.test(n))return ['Good places to start are the three case studies, or the VR escape room:',[...CASES.map(c=>[c.title,openId(c.id)]),['Data Privacy VR',openId('privacy-vr')]]];
+ const W=words(q);if(!W.length)return ['Try asking about a project, a tool like Power BI, or Huba\'s experience.'];
+ const sc=t=>W.reduce((a,w)=>a+(norm(t).includes(w)?1:0),0);
+ const f=FAQ.map(([qq,a])=>[sc(qq)*2+sc(a),qq,a]).sort((x,y)=>y[0]-x[0])[0];
+ const pr=P.map(p=>[sc(p.title)*3+sc(p.tools.join(' '))*2+sc(p.sum+' '+p.pts.join(' ')+' '+CATS[p.cat][0]),p]).filter(x=>x[0]>0).sort((x,y)=>y[0]-x[0]).slice(0,5);
+ const jb=JOBS.find(j=>W.some(w=>norm(j[0]+' '+j[1]).includes(w)));
+ if(f[0]>=3&&(!pr.length||f[0]>=pr[0][0]))return ['In Huba\'s words: '+f[2]];
+ if(pr.length)return [pr.length===1?'This project matches:':'These projects match:',pr.map(([,p])=>[p.title,openId(p.id)])];
+ if(jb)return [`${jb[0]} at ${jb[1]} (${jb[2]}): ${jb[3].join('; ')}.`];
+ if(f[0]>0)return ['In Huba\'s words: '+f[2]];
+ return ['I couldn\'t find that in the portfolio. You could ask Huba directly at '+EMAIL+'.']};
+let sample=null,hist=[];
+const KNOW=()=>['ABOUT HUBA: Application & Infrastructure Advisor (current role, Dubai) since Mar 2026. HR professional and MBA graduate (Systems with Business & Data Analysis), 3+ years across HR operations, digital learning systems and data analytics. Contact: email '+EMAIL+' and LinkedIn https://www.linkedin.com/in/huba-rahman-070424189/ only.',
+ 'CAREER: '+JOBS.map(j=>`${j[0]}, ${j[1]}, ${j[2]}: ${j[3].join('; ')}`).join(' | ')+' | '+EARLY.map(e=>e.join(', ')).join(' | '),
+ 'EDUCATION: CIPD Qualifications, Human Resources Management, Oct 2024 – Jan 2026; MBA/PGDM Systems with Business & Data Analysis, Osmania University 2022–2024; BBA Management & HR, Osmania University 2019–2022. TOP SKILLS: Human Resources, Stakeholder Management, Employee Recognition. Based in Dubai. LANGUAGES: English, Hindi, Urdu (fluent), Arabic (basic).',
+ 'CERTIFICATIONS: '+CERTS.map(c=>c[0]+(c[1]?' ('+c[1]+')':'')).join('; '),
+ 'PROJECTS (id | title | area | when | status | summary | impact | details | tools):\n'+P.map(p=>[p.id,p.title,CATS[p.cat][0],p.date,p.status,p.sum,IMPACT[p.id]||'',p.pts.join('; '),p.tools.join(', ')].join(' | ')).join('\n'),
+ 'CASE STUDIES (id | title): '+CASES.map(c=>c.id+' | '+c.title+' | problem: '+c.problem.join(' ')+' | result: '+c.result.join(' ')).join('\n'),
+ 'FAQ: '+FAQ.map(f=>f.join(' A: ')).join(' | ')].join('\n\n');
+const RULES='You are the friendly guide on Huba Rahman\'s portfolio website. Answer visitors\' questions about Huba and her work in 1–4 short sentences of plain, warm English, in the third person (Huba / she). Use ONLY the facts below. Never invent projects, numbers, dates, employers or opinions; if something is not covered, say so and suggest emailing Huba. Never share any contact detail except the email and LinkedIn (https://www.linkedin.com/in/huba-rahman-070424189/). Do not discuss how the site was built or which tools were used to make the portfolio itself. When a project, case study or section would help, call the tools to open it for the visitor. To walk someone through the site, call start_tour.\n\nFACTS:\n';
+const TOOLS=()=>[
+ {name:'open_project',description:'Open a project or case study for the visitor by its id.',inputSchema:{type:'object',properties:{id:{type:'string'}},required:['id']},execute:({id})=>{if(!P.some(p=>p.id===id)&&!CASES.some(c=>c.id===id))throw new Error('unknown id');location.hash=id;return 'opened '+id}},
+ {name:'go_to_section',description:'Show a section of the site: home, work, timeline, about, faq or contact.',inputSchema:{type:'object',properties:{section:{type:'string',enum:['home','work','timeline','about','faq','contact']}},required:['section']},execute:({section})=>{location.hash=section;return 'showing '+section}},
+ {name:'start_tour',description:'Start the guided, step-by-step walkthrough of the whole portfolio.',inputSchema:{type:'object',properties:{}},execute:()=>{setTimeout(()=>{toggleAsk(false);tourGo(0)},600);return 'tour started'}}];
+async function askIt(q){q=q.trim();if(!q)return;addMsg('me',q);askq.value='';
+ if(sample){const d=addMsg('bot','');d.innerHTML='<span class="dots3"><i></i><i></i><i></i></span>';hist.push({role:'user',content:q});
+  const convo=hist.slice(-8);convo[0]={role:'user',content:(convo.length===hist.length?'':'(Earlier messages trimmed.)\n')+RULES+KNOW()+'\n\nVISITOR: '+convo[0].content};
+  try{const r=await sample(convo,{tools:TOOLS(),modelTier:'quick',cache:false,onText:({text})=>{if(text&&text!=='Thinking...')d.textContent=text;msgs.scrollTop=msgs.scrollHeight}});d.textContent=r.text||'Done.';hist.push({role:'assistant',content:r.text||''});return}
+  catch(e){d.remove();hist.pop();if(e&&e.code==='not_granted'){sample=null;document.getElementById('askmode').textContent='Answers come from this portfolio'}}}
+ const [t,acts]=local(q);addMsg('bot',t,acts)}
+document.getElementById('askf').onsubmit=e=>{e.preventDefault();askIt(askq.value)};
+if(window.claude&&typeof window.claude.use==='function'){window.claude.use('sample').then(s=>{if(s){sample=s;document.getElementById('askmode').textContent='Smart answers on · from this portfolio'}}).catch(()=>{})}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!tour.hidden)tourGo(-1);else if(!ask.hidden&&!veil.classList.contains('on'))toggleAsk(false)}});
+
+/* builds by area: Apache ECharts, with a plain bar list if the library can't load */
+let mixChart=null;
+{const box=document.getElementById('mix');const rows=Object.entries(CATS).map(([k,v])=>({k,name:v[0],c:v[2],n:cnt(k)})).filter(r=>r.n).sort((a,b)=>a.n-b.n);
+ const pick=k=>{cat=k;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.c===k));renderGrid();location.hash='work'};
+ if(window.echarts){const el=document.createElement('div');box.appendChild(el);mixChart=echarts.init(el,null,{renderer:'svg'});
+  const narrow=()=>box.clientWidth<520;
+  const opt=()=>({animationDuration:calmV?0:1400,animationEasing:'cubicOut',grid:{left:narrow()?92:150,right:44,top:6,bottom:6},
+   xAxis:{type:'value',show:false,max:Math.max(...rows.map(r=>r.n))+2},
+   yAxis:{type:'category',data:rows.map(r=>r.name),axisLine:{show:false},axisTick:{show:false},axisLabel:{color:'#c6cce0',fontSize:narrow()?11:13,fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif",width:narrow()?84:140,overflow:'truncate'}},
+   tooltip:{trigger:'item',backgroundColor:'rgba(13,21,48,.95)',borderColor:'rgba(255,255,255,.14)',textStyle:{color:'#f3f4fb'},formatter:p=>esc(p.name)+': '+p.value+' builds'},
+   series:[{type:'bar',barWidth:'58%',data:rows.map(r=>({value:r.n,name:r.name,k:r.k,itemStyle:{borderRadius:[0,8,8,0],color:new echarts.graphic.LinearGradient(0,0,1,0,[{offset:0,color:r.c+'55'},{offset:1,color:r.c}]),shadowBlur:14,shadowColor:r.c+'66'}})),
+    label:{show:true,position:'right',color:'#f3f4fb',fontFamily:"Anton,Impact,sans-serif",fontSize:18},emphasis:{itemStyle:{shadowBlur:24}}}]});
+  let shown=false;const go=()=>{if(shown)return;shown=true;mixChart.setOption(opt())};
+  const seen=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){go();seen.disconnect()}},{threshold:.3});seen.observe(box);
+  mixChart.on('click',p=>{if(p.data&&p.data.k)pick(p.data.k)});
+  const mixRO=new ResizeObserver(()=>{mixChart.resize();if(shown)mixChart.setOption(opt())});mixRO.observe(box)}
+ else{const mx=Math.max(...rows.map(r=>r.n));box.innerHTML='<div class="chartfall">'+rows.slice().reverse().map(r=>`<div style="--c:${r.c}"><span>${esc(r.name)}</span><i style="width:${r.n/mx*100}%"></i><b>${r.n}</b></div>`).join('')+'</div>'}}
+
+/* scroll motion: GSAP + ScrollTrigger (skipped for reduced motion or if the library can't load) */
+if(window.gsap&&window.ScrollTrigger&&!calmV){gsap.registerPlugin(ScrollTrigger);
+ gsap.to('#scene',{yPercent:18,scale:.88,opacity:.55,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ gsap.to('.hero .ftag',{yPercent:-120,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ document.querySelectorAll('.wave').forEach(w=>gsap.fromTo(w.querySelectorAll('path'),{xPercent:i=>[-4,3,-2][i]||0},{xPercent:i=>[4,-3,2][i]||0,ease:'none',scrollTrigger:{trigger:w,start:'top bottom',end:'bottom top',scrub:true}}));
+ document.querySelectorAll('#cases .case').forEach((c,i)=>{const im=c.querySelector('.cimg');if(im)gsap.from(im,{x:i%2?90:-90,rotate:i%2?4:-4,opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 82%'}})});
+ const countUp=el=>{const raw=el.textContent,m=raw.match(/^([\d,.]+)(.*)$/);if(!m)return;const end=parseFloat(m[1].replace(/,/g,'')),comma=m[1].includes(','),o={v:0};
+  gsap.to(o,{v:end,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 90%'},onUpdate:()=>{const v=Math.round(o.v);el.textContent=(comma?v.toLocaleString('en-US'):v)+m[2]},onComplete:()=>{el.textContent=raw}})};
+ document.querySelectorAll('#stats .stat b,#split .stat b').forEach(countUp);
+ gsap.from('#show .slide .tilt',{y:60,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'#show',start:'top 80%'}})}
+
+/* routing */
+const V=['home','work','timeline','about'];
+const showV=v=>{V.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));document.querySelectorAll('.nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});reveal();if(window.ScrollTrigger)setTimeout(()=>ScrollTrigger.refresh(),50);if(mixChart)setTimeout(()=>mixChart.resize(),50)};
+const route=()=>{const h=location.hash.slice(1)||'home';
+if(h==='contact'||h==='faq'){lastView='about';veil.classList.remove('on');document.body.style.overflow='';showV('about');setTimeout(()=>{const el=document.getElementById(h);el.classList.add('in');el.scrollIntoView({behavior:'smooth',block:'start'})},60)}
+else if(V.includes(h)){lastView=h;veil.classList.remove('on');document.body.style.overflow='';showV(h);window.scrollTo(0,0)}
+else if(openP(h)||openCase(h)){if(!document.querySelector('.view.on'))showV(lastView)}
+else location.hash='home'};
+renderGrid();window.addEventListener('hashchange',route);route();
+
+/* starfield, cursor glow and orb parallax */
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=document.getElementById('sky'),cx=cv.getContext('2d');let stars=[],W=0,H=0;
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);stars=Array.from({length:Math.round(W*H/5200)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,a:Math.random(),v:Math.random()*.02+.004,g:Math.random()<.08}))};
+const draw=()=>{cx.clearRect(0,0,W,H);for(const s of stars){s.a+=s.v;const o=.25+Math.abs(Math.sin(s.a))*.75;cx.globalAlpha=o;cx.fillStyle=s.g?'#e2b46a':'#dfe4ff';cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill()}if(!calm)requestAnimationFrame(draw)};
+size();draw();addEventListener('resize',size);
+const scene=document.getElementById('scene'),root=document.documentElement;
+if(!calm&&matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{root.style.setProperty('--mx',e.clientX+'px');root.style.setProperty('--my',e.clientY+'px');const dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;scene.style.transform=`translate(${dx*-18}px,${dy*-14}px)`},{passive:true});
+}
+</script>
+</body>
+</html>
