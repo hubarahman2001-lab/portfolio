@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Huba Rahman · 2026</title>
+<meta name="description" content="Huba Rahman, Application &amp; Infrastructure Advisor in Dubai: learning games, VR, Power Apps, automations and dashboards I've designed and built.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Huba Rahman · Things I've designed &amp; built">
+<meta property="og:description" content="Learning games, VR, Power Apps, automations and dashboards. Application &amp; Infrastructure Advisor, Dubai.">
+<meta property="og:url" content="https://hubarahman2001-lab.github.io/portfolio/">
+<meta property="og:image" content="https://hubarahman2001-lab.github.io/portfolio/images/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hubarahman2001-lab.github.io/portfolio/images/og.jpg">
+<meta name="theme-color" content="#070b1c">
 <style>
 /* VOICE: cinematic, proud, a little cosmic: the Canva look, pushed further
    IDEA: a studio showreel set in a night sky: one glowing planet, orbiting projects
@@ -60,13 +70,24 @@ main{max-width:1260px;margin:0 auto;padding:0 max(4vw,18px) 120px}
 .hero h1 .ln{padding-top:.06em}
 .lede{color:var(--soft);font-size:18px;max-width:54ch;margin:0 0 30px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{position:relative;display:inline-flex;align-items:center;gap:10px;border-radius:8px;padding:14px 22px;min-height:50px;font-weight:700;font-size:14px;letter-spacing:.02em;text-decoration:none;cursor:pointer;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03);backdrop-filter:blur(6px);transition:transform .2s,box-shadow .2s,background .2s}
-.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.07)}
-.btn.red{background:linear-gradient(135deg,#ff3b52,#c4122a);border-color:transparent;color:#fff;box-shadow:0 14px 34px -10px rgba(227,36,59,.8),inset 0 1px 0 rgba(255,255,255,.25)}
-.btn.red:hover{box-shadow:0 18px 44px -10px rgba(227,36,59,.95),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 4px;font-weight:700;font-size:14.5px;letter-spacing:.01em;color:var(--ink);text-decoration:none;cursor:pointer;border:0;background:none;font-family:inherit}
+.btn .bl{background:linear-gradient(90deg,var(--gold),var(--pink)) left bottom/0 2px no-repeat,linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.22)) left bottom/100% 1px no-repeat;padding-bottom:5px;transition:background-size .45s cubic-bezier(.2,.8,.2,1)}
+.btn:hover .bl,.btn:focus-visible .bl{background-size:100% 2px,100% 1px}
+.btn .ba{display:inline-block;color:var(--gold);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.btn:hover .ba{transform:translate(3px,-2px) rotate(-8deg)}
+.btn.red{isolation:isolate;overflow:hidden;gap:14px;padding:0 6px 0 22px;min-height:52px;border-radius:999px;color:#fff;background:#14101f;border:1px solid transparent;background:linear-gradient(#14101f,#14101f) padding-box,linear-gradient(120deg,#ff3b52,#e2b46a 50%,#ff5f9e) border-box;box-shadow:0 16px 40px -18px rgba(227,36,59,.9);transition:box-shadow .3s,translate .25s}
+.btn.red .bl{background:none;padding:0;position:relative;z-index:1}
+.btn.red .ba{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#ff3b52,#c4122a);color:#fff;font-size:16px;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.btn.red::before{content:"";position:absolute;z-index:0;right:6px;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:linear-gradient(135deg,#ff3b52,#c4122a);transform:scale(1);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.btn.red:hover::before,.btn.red:focus-visible::before{transform:scale(var(--fill,9))}
+.btn.red:hover .ba{transform:rotate(-45deg);background:rgba(255,255,255,.18)}
+.btn.red::after{content:"";position:absolute;z-index:2;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+.btn.red:hover::after{transform:translateX(120%);transition:transform .8s}
+.btn.red:hover{box-shadow:0 22px 50px -16px rgba(227,36,59,1)}
+.btn.red.plain{padding:0 22px}.btn.red.plain::before{right:50%;margin-right:-20px;transform:scale(0)}.btn.red.plain:hover::before{transform:scale(9)}
 .scene{position:relative;aspect-ratio:1/1;max-height:620px;width:100%;transition:transform .4s ease-out}
 .halo{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(240,70,110,.35),rgba(123,92,255,.15) 45%,transparent 70%);filter:blur(30px);animation:breathe 7s ease-in-out infinite}
-.orb{position:absolute;inset:19%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 34% 30%,#fff1de 0,#ffb39a 8%,#f0466e 26%,#b02a8f 46%,#5a2ea8 68%,#21164f 88%);box-shadow:0 0 120px 10px rgba(227,36,59,.35),inset -34px -44px 80px rgba(8,8,40,.6),inset 10px 12px 30px rgba(255,220,200,.25);animation:breathe 7s ease-in-out infinite}
+.orb{position:absolute;inset:19%;border-radius:50%;overflow:hidden;pointer-events:auto;cursor:grab;touch-action:none;will-change:transform;background:radial-gradient(circle at var(--hx,34%) var(--hy,30%),#fff1de 0,#ffb39a 8%,#f0466e 26%,#b02a8f 46%,#5a2ea8 68%,#21164f 88%);box-shadow:0 0 120px 10px rgba(227,36,59,.35),inset -34px -44px 80px rgba(8,8,40,.6),inset 10px 12px 30px rgba(255,220,200,.25);animation:breathe 7s ease-in-out infinite}
 .orb::before{content:"";position:absolute;inset:-30%;background:conic-gradient(from 0deg,transparent 0 20%,rgba(255,255,255,.14) 30%,transparent 40% 70%,rgba(123,92,255,.25) 80%,transparent 90%);animation:spin 18s linear infinite;mix-blend-mode:screen}
 .orb::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 70% 80%,rgba(88,211,200,.35),transparent 40%)}
 @keyframes breathe{50%{transform:scale(1.035)}}
@@ -116,6 +137,30 @@ main{max-width:1260px;margin:0 auto;padding:0 max(4vw,18px) 120px}
 .frame .vp img,.frame .vp svg.mk{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 .tilt{transform:perspective(1400px) rotateY(-9deg) rotateX(4deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .slide:hover .tilt{transform:perspective(1400px) rotateY(-3deg) rotateX(1deg) scale(1.02)}
+.reel{position:relative;height:clamp(260px,34vw,430px);perspective:1500px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;margin-top:6px}
+.reel.drag{cursor:grabbing}.reel:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:20px}
+.ring{position:absolute;inset:0;transform-style:preserve-3d}
+.rc{position:absolute;left:50%;top:50%;width:var(--cw);padding:0;border:0;background:none;transform-style:preserve-3d;cursor:pointer;transition:filter .45s,opacity .45s;backface-visibility:hidden}
+.rc .frame{box-shadow:0 40px 80px -30px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.4),0 30px 90px -40px var(--c)}
+.rc:not(.on){filter:brightness(.5) saturate(.6)}
+.rc.on .frame{box-shadow:0 50px 100px -30px rgba(0,0,0,.9),0 0 0 1px rgba(226,180,106,.5),0 30px 110px -30px var(--c)}
+.reel::after{content:"";position:absolute;left:12%;right:12%;bottom:-6%;height:30px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);pointer-events:none}
+.rinfo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:end;margin-top:22px;padding:clamp(20px,3vw,32px);border-radius:22px;border:1px solid var(--line);background:radial-gradient(70% 140% at 0% 0%,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%),var(--panel);transition:background .5s}
+.rinfo h3{font-size:clamp(36px,4.2vw,58px);margin:10px 0 8px}.rinfo p{color:var(--soft);margin:0 0 14px;font-size:16.5px}
+.rinfo .btns{justify-content:flex-end}.rinfo .rnum{font:400 15px var(--df);color:var(--mute);letter-spacing:.12em}
+@media(max-width:900px){.rinfo{grid-template-columns:1fr}.rinfo .btns{justify-content:flex-start}}
+.orb.grab{cursor:grabbing}
+.chint{color:var(--mute);font-size:14px;margin:-12px 0 18px}
+.scene{user-select:none;-webkit-user-select:none}.scene .moon,.scene .rings,.scene .halo,.scene .ftag{pointer-events:none}
+.orbhint{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);font:600 11px/1 'Plus Jakarta Sans';letter-spacing:.16em;text-transform:uppercase;color:var(--mute);pointer-events:none;transition:opacity .6s;white-space:nowrap}
+.orbhint.gone{opacity:0}
+.tkit{display:grid;gap:14px;margin-top:14px}
+.tkg{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:baseline;padding-top:12px;border-top:1px solid var(--line)}
+.tkg:first-child{border-top:0;padding-top:0}
+.tkh{display:flex;align-items:center;gap:8px;font:700 11px/1.3 'Plus Jakarta Sans';letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.tkh::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c);box-shadow:0 0 12px var(--c);flex:none}
+.tkl{display:flex;flex-wrap:wrap;gap:6px 14px}
+@media(max-width:640px){.tkg{grid-template-columns:1fr;gap:8px}.mail .addr{font-size:clamp(20px,6.4vw,32px);word-break:keep-all;overflow-wrap:normal;white-space:nowrap}}
 /* cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
 .card{position:relative;display:flex;flex-direction:column;text-align:left;padding:0;border:0;background:transparent;cursor:pointer;border-radius:18px;isolation:isolate;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
@@ -141,10 +186,26 @@ main{max-width:1260px;margin:0 auto;padding:0 max(4vw,18px) 120px}
 .chip[aria-pressed=true]{border-color:transparent;color:#fff;background:linear-gradient(135deg,#ff3b52,#a3163a);box-shadow:0 8px 24px -8px rgba(227,36,59,.8)}
 .chip small{opacity:.7;margin-left:6px}
 .search{width:100%;max-width:460px;font-size:16px;padding:15px 18px 15px 46px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(13,21,48,.8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%239ba5c6' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") no-repeat 16px 50%;color:var(--ink)}
-.tag{display:inline-block;font:700 11px 'Plus Jakarta Sans';letter-spacing:.12em;text-transform:uppercase;padding:7px 11px;border:1px solid rgba(88,211,200,.35);color:var(--teal);border-radius:4px;white-space:nowrap;background:rgba(88,211,200,.05)}
+.tag{display:inline-flex;align-items:center;gap:1px;font:500 12.5px/1 ui-monospace,'SF Mono',Menlo,Consolas,monospace;letter-spacing:0;text-transform:lowercase;padding:0;border:0;background:none;color:color-mix(in srgb,var(--teal) 85%,#fff);white-space:nowrap}
+.tag::before{content:"#";color:var(--mute);margin-right:1px}
 .pagehead{padding:60px 0 10px;position:relative}
 .pagehead h2{font-size:clamp(58px,8.6vw,124px);margin:14px 0 14px}
 .pagehead .ghost{position:absolute;right:0;top:30px;font:400 clamp(90px,16vw,230px)/1 var(--df);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);pointer-events:none;text-transform:uppercase}
+/* journey orbit: cards scatter → circle → rainbow arc as you scroll (idea from Scroll Morph Hero, rebuilt in plain JS) */
+.orbit{position:relative;height:420vh;margin:6px 0 50px}
+.ostage{position:sticky;top:70px;height:calc(100vh - 86px);min-height:460px;overflow:hidden;border-radius:26px;border:1px solid var(--line);background:radial-gradient(55% 55% at 50% 60%,rgba(123,92,255,.20),transparent 70%),radial-gradient(40% 40% at 20% 20%,rgba(227,36,59,.12),transparent 70%),linear-gradient(160deg,rgba(20,30,62,.92),rgba(9,14,32,.97))}
+.ocards{position:absolute;inset:0}
+.oc{position:absolute;left:0;top:0;width:var(--w);height:calc(var(--w)*.66);padding:0;border:1px solid rgba(255,255,255,.2);border-radius:10px;overflow:hidden;background:#0b1230;cursor:pointer;box-shadow:0 16px 30px -14px rgba(0,0,0,.8),0 0 24px -8px var(--c);will-change:transform,opacity;transition:box-shadow .3s}
+.oc img,.oc svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none}
+.oc.on{border-color:var(--gold);box-shadow:0 20px 40px -14px rgba(0,0,0,.8),0 0 40px -4px var(--c)}
+.ocenter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;width:min(460px,74%);z-index:2}
+.oyear{font:400 clamp(60px,9.5vw,136px)/.9 var(--df);color:transparent;-webkit-text-stroke:1.5px var(--gold);letter-spacing:.01em}
+.otitle{margin-top:12px;font-weight:700;font-size:clamp(16px,1.6vw,20px);color:var(--ink);min-height:2.9em;text-wrap:balance}
+.otitle small{display:block;color:var(--mute);font-weight:500;font-size:13px;margin-top:2px}
+.ohint{margin-top:6px;color:var(--gold);font:700 11px 'Plus Jakarta Sans';letter-spacing:.18em;text-transform:uppercase}
+.obar{position:absolute;left:24px;right:24px;bottom:16px;height:3px;background:rgba(255,255,255,.08);border-radius:2px;z-index:2}.obar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:2px}
+.otick{position:absolute;bottom:26px;transform:translateX(-50%);font:700 10px 'Plus Jakarta Sans';letter-spacing:.14em;color:var(--mute);z-index:2}
+@media(max-width:640px){.otick{display:none}.oyear{font-size:52px}.orbit{height:360vh}.ostage{top:60px;height:calc(100vh - 150px);border-radius:18px}.ohint{font-size:10px}}
 /* timeline */
 .tlw{position:relative}
 .month{position:relative;display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:30px;padding:38px 0;border-top:1px solid var(--line)}
@@ -186,10 +247,23 @@ main{max-width:1260px;margin:0 auto;padding:0 max(4vw,18px) 120px}
 .lang{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);position:relative}.lang:first-child{border-top:0}
 .lang b{font:400 24px var(--df);text-transform:uppercase}.meter{display:flex;gap:4px}.meter i{width:22px;height:6px;border-radius:3px;background:rgba(255,255,255,.12)}.meter i.on{background:linear-gradient(90deg,var(--red),var(--gold))}
 .certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.cert{display:flex;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:transform .2s,border-color .2s}
-.cert:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 70%,transparent)}
-.cert i{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:400 15px var(--df);font-style:normal;color:#fff;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 40%,#0a1124));box-shadow:0 8px 20px -8px var(--c)}
-.cert b{display:block;font-size:14.5px;line-height:1.3}.cert span{color:var(--mute);font-size:12px}
+.cert{all:unset;box-sizing:border-box;display:grid;cursor:pointer;perspective:900px;border-radius:14px;-webkit-tap-highlight-color:transparent}
+.cert:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.cert .cf,.cert .cb{grid-area:1/1;display:flex;gap:14px;align-items:center;border-radius:14px;padding:14px 16px;min-height:76px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .7s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
+.cert .cf{position:relative;overflow:hidden;background:radial-gradient(160px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--c) 22%,transparent),transparent 70%),var(--panel);border:1px solid var(--line)}
+.cert .cb{transform:rotateY(180deg);flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 55%,#1a1030),color-mix(in srgb,var(--c) 20%,#0d1530));border:1px solid color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 18px 40px -20px var(--c)}
+.cert .cb small{font:700 10.5px 'Plus Jakarta Sans';letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.cert .cb span{font-size:13px;line-height:1.4;color:#fff}
+.cert[aria-pressed=true] .cf{transform:rotateY(-180deg)}
+.cert[aria-pressed=true] .cb{transform:rotateY(0)}
+.cert:hover .cf{border-color:color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 16px 34px -18px var(--c);transform:translateY(-3px)}
+.cert[aria-pressed=true]:hover .cf{transform:rotateY(-180deg)}
+.cert .cf i{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:400 15px var(--df);font-style:normal;color:#fff;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 40%,#0a1124));box-shadow:0 8px 20px -8px var(--c)}
+.cert .cf i{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.cert:hover .cf i{transform:rotate(-8deg) scale(1.08)}
+.cert b{display:block;font-size:14.5px;line-height:1.3;color:var(--ink)}
+.cert .cf>span>span{color:var(--mute);font-size:12px}
+.cflip{margin-left:auto;align-self:flex-start;font-style:normal;font-size:14px;color:var(--mute);opacity:.55;transition:transform .5s,opacity .3s,color .3s}
+.cert:hover .cflip{opacity:1;color:var(--c);transform:rotate(180deg)}
 @media(max-width:900px){.trio{grid-template-columns:1fr}}
 .frame .vp,.th{isolation:isolate}
 video.clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .45s;z-index:3;background:#0b1230}
@@ -279,7 +353,7 @@ video.clip.on{opacity:1}
 .sugg{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px}
 .ask form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
 .ask input{flex:1;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(7,13,31,.7);color:var(--ink)}
-.ask form .btn{min-height:46px;padding:0 16px}
+.ask form .btn{min-height:46px}
 .dots3{display:inline-flex;gap:4px}.dots3 i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:pulse 1s infinite}.dots3 i:nth-child(2){animation-delay:.2s}.dots3 i:nth-child(3){animation-delay:.4s}
 .tour{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:47;width:min(460px,calc(100vw - 24px));padding:20px 22px;border-radius:18px;border:1px solid rgba(226,180,106,.45);background:linear-gradient(170deg,rgba(24,34,70,.98),rgba(10,16,38,.98));box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pop .3s ease}
 .tour[hidden]{display:none}
@@ -377,7 +451,7 @@ video.clip.on{opacity:1}
     <div class="scene" id="scene" aria-hidden="true">
       <div class="halo"></div>
       <svg class="rings" viewBox="0 0 400 400"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#f0466e" stop-opacity=".6"/><stop offset="1" stop-color="#7b5cff" stop-opacity=".1"/></linearGradient></defs><ellipse cx="200" cy="200" rx="192" ry="118" fill="none" stroke="url(#rg)" stroke-width="1.2" transform="rotate(-20 200 200)"/><ellipse cx="200" cy="200" rx="178" ry="178" fill="none" stroke="rgba(255,255,255,.07)" stroke-dasharray="2 6"/><ellipse cx="200" cy="200" rx="148" ry="192" fill="none" stroke="rgba(123,92,255,.32)" transform="rotate(30 200 200)"/></svg>
-      <div class="orb"></div>
+      <div class="orb" id="orb"></div><div class="orbhint" id="orbhint">Drag, flick or poke the planet</div>
       <div class="moon" style="--t:16s;--c:#e2b46a;--s:12px"></div>
       <div class="moon" style="--t:24s;--c:#58d3c8;--s:8px;inset:12%;animation-direction:reverse"></div>
       <div class="moon" style="--t:34s;--c:#f0466e;--s:6px;inset:1%"></div>
@@ -391,10 +465,11 @@ video.clip.on{opacity:1}
   <section class="chartwrap rv" aria-labelledby="mixh"><div><div class="eyebrow">By the numbers</div><h2 class="d" id="mixh">What I <em class="acc">build</em></h2><p>Every project in this portfolio, counted by area. Tap a bar to see that area's work.</p></div><div class="chartbox" id="mix"></div></section>
   <svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C150 30 300 100 450 72 S750 20 900 58 S1100 96 1200 60 V120 H0Z" fill="rgba(123,92,255,.10)"/><path d="M0 86 C200 56 340 112 520 90 S820 50 980 80 S1140 104 1200 86 V120 H0Z" fill="rgba(240,70,110,.10)"/><path d="M0 102 C180 86 360 118 560 104 S880 82 1040 100 S1160 112 1200 104 V120 H0Z" fill="rgba(226,180,106,.10)"/></svg>
   <div class="sechead rv"><div><div class="eyebrow">Featured · Showreel</div><h2 class="d">Selected <em class="acc">work</em></h2></div><div class="arrows"><button class="ab" id="prev" aria-label="Previous">←</button><button class="ab" id="next" aria-label="Next">→</button></div></div>
-  <div class="show rv" id="show"></div>
+  <div class="reel rv" id="show" tabindex="0" aria-roledescription="carousel" aria-label="Selected work: drag, swipe or use the arrow keys"><div class="ring" id="ring"></div></div>
   <div class="dots" id="dots"></div>
+  <div class="rinfo" id="rinfo" aria-live="polite"></div>
   <svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C150 30 300 100 450 72 S750 20 900 58 S1100 96 1200 60 V120 H0Z" fill="rgba(123,92,255,.10)"/><path d="M0 86 C200 56 340 112 520 90 S820 50 980 80 S1140 104 1200 86 V120 H0Z" fill="rgba(240,70,110,.10)"/><path d="M0 102 C180 86 360 118 560 104 S880 82 1040 100 S1160 112 1200 104 V120 H0Z" fill="rgba(226,180,106,.10)"/></svg>
-  <div class="sechead rv" style="margin-top:40px"><div><div class="eyebrow">Deep dives</div><h2 class="d">Case <em class="acc">studies</em></h2></div></div>
+  <div class="sechead rv" style="margin-top:40px"><div><div class="eyebrow">Deep dives</div><h2 class="d">Featured <em class="acc">projects</em></h2></div></div>
   <div class="cases" id="cases"></div>
 </section>
 
@@ -408,6 +483,7 @@ video.clip.on{opacity:1}
 
 <section class="view" id="v-timeline">
   <div class="pagehead"><span class="ghost">2021–26</span><div class="eyebrow">Role by role</div><h2 class="d">The <em class="acc">journey</em></h2><p class="lede">From a salary calculator in my first HR internship in 2021 to VR games in 2026, role by role.</p></div>
+  <section class="orbit" id="orbit" aria-label="Journey at a glance"><div class="ostage" id="ostage"><div class="ocards" id="ocards"></div><div class="ocenter" id="ocenter"><div class="oyear" id="oyear">2021–26</div><div class="otitle" id="otitle">Every role, every build<small>From a salary calculator to VR games</small></div><div class="ohint" id="ohint">Scroll to travel through the years ↓</div></div><div id="oticks"></div><div class="obar"><i id="obar"></i></div></div></section>
   <div id="tl" class="tlw"></div>
 </section>
 
@@ -419,7 +495,7 @@ video.clip.on{opacity:1}
       <p>Before that I worked in talent acquisition and HR operations, from screening and interviews to onboarding and UAE visa coordination. That's why so much of what I build is about people: learning games, onboarding trackers and tools that make support faster.</p>
       <p class="btns" style="margin:18px 0 0"><a class="btn red" href="cv/Huba_Rahman_CV.pdf" target="_blank" rel="noopener">Download CV ↓</a><a class="btn" href="#contact">Contact ↓</a><a class="btn" href="https://www.linkedin.com/in/huba-rahman-070424189/" target="_blank" rel="noopener">LinkedIn ↗</a></p>
     </div>
-    <div class="panel"><h3 class="d">Toolkit</h3><div class="tools" id="toolkit"></div></div>
+    <div class="panel"><h3 class="d">Toolkit</h3><div class="tkit" id="toolkit"></div></div>
   </div>
   <div class="split" id="split"></div>
   <div class="sechead rv" style="margin-top:70px"><div><div class="eyebrow">Experience</div><h2 class="d">The <em class="acc">career</em> so far</h2></div></div>
@@ -429,12 +505,12 @@ video.clip.on{opacity:1}
     <div class="panel rv"><h3 class="d">Languages</h3><div id="lang"></div></div>
   </div>
   <div class="sechead rv" style="margin-top:70px"><div><div class="eyebrow">Certifications</div><h2 class="d"><span id="ccount"></span> <em class="acc">certified</em></h2></div></div>
-  <div class="certs" id="certs"></div>
+  <p class="chint">Tap a certificate to flip it and see what it covers.</p><div class="certs" id="certs"></div>
   <div class="sechead rv" id="faq" style="margin-top:70px"><div><div class="eyebrow">Questions</div><h2 class="d">Good to <em class="acc">know</em></h2></div></div>
   <div class="faqwrap"><aside class="faqside rv"><p class="lede" style="margin:0 0 18px">Quick answers to what people usually ask. Can't find yours?</p><div class="btns"><button class="btn red" type="button" id="faqask">Ask the guide</button><a class="btn" href="#contact">Email me</a></div></aside><div class="faq" id="faqlist"></div></div>
   <section class="contact rv" id="contact"><div class="eyebrow">Contact</div><h2 class="d">Let's <em class="acc">talk</em></h2><p class="lede">Email me, or connect with me on LinkedIn.</p>
    <div class="mail"><a class="addr" href="mailto:hubarahman2001@gmail.com">hubarahman2001@gmail.com</a><button class="btn red" id="copymail" type="button">Copy email</button><a class="btn" href="https://www.linkedin.com/in/huba-rahman-070424189/" target="_blank" rel="noopener">LinkedIn ↗</a></div><p class="up" id="copied" aria-live="polite"></p></section>
-  <p class="foot"><span>Screenshots taken from my live builds</span><span>Last updated 28 November 2026</span></p>
+  <p class="foot"><span>Private journal · Screenshots taken from my GitHub builds</span><span>Last updated 30 November 2026</span></p>
 </section>
 </main>
 
@@ -453,36 +529,36 @@ video.clip.on{opacity:1}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
 <script>
 {
-const CATS={pilot:['New LMS pilot','NP','#7a7fd6'],mlz:['LMS','LM','#e3243b'],apps:['Power Apps','PA','#7b5cff'],ops:['Productivity & archive','OP','#2bb3c4'],games:['Learning games','LG','#f0466e'],collab:['Challenges','CC','#e2b46a'],personal:['Personal builds','PB','#21c3a0'],early:['Earlier roles','ER','#d16ba5']};
-const SHOTS=new Set(['course-revision','de-intake','mailbox','governance','linkedin-hub','one-app','hr-millionaire','voice-runner','Jul–Aug 2026','memory-book','box-stacking','privacy-vr','hand-games','hg-rps','hg-tidy','hg-puzzle','hg-tennis','hg-fruit','privacy-escape','gym-coach']);
-const MK={'pilot-leaderboard':'dash','pilot-powerbi':'dash','pilot-pipeline':'flow','pilot-flows':'flow','pilot-email':'mail','linkedin-hub':'app','mlz-recon':'sheet','governance':'dash','course-revision':'app','course-list':'app','faq':'faq','one-app':'app','de-intake':'app','rollout':'app','mailbox':'mail','actuals':'cal','sapjam':'archive','dangerous-goods':'game','counter-intel':'game','datawings':'dash','ai-coach':'chat','guess-who':'faces','seasonal-cards':'card','apparel-recruit':'sheet','apparel-buddy':'faces','apparel-visa':'flow','gaotek-reports':'dash','gaotek-records':'sheet','gaotek-audit':'archive','aavtr-reports':'dash','aavtr-newjoiner':'app','aavtr-sourcing':'faces','salary-calc':'calc','phish-guard':'mail','spot-phish':'mail','aisle-run':'game','dead-ward':'game','last-refuge':'game','study-hub':'faq','reel-maker':'app'};
+const CATS={pilot:['New LMS pilot','NP','#7a7fd6'],lmsx:['LMS','LM','#e3243b'],apps:['Power Apps','PA','#7b5cff'],ops:['Productivity & archive','OP','#2bb3c4'],games:['Learning games','LG','#f0466e'],collab:['Challenges','CC','#e2b46a'],personal:['Personal builds','PB','#21c3a0'],early:['Earlier roles','ER','#d16ba5']};
+const SHOTS=new Set(['de-intake','one-app','hr-millionaire','voice-runner','memory-book','box-stacking','privacy-vr','hand-games','hg-rps','hg-tidy','hg-puzzle','hg-tennis','hg-fruit','privacy-escape','gym-coach','aisle-run','dead-ward','last-refuge','phish-guard','spot-phish','reel-maker','study-hub']);
+const MK={'pilot-leaderboard':'dash','pilot-powerbi':'dash','pilot-pipeline':'flow','pilot-flows':'flow','pilot-email':'mail','linkedin-hub':'app','lms-recon':'sheet','governance':'dash','course-revision':'app','course-list':'app','lms-faq':'faq','one-app':'app','de-intake':'app','rollout':'app','mailbox':'mail','actuals':'cal','sapjam':'archive','dangerous-goods':'game','counter-intel':'game','datawings':'dash','ai-coach':'chat','guess-who':'faces','seasonal-cards':'card','apparel-recruit':'sheet','apparel-buddy':'faces','apparel-visa':'flow','gaotek-reports':'dash','gaotek-records':'sheet','gaotek-audit':'archive','aavtr-reports':'dash','aavtr-newjoiner':'app','aavtr-sourcing':'faces','salary-calc':'calc','phish-guard':'mail','spot-phish':'mail','aisle-run':'game','dead-ward':'game','last-refuge':'game','study-hub':'faq','reel-maker':'app'};
 const GH='https://hubarahman2001-lab.github.io/';
-const DEMO=new Set(['course-revision','de-intake','mailbox','governance','linkedin-hub','one-app']);
-const CLIPS=new Set(['course-revision','de-intake','mailbox','governance','linkedin-hub','one-app','hg-fruit','hg-tennis','hg-puzzle','2026','hg-rps','voice-runner','hr-millionaire','privacy-escape','privacy-vr']);
+const DEMO=new Set(['de-intake','one-app']);
+const CLIPS=new Set(['de-intake','one-app','hg-fruit','hg-tennis','hg-puzzle','2026','hg-rps','voice-runner','hr-millionaire','privacy-escape','privacy-vr']);
 const CLIPOF={'hand-games':'hg-fruit'};
 const LITE=new Set(['watch-tracker','memory-book']);
-const IMPACT={'privacy-vr':'Runs on Meta Quest and as a SCORM course in an LMS','privacy-escape':'A mandatory course turned into a game: 30+ question pool, no repeats','hr-millionaire':'15 questions, 3 lifelines and 7 original music tracks','pilot-leaderboard':'1,024 participants ranked; top 100 earned reward vouchers','hand-games':'5 games you play with nothing but a webcam','hg-fruit':'3 modes, including 2-player split screen','hg-tennis':'Play a friend or the computer, hands only','hg-puzzle':'Turns any photo into a 6–24 piece puzzle','hg-tidy':'3 difficulty levels of memory play','hg-rps':'A computer opponent that learns your habits','box-stacking':'Built at my boss\'s request','voice-runner':'Played entirely by voice: "jump" and "duck"','gym-coach':'Camera rep counting and next-weight suggestions','watch-tracker':'6 media types, with lookups from 3 free databases','memory-book':'100% on-device: no uploads, ever','pilot-powerbi':'One view of a 1,055-user pilot across 4 pillars','pilot-pipeline':'4 weeks of survey data merged into one model','pilot-flows':'Points, surveys and screenshot checks automated for 1,055 users','pilot-email':'Branded replies with built-in loop protection','linkedin-hub':'Cut a 30–60 minute manual import to a few clicks','mlz-recon':'Courses and staff matched across two systems','governance':'A 170,000-row report turned into one clear view','course-revision':'Flags every course due for its 12-month review','one-app':'4 apps → 1, with role-based access','mailbox':'Live report refreshed every 5 minutes','actuals':'Designed to scale to 25+ people','sapjam':'384 pages · 124,160 files · ~33 GB preserved','counter-intel':'3 learning formats in one game','datawings':'All 7 challenge datasets used','apparel-recruit':'20% faster recruitment data retrieval','apparel-buddy':'Every new joiner paired with a buddy','apparel-visa':'Offer to first day, without loose ends','gaotek-reports':'5 HR reports every week','gaotek-records':'500+ employee records managed','gaotek-audit':'100% audit compliance','aavtr-reports':'Headcount, attendance and onboarding in one place','aavtr-newjoiner':'50+ new hires tracked every quarter','aavtr-sourcing':'70+ qualified candidates sourced a week','salary-calc':'Pay worked out from time and days worked','phish-guard':'14 messages across Beginner and Advanced, plus a timer mode','spot-phish':'Every message explains its clue: domain, deadline or attachment','study-hub':'5 textbooks · 172 chapters · 456 pages','reel-maker':'Up to 14 clips cut into a 12, 20 or 30 second reel','dead-ward':'Four objectives, one dark hospital, sound-led horror'};
+const IMPACT={'privacy-vr':'Runs on Meta Quest and as a SCORM course in an LMS','privacy-escape':'A mandatory course turned into a game: a big question pool, no repeats','hr-millionaire':'15 questions, 3 lifelines and 7 original music tracks','pilot-leaderboard':'Participants ranked on a live journey leaderboard','hand-games':'5 games you play with nothing but a webcam','hg-fruit':'3 modes, including 2-player split screen','hg-tennis':'Play a friend or the computer, hands only','hg-puzzle':'Turns any photo into a 6–24 piece puzzle','hg-tidy':'3 difficulty levels of memory play','hg-rps':'A computer opponent that learns your habits','box-stacking':'Built at my boss\'s request','voice-runner':'Played entirely by voice: "jump" and "duck"','gym-coach':'Camera rep counting and next-weight suggestions','watch-tracker':'6 media types, with lookups from 3 free databases','memory-book':'100% on-device: no uploads, ever','pilot-powerbi':'One view of the whole pilot across four pillars','pilot-pipeline':'Weekly survey data merged into one model','pilot-flows':'Points, surveys and screenshot checks automated for every participant','pilot-email':'Branded replies with built-in loop protection','linkedin-hub':'Turned a manual import into a few clicks','lms-recon':'Courses and people matched across two systems','governance':'A huge report turned into one clear view','course-revision':'Flags every course due for review','one-app':'Many apps → 1, with role-based access','mailbox':'Live report that refreshes on its own','actuals':'Designed to scale to a whole team','sapjam':'A whole platform preserved, page by page','counter-intel':'3 learning formats in one game','datawings':'Every challenge dataset used','apparel-recruit':'20% faster recruitment data retrieval','apparel-buddy':'Every new joiner paired with a buddy','apparel-visa':'Offer to first day, without loose ends','gaotek-reports':'5 HR reports every week','gaotek-records':'500+ employee records managed','gaotek-audit':'100% audit compliance','aavtr-reports':'Headcount, attendance and onboarding in one place','aavtr-newjoiner':'50+ new hires tracked every quarter','aavtr-sourcing':'70+ qualified candidates sourced a week','salary-calc':'Pay worked out from time and days worked','phish-guard':'14 messages across Beginner and Advanced, plus a timer mode','spot-phish':'Every message explains its clue: domain, deadline or attachment','study-hub':'5 textbooks · 172 chapters · 456 pages','reel-maker':'Up to 14 clips cut into a 12, 20 or 30 second reel','dead-ward':'Four objectives, one dark hospital, sound-led horror'};
 const CASES=[
- {id:'case-pilot',n:'01',title:'New LMS pilot',sub:'Running a 1,055-person pilot with no premium tools',c:'#7a7fd6',img:'pilot-leaderboard',
-  problem:['A 4-week pilot of a new learning platform for 1,055 people needed points, rewards, surveys and reporting.','There were no premium connectors, no IT-managed environment and sharing was restricted.'],
-  built:['A points and leaderboard system in Power Automate and Excel, with AI Builder checking screenshot submissions','The Pilot Journey leaderboard, hosted on GitHub Pages with semi-automated JSON updates','A survey sync flow and a W1–W4 Power Query pipeline','Two Power BI dashboards built on Adoption, Capability, Experience and Perceived Value','A branded support auto-reply with loop protection'],
-  result:['1,024 participants ranked in learning miles; the top 100 earned reward vouchers','Leaders saw the whole pilot in one dashboard','Flagged that future pilots need an IT-managed environment'],
-  stats:[['1,055','users'],['5+','flows'],['2','dashboards']],rel:['pilot-leaderboard','pilot-powerbi','pilot-pipeline','pilot-flows','pilot-email']},
+ {id:'case-pilot',n:'01',title:'New LMS pilot',sub:'Running a pilot of a new platform with no premium tools',c:'#7a7fd6',img:'pilot-leaderboard',
+  problem:['A pilot of a new learning platform needed points, rewards, surveys and reporting.','There were no premium connectors, no IT-managed environment and sharing was restricted.'],
+  built:['A points and leaderboard system in Power Automate and Excel, with AI Builder checking screenshot submissions','The Pilot Journey leaderboard, hosted on GitHub Pages with semi-automated JSON updates','A survey sync flow and a weekly Power Query pipeline','Power BI dashboards built on Adoption, Capability, Experience and Perceived Value','A branded support auto-reply with loop protection'],
+  result:['Participants ranked in learning miles, with reward vouchers for the leaders','Leaders saw the whole pilot in one dashboard','Flagged that future pilots need an IT-managed environment'],
+  stats:[['No','premium tools'],['No','IT needed'],['Live','dashboards']],rel:['pilot-leaderboard','pilot-powerbi','pilot-pipeline','pilot-flows','pilot-email']},
  {id:'case-privacy',n:'02',title:'Data Privacy, gamified',sub:'From a boring quiz to an escape room you can walk through in VR',c:'#f0466e',img:'privacy-vr',
   problem:['The Data Privacy course is mandatory for every staff member, at every grade and in every job.','It already had a standard quiz, and quizzes are easy to click through without learning.'],
   built:['An escape room set on my real commute: car park, reception, ID gates, lift and desk','Hand gestures and voice controls, or a mouse','A sourced question bank built only from the organisation\'s official privacy material, with levels, a boss round, bonus and danger questions','A full 3D version for Meta Quest, exported as a SCORM package'],
   result:['A real game instead of another quiz, with nothing invented','Live on GitHub Pages and running as a SCORM course activity in an LMS','Less hand-holding: players work things out for themselves'],
-  stats:[['2','versions'],['30+','questions'],['VR','ready']],rel:['privacy-escape','privacy-vr','voice-runner']},
- {id:'case-oneapp',n:'03',title:'LMS One App',sub:'Four Power Apps becoming one, role by role',c:'#7b5cff',img:'one-app',
-  problem:['One course process was spread across four separate Power Apps: request intake, rollouts, course governance and the business intake form.','Sharing is capped at 20 people, and the work had to be done without IT.'],
+  stats:[['2','versions'],['Big','question bank'],['VR','ready']],rel:['privacy-escape','privacy-vr','voice-runner']},
+ {id:'case-oneapp',n:'03',title:'LMS One App',sub:'Several Power Apps becoming one, role by role',c:'#7b5cff',img:'one-app',
+  problem:['One course process was spread across several separate Power Apps.','Sharing is limited, and the work had to be done without IT.'],
   built:['One app that follows the real process: request → course creation → course code → rollout','Role-based access: everyone sees the intake form, admins see everything','Safe write-back that only changes status and partner assignment','Versioned course updates (C-2001, ver1, ver2) instead of a separate list','Automations designed and ready: course codes, requester emails and yearly reviews'],
   result:['One place for the whole course journey instead of four','Automations ready to switch on when approved','Works on any device, built for laptops and big monitors'],
-  stats:[['4 → 1','apps'],['20','user limit'],['No','IT needed']],rel:['one-app','de-intake','rollout','2026']}];
+  stats:[['Many → 1','apps'],['Role','based access'],['No','IT needed']],rel:['one-app','de-intake','rollout','2026']}];
 const P=[
 ['privacy-vr','games','Data Privacy Escape Room VR','2026','Live','The Data Privacy escape room rebuilt in 3D for Meta Quest, and packaged for an LMS.',['Walk the route from the car park to the server room with your own hands, in a headset','Find and fix every privacy risk, collect the four-digit all-clear code and lock down the office in 15 minutes','Works on a Meta Quest or on a normal screen, with a seated mode and a comfort mode','Exported as SCORM and uploaded to an LMS as a real course activity'],['WebXR','3D','SCORM','GitHub Pages'],GH+'Data-privacy-escape-room-3D-VR-vr/'],
 ['privacy-escape','games','Data Privacy Escape Room','2026','Live','The mandatory Data Privacy course turned into an escape room you play with your hands and voice.',['Story: it\'s 7:45 pm, you came back for your charger, and a visitor badge has gone missing','Rooms follow my real commute: car park, escalator, reception, ID gates, lift, office door, desk','Hand gestures: pinch to grab, point to move, open palm to stop, fist to lock','Voice read-aloud and voice commands, or play with a mouse','Built only from the organisation\'s official privacy material, with a sourced question bank','Less hand-holding: players work things out, like tapping the ID card themselves'],['Hand tracking','Voice','HTML/JS','GitHub Pages'],GH+'Mini-trivia-escape-room-game/'],
 ['hr-millionaire','games','HR Values Millionaire','2026','Live','A game-show quiz on our HR values, styled after Who Wants to Be a Millionaire.',['15 questions climbing from $100 to $1,000,000, with safe havens at question 5 and 10','Three lifelines: 50:50, Ask the Audience and Phone a Friend, plus Walk Away','A full studio stage and seven original music tracks','One self-contained file, ready to embed on any site'],['HTML/CSS/JS','Game design','Audio'],GH+'Who-s-the-Next-Millionaire/'],
-['pilot-leaderboard','pilot','Pilot Journey Leaderboard','Jul–Aug 2026','Live','A leaderboard for 1,024 pilot participants, ranked in "learning miles" as a journey to the goal.',['Week-by-week journey track from Week 1 to Week 4','Search box so anyone can find themselves','Top 100 earn a reward voucher when the 4-week pilot ends','Reads its data from a JSON file, updated semi-automatically from the points system','Hosted on GitHub Pages, a workaround for restricted sharing and premium-locked connectors'],['HTML/CSS/JS','JSON','Power Automate','GitHub Pages']],
+['pilot-leaderboard','pilot','Pilot Journey Leaderboard','Jul–Aug 2026','Live','A leaderboard for pilot participants, ranked in "learning miles" as a journey to the goal.',['Week-by-week journey track','Search box so anyone can find themselves','Leaders earn a reward voucher when the pilot ends','Reads its data from a JSON file, updated semi-automatically from the points system','Hosted on GitHub Pages, a workaround for restricted sharing and premium-locked connectors'],['HTML/CSS/JS','JSON','Power Automate','GitHub Pages']],
 ['hand-games','personal','Hand Games Collection','2026','Live','Five browser games in one app, played with your hands through the webcam.',['One menu, five games: Fruit Ninja, Tennis, Puzzle, Tidy Up and Rock Paper Scissors','MediaPipe hand tracking follows your thumb, index and ring fingertips','Hand check screen shows how well the camera reads your open hand, fist and pinch','Settings for slicing speed, fist and pinch sensitivity and steadiness, saved on your device','Auto-pause when your hand leaves the camera, and top-5 high scores for every game','Touch and mouse mode too, and the camera picture never leaves the device'],['MediaPipe','Hand tracking','JavaScript','GitHub Pages'],GH+'Hand-gmaes/'],
 ['hg-fruit','personal','Fruit Ninja','2026','Live','Slice flying fruit with your fingertips. Part of the Hand Games collection.',['Classic (3 lives), Arcade (60 seconds) or two players on a split screen','Slice the ice fruit for slow motion and the star for double points','Avoid the bombs; one or two hands'],['Hand tracking','Canvas','JavaScript'],GH+'Hand-gmaes/'],
 ['hg-tennis','personal','Hand Tennis','2026','Live','Raise and lower your hand to move your paddle. Part of the Hand Games collection.',['Two players side by side, or you against the computer','Only the height of your hand counts, so small movements cover the whole court','Auto-framing finds both players\' faces'],['Hand tracking','Canvas','JavaScript'],GH+'Hand-gmaes/'],
@@ -502,25 +578,25 @@ const P=[
 ['last-refuge','personal','The Last Refuge','Oct 2026','Built','A point-and-click escape room: find the codes, the map and the emergency key before they arrive.',['Tap objects to look closer, drag to look around, and combine items in your bar','A radio companion, Cole, who nudges you when you are stuck; hints cost time','Stay perfectly still when something is in the corridor','Music, sound, full screen and a landscape mode for phones'],['HTML/CSS/JS','Puzzle design','Audio']],
 ['study-hub','personal','Power Platform Study Hub','Nov 2026','Built','Five textbooks I made to teach myself the Power Platform, in one study hub.',['Code, Power Apps, Power Automate, Power Query and Power BI textbooks: 172 chapters and 456 pages','Each book starts from zero and builds something real, click by click','Read online with chapters ticked off on the device, or keep the PDF'],['Power Platform','Learning design','HTML']],
 ['reel-maker','personal','Reel Maker','Nov 2026','Built','Add your clips and it cuts them into a reel that copies the rhythm of one you love.',['Add up to 14 short clips','Optionally add a screen recording of a reel to copy its cut rhythm and length','Pick 12, 20 or 30 seconds and a cut speed, then save the reel'],['JavaScript','Video','Content creation']],
-['pilot-powerbi','pilot','Pilot Power BI Dashboards','Jul–Aug 2026','Done','Two dashboards: one for pilot surveys, one combining surveys with platform behaviour.',['Survey dashboard on SharePoint-connected MS Forms files, joined to a question map','Combined dashboard on four pillars: Adoption, Capability, Experience and Perceived Value','Two themes: the pilot\'s purple, and a World Cup pitch-green and gold','RANKX rankings, NPS and % Positive in DAX; staff numbers instead of names for privacy','Daily Content and Guides reports land in dated folders and flow into Power BI'],['Power BI','DAX','SharePoint']],
-['pilot-pipeline','pilot','W1–W4 Survey Pipeline','Jul–Aug 2026','Done','A Power Query pipeline that merges four weeks of survey answers into one clean model.',['Fixed staff numbers starting with a letter turning blank (the cause of missing W1 rows)','Handled columns that changed week to week and different staff number spellings','Beat SharePoint timeouts with Table.Buffer()'],['Power Query (M)','Power BI']],
-['pilot-flows','pilot','Pilot Automations & AI Checks','Jul–Aug 2026','Done','The Power Automate engine behind the pilot, including AI screenshot checks.',['Survey sync from Microsoft Forms to Excel','Daily platform export processed by an Office Script','Try Me Activity screenshots verified with AI Builder','Submissions reconciled against the master tracker','Flagged that a 1,055-user pilot needs an IT-managed environment'],['Power Automate','AI Builder','Office Scripts']],
+['pilot-powerbi','pilot','Pilot Power BI Dashboards','Jul–Aug 2026','Done','Two dashboards: one for pilot surveys, one combining surveys with platform behaviour.',['Survey dashboard on SharePoint-connected MS Forms files, joined to a question map','Combined dashboard on four pillars: Adoption, Capability, Experience and Perceived Value','Two themes: the pilot\'s purple, and a World Cup pitch-green and gold','RANKX rankings, NPS and % Positive in DAX; no names, for privacy','Daily Content and Guides reports land in dated folders and flow into Power BI'],['Power BI','DAX','SharePoint']],
+['pilot-pipeline','pilot','Weekly Survey Pipeline','Jul–Aug 2026','Done','A Power Query pipeline that merges weekly survey answers into one clean model.',['Fixed IDs starting with a letter turning blank (the cause of missing rows)','Handled columns that changed week to week and different ID spellings','Beat SharePoint timeouts with Table.Buffer()'],['Power Query (M)','Power BI']],
+['pilot-flows','pilot','Pilot Automations & AI Checks','Jul–Aug 2026','Done','The Power Automate engine behind the pilot, including AI screenshot checks.',['Survey sync from Microsoft Forms to Excel','Daily platform export processed by an Office Script','Activity screenshots verified with AI Builder','Submissions reconciled against the master tracker','Flagged that a pilot at this scale needs an IT-managed environment'],['Power Automate','AI Builder','Office Scripts']],
 ['pilot-email','pilot','Support Auto-Reply Email','Jul–Aug 2026','Done','A branded HTML auto-reply for the pilot\'s support mailbox.',['Images embedded inside the email, so nothing needs hosting','Loop protection: checks for its own signature so it never replies to itself'],['HTML email','Outlook']],
-['linkedin-hub','mlz','LinkedIn Learning Hub','2026','Done','An offline app that turned a 30–60 minute manual import into a few clicks.',['Content import, retired courses, staff leaver checks and reporting in one place','Builds the connector file and trims titles to 69 characters automatically','Self-contained HTML, no installs or connectors'],['HTML/CSS/JS','SuccessFactors','LinkedIn Learning']],
-['mlz-recon','mlz','LinkedIn × LMS Reconciliation','2026','Done','Workbooks that match LinkedIn Learning against the LMS, course by course and person by person.',['Course gap analysis: match by LinkedIn ID, then by cleaned-up title','Staff cross-reference by Staff ID, then email, across five output sheets','Finds inactive users still holding an activated licence'],['Excel','Data reconciliation']],
-['governance','mlz','Course Governance Dashboard','2026','Done','Every online course, and what approval details are missing.',['Built from the 170,000-row Item Report, with duplicates removed','KPI cards for missing owner, approver or approval date','Audit of the locked courses nobody can be removed from'],['HTML/JS','Excel Online','Copilot']],
-['course-revision','mlz','Course Revision App','2026','Live','A Power App that flags courses due for their 12-month review.',['LMS report → Outlook → SharePoint list → Power App','Shows who last updated each course','Next: names, tick-and-email reminders, a Monday digest'],['Power Apps','Power Automate','SharePoint']],
-['course-list','mlz','LMS Course List App','2026','In progress','A layered app over the LMS Course List: online courses first, then other course types, classroom and LinkedIn Learning.',['Built on the "LMS Course List" SharePoint list','Designed to grow layer by layer from one shared setup'],['Power Apps','SharePoint']],
-['faq','mlz','LMS FAQ Redesign','2026','Done','The LMS FAQ page rebuilt as a modern, single-file page.',['Expandable accordion cards with red accents','Also fixed a homepage tile pointing to the wrong link'],['HTML/CSS','SuccessFactors']],
-['one-app','apps','LMS One App','2026','In progress','Four Power Apps merged into one, where each person only sees what their role allows.',['Brings together Request Intake, Rollout Forms, course governance and the business project intake form','Everyone sees the intake form; admins see everything','Follows the real process: request → course → course code → rollout','Designed for the 20-person sharing limit, with no IT involvement'],['Power Apps','Power Fx','SharePoint']],
+['linkedin-hub','lmsx','Course Content Hub','2026','Done','An offline app that turned a manual import into a few clicks.',['Content import, retired courses, staff leaver checks and reporting in one place','Builds the connector file and trims titles to the platform limit automatically','Self-contained HTML, no installs or connectors'],['HTML/CSS/JS']],
+['lms-recon','lmsx','Course & People Reconciliation','2026','Done','Workbooks that match two learning systems, course by course and person by person.',['Course gap analysis: match by ID, then by cleaned-up title','People cross-reference by ID, then email','Finds inactive users still holding an activated licence'],['Excel','Data reconciliation']],
+['governance','lmsx','Course Governance Dashboard','2026','Done','Every online course, and what approval details are missing.',['Built from a large course report, with duplicates removed','KPI cards for missing owner, approver or approval date','Audit of the protected courses'],['HTML/JS','Excel Online','Copilot']],
+['course-revision','lmsx','Course Revision App','2026','Live','A Power App that flags courses due for review.',['LMS report → Outlook → SharePoint list → Power App','Shows who last updated each course','Next: names, tick-and-email reminders, a Monday digest'],['Power Apps','Power Automate','SharePoint']],
+['course-list','lmsx','Course List App','2026','In progress','A layered app over the course list, growing one course type at a time.',['Built on a SharePoint list','Designed to grow layer by layer from one shared setup'],['Power Apps','SharePoint']],
+['lms-faq','lmsx','LMS FAQ Redesign','2026','Done','The LMS FAQ page rebuilt as a modern, single-file page.',['Expandable accordion cards with red accents','Also fixed a homepage tile pointing to the wrong link'],['HTML/CSS']],
+['one-app','apps','LMS One App','2026','In progress','Several Power Apps merged into one, where each person only sees what their role allows.',['Brings together Request Intake, Rollout Forms, course governance and the business project intake form','Everyone sees the intake form; admins see everything','Follows the real process: request → course → course code → rollout','Built within the sharing limits, with no IT involvement'],['Power Apps','Power Fx','SharePoint']],
 ['de-intake','apps','Request Intake Tracker','2026','In progress','A request tracker for my team and its managers.',['Writes back only status and partner assignment, so the source list stays safe','Team and individual workload, business needs and trends screens','Managers get an assign screen, monthly report with Excel download'],['Power Apps','SharePoint']],
 ['rollout','apps','Rollout Forms App','2026','In progress','Submit and track course rollouts, with every update kept as a version.',['Splits new courses from course updates; filter by course code, owner or title','Updates from Teams or Outlook become versions: C-2001, ver1, ver2','No course code, no update: a pop-up asks for it'],['Power Apps','SharePoint','Power Automate']],
-['mailbox','ops','Mailbox Report & Reply Desk','2026','Done','Tools for a shared mailbox that gets hundreds of emails.',['Report dashboard refreshed every 5 minutes, 7am–3pm, with daily, weekly and monthly tabs','Reply Desk: drafts replies from past email chains, ready to paste','A prettier Outlook auto-reply, with loop protection'],['Power Automate','Excel','Outlook']],
+['mailbox','ops','Mailbox Report & Reply Desk','2026','Done','Tools for a busy shared mailbox.',['Report dashboard that refreshes on its own, with daily, weekly and monthly tabs','Reply Desk: drafts replies from past email chains, ready to paste','A prettier Outlook auto-reply, with loop protection'],['Power Automate','Excel','Outlook']],
 ['actuals','ops','Actuals Automation','2026','In progress','Logs project hours automatically from calendar meetings.',['Meetings named after a project become hours entries','Creates a .csv the team app can import','A template colleagues can copy'],['Power Automate','Outlook','CSV']],
-['sapjam','ops','SAP Jam Archive & Viewer','2026','In progress','Preserving 384 SAP Jam group pages before the platform retired.',['124,160 files (about 33 GB) and 462 screenshots, organised page by page','Child pages always kept inside their parent','A viewer designed to look like SAP Jam; no company content goes to GitHub'],['Archiving','HTML viewer']],
+['sapjam','ops','Platform Archive & Viewer','2026','In progress','Preserving a retiring platform’s group pages before it closed.',['Every file and screenshot organised page by page','Child pages always kept inside their parent','A viewer designed to look like the original platform; no company content goes to GitHub'],['Archiving','HTML viewer']],
 ['dangerous-goods','games','Dangerous Goods Belt Sort','2026','In progress','A baggage-belt sorting game built from the Dangerous Goods chart.',['Sort items into carry-on, checked, on the person or needs approval','A real game instead of a multiple-choice quiz'],['HTML/JS','Game design']],
-['counter-intel','games','Counter Intelligence','2026','Done','A consultative selling game for a Sales & Retail Learning application.',['A short lesson, a customer conversation game and timed arcade levels in one'],['HTML/JS','Learning design']],
-['datawings','collab','Crew Control','Oct 2026','Built','An app for an internal data & AI challenge on airline crew rostering.',['Uses all 7 datasets provided','Disruption and reassignment, FTL and fatigue, and expiring qualifications in one app'],['Data analysis','App build']],
+['counter-intel','games','Counter Intelligence','2026','Done','A consultative selling game: a short lesson, a customer conversation and timed arcade levels.',['A short lesson, a customer conversation game and timed arcade levels in one'],['HTML/JS','Learning design']],
+['datawings','collab','Crew Control','Oct 2026','Built','An app for an internal data & AI challenge on airline crew rostering.',['Uses every dataset provided','Disruption and reassignment, FTL and fatigue, and expiring qualifications in one app'],['Data analysis','App build']],
 ['ai-coach','collab','AI Coaching Platform','2026','Collaboration','Invited onto an AI coaching platform for my Power Automate skills.',['From an assessment to a personal development plan, with AI help','Power Platform, Dataverse and Copilot Studio'],['Power Automate','Copilot Studio']],
 ['apparel-recruit','early','Recruitment Pipeline Tracker','Winter 2025','Done','An Excel tracker for every candidate, interview and hire at Apparel Group (R&B).',['Pipelines, interview stages and hiring status in one place','Cut data retrieval time by 20%','Supported 70+ profiles screened a week and 20+ interviews a month across corporate and retail roles'],['Excel','Talent acquisition']],
 ['apparel-buddy','early','New Joiner Buddy Tracker','Winter 2025','Done','A tracker pairing every new joiner with a buddy and their reporting manager.',['New Joiner Buddy & Reporting Manager Tracker','Made sure nobody started without a named buddy and manager','Strengthened the onboarding experience across business units'],['Excel','Onboarding']],
@@ -558,12 +634,12 @@ else if(kind==='card'){b+=`<rect x="52" y="24" width="100" height="152" rx="6" f
 return `<svg class="mk" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg}${b}</svg>`};
 const seedOf=id=>[...id].reduce((a,ch)=>a+ch.charCodeAt(0),0);
 const vis=(p,clip)=>{const m=mine(p.id);if(m)return `<img alt="" src="${m}">`;const ck=CLIPS.has(p.id)?p.id:CLIPOF[p.id];if(clip&&ck)return `<img alt="Screenshot of ${esc(p.title)}" loading="lazy" src="images/${p.id}.jpg"><video class="clip" data-src="clips/${ck}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="livetag"><i></i><b class="h">Hover to play</b><b class="t">${DEMO.has(p.id)?'Demo · sample data':'Gameplay clip'}</b></span>`;if(SHOTS.has(p.id))return `<img alt="Screenshot of ${esc(p.title)}" loading="lazy" src="images/${p.id}.jpg"${LITE.has(p.id)?' class="lite"':''}>`;return mock(MK[p.id]||'app',p.c,seedOf(p.id))};
-const host=p=>p.link?p.link.replace('https://',''):DEMO.has(p.id)?'internal app · sample-data demo':(SHOTS.has(p.id)?'hubarahman2001-lab.github.io':(p.cat==='early'?'design archive':'internal · '+CATS[p.cat][0].toLowerCase()));
+const host=p=>p.link?p.link.replace('https://',''):DEMO.has(p.id)?'internal app · sample-data demo':(SHOTS.has(p.id)?(['aisle-run','dead-ward','last-refuge','phish-guard','spot-phish','reel-maker','study-hub'].includes(p.id)?'built with Claude · screenshot':'hubarahman2001-lab.github.io'):(p.cat==='early'?'design archive':'internal · '+CATS[p.cat][0].toLowerCase()));
 const frame=(p,cls='',clip=true)=>`<div class="frame ${cls}" style="--c:${p.c}"><div class="bar"><i></i><i></i><i></i><u>${esc(host(p))}</u></div><div class="vp">${vis(p,clip)}</div></div>`;
 const WIDE=new Set(['privacy-vr','pilot-leaderboard','one-app','hand-games','sapjam']);
-const STAT={'linkedin-hub':['30–60','minutes saved on every import'],'governance':['170K','report rows turned into one view'],'pilot-powerbi':['1,055','pilot users in one dashboard'],'apparel-recruit':['20%','faster recruitment data'],'gaotek-records':['500+','employee records managed'],'aavtr-newjoiner':['50+','new hires tracked a quarter'],'mailbox':['5 min','live report refresh']};
+const STAT={'linkedin-hub':['Manual','import, now a few clicks'],'governance':['One','view of a huge report'],'pilot-powerbi':['Live','pilot dashboard'],'apparel-recruit':['20%','faster recruitment data'],'gaotek-records':['500+','employee records managed'],'aavtr-newjoiner':['50+','new hires tracked a quarter'],'mailbox':['Auto','live report refresh']};
 const POSTER=new Set(['hr-millionaire','hg-tidy','hg-puzzle','privacy-escape']);
-const kind=p=>WIDE.has(p.id)?'wide':STAT[p.id]?'stat':POSTER.has(p.id)?'poster':(p.cat==='early'||['pilot-email','faq','course-list','ai-coach','counter-intel'].includes(p.id))?'mini':'std';
+const kind=p=>WIDE.has(p.id)?'wide':STAT[p.id]?'stat':POSTER.has(p.id)?'poster':(p.cat==='early'||['pilot-email','lms-faq','course-list','ai-coach','counter-intel'].includes(p.id))?'mini':'std';
 const meta=p=>`<span class="meta"><span>${p.date}</span><span class="dot" style="--s:${SC[p.status]}">${p.status}</span></span>`;
 const imp=p=>IMPACT[p.id]?`<span class="imp">${esc(IMPACT[p.id])}</span>`:'';
 const card=p=>{const k=kind(p),cls=`card rv ${k}`,head=`<span class="cat">${CATS[p.cat][0]}</span><h3 class="d">${esc(p.title)}</h3>`;
@@ -575,27 +651,43 @@ const card=p=>{const k=kind(p),cls=`card rv ${k}`,head=`<span class="cat">${CATS
 /* home */
 const tk=[...new Set(P.flatMap(p=>p.tools))];
 document.getElementById('marq').innerHTML=[...tk,...tk].map(t=>`<span>${esc(t)}</span>`).join('');
-const STATS=[[P.length,'projects & builds','#f0466e'],['1,055','pilot users supported','#7b5cff'],['124K','files archived','#58d3c8'],['170K','report rows tamed','#e2b46a']];
+const STATS=[[P.length,'projects & builds','#f0466e'],['Live','games & apps online','#7b5cff'],['VR','escape room on Meta Quest','#58d3c8'],['Power','Platform apps & flows','#e2b46a']];
 const STATS2=[['3+','years in HR & digital','#f0466e'],[19,'certifications','#e2b46a'],['4','languages','#58d3c8'],[P.length,'projects & builds','#7b5cff']];
 const statHtml=STATS.map(([b,s,c])=>`<div class="stat" style="--c:${c}"><b>${b}</b><span>${s}</span></div>`).join('');
 document.getElementById('stats').innerHTML=statHtml;document.getElementById('split').innerHTML=STATS2.map(([b,x,c])=>`<div class="stat" style="--c:${c}"><b>${b}</b><span>${x}</span></div>`).join('');
 const FEAT=['privacy-vr','privacy-escape','hr-millionaire','hand-games','pilot-leaderboard','box-stacking','gym-coach'].map(id=>P.find(p=>p.id===id));
-const show=document.getElementById('show'),dots=document.getElementById('dots');
-show.innerHTML=FEAT.map((p,i)=>`<article class="slide" style="--c:${p.c}"><span class="num">${String(i+1).padStart(2,'0')}</span><div><div class="eyebrow">${CATS[p.cat][0]} · ${p.date}</div><h3 class="d">${esc(p.title)}</h3><p>${esc(p.sum)}</p>${IMPACT[p.id]?`<span class="imp big">${esc(IMPACT[p.id])}</span>`:''}<div class="tools" style="margin:0 0 24px">${p.tools.slice(0,4).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><div class="btns"><button class="btn red" data-id="${p.id}">See the project →</button>${p.link?`<a class="btn" href="${p.link}" target="_blank" rel="noopener">Play live ↗</a>`:''}</div></div><div>${frame(p,'tilt')}</div></article>`).join('');
+const show=document.getElementById('show'),dots=document.getElementById('dots'),ring=document.getElementById('ring'),rinfo=document.getElementById('rinfo');
+const NF=FEAT.length;
+ring.innerHTML=FEAT.map((p,i)=>`<button class="rc" data-i="${i}" style="--c:${p.c}" aria-label="${esc(p.title)}">${frame(p)}</button>`).join('');
 dots.innerHTML=FEAT.map((p,i)=>`<button aria-label="Show ${esc(p.title)}" data-i="${i}" aria-current="${i===0}"></button>`).join('');
-const go=i=>{const s=show.children[(i+FEAT.length)%FEAT.length];show.scrollTo({left:s.offsetLeft-show.offsetLeft,behavior:'smooth'})};
-const cur=()=>Math.round(show.scrollLeft/(show.clientWidth+20));
-document.getElementById('prev').onclick=()=>go(cur()-1);document.getElementById('next').onclick=()=>go(cur()+1);
-dots.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
-show.addEventListener('scroll',()=>{const c=cur();dots.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',i===c))},{passive:true});
+const RC=[...ring.children];let rot=0,target=0,shown=-1,dragX=null,dragRot=0,moved=0,animing=false;
+const wrapD=d=>((d%NF)+NF+NF/2)%NF-NF/2;
+const info=i=>{const p=FEAT[i];rinfo.style.setProperty('--c',p.c);rinfo.innerHTML=`<div><div class="eyebrow">${CATS[p.cat][0]} · ${p.date}</div><h3 class="d">${esc(p.title)}</h3><p>${esc(p.sum)}</p>${IMPACT[p.id]?`<span class="imp big">${esc(IMPACT[p.id])}</span>`:''}<div class="tools" style="margin:0">${p.tools.slice(0,4).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div><div><div class="rnum">${String(i+1).padStart(2,'0')} / ${String(NF).padStart(2,'0')}</div><div class="btns" style="margin-top:12px"><button class="btn red" data-id="${p.id}">See the project →</button>${p.link?`<a class="btn" href="${p.link}" target="_blank" rel="noopener">Play live ↗</a>`:''}</div></div>`;
+ dots.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-current',k===i));
+ RC.forEach((c,k)=>{const v=c.querySelector('video.clip');if(!v)return;try{k===i?startClip(v):stopClip(v)}catch(e){}})};
+const place=()=>{const W=show.clientWidth,cw=Math.round(W<640?W*.78:Math.min(560,W*.46)),step=W<640?34:30,R=cw*.5/Math.tan(step/2*Math.PI/180)*1.02;
+ show.style.setProperty('--cw',cw+'px');ring.style.transform=`translateZ(${-R}px)`;
+ RC.forEach((c,i)=>{const d=wrapD(i-rot),a=d*step;c.style.transform=`translate(-50%,-50%) rotateY(${a}deg) translateZ(${R}px)`;c.style.opacity=Math.abs(d)>2.6?0:1;c.style.pointerEvents=Math.abs(d)>2.6?'none':'auto';c.style.zIndex=100-Math.round(Math.abs(d)*10);c.classList.toggle('on',Math.abs(d)<.5);c.tabIndex=-1});
+ const a=((Math.round(rot)%NF)+NF)%NF;if(a!==shown){shown=a;info(a)}};
+const tick=()=>{const d=target-rot;rot+=Math.abs(d)<.002?d:d*(calmV?1:.14);place();if(Math.abs(target-rot)>.001&&dragX===null)requestAnimationFrame(tick);else animing=false};
+const goTo=i=>{target=Math.round(rot)+wrapD(i-rot);if(!animing){animing=true;requestAnimationFrame(tick)}};
+const go=i=>goTo(i);const cur=()=>shown;
+document.getElementById('prev').onclick=()=>goTo(Math.round(rot)-1);document.getElementById('next').onclick=()=>goTo(Math.round(rot)+1);
+dots.onclick=e=>{const b=e.target.closest('button');if(b)goTo(+b.dataset.i)};
+show.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();goTo(Math.round(rot)-1)}if(e.key==='ArrowRight'){e.preventDefault();goTo(Math.round(rot)+1)}if(e.key==='Enter')location.hash=FEAT[shown].id});
+show.addEventListener('pointerdown',e=>{dragX=e.clientX;dragRot=rot;moved=0;show.classList.add('drag');show.setPointerCapture(e.pointerId)});
+show.addEventListener('pointermove',e=>{if(dragX===null)return;const dx=e.clientX-dragX;moved=Math.max(moved,Math.abs(dx));rot=dragRot-dx/(show.clientWidth*.32);target=rot;place()});
+const endDrag=e=>{if(dragX===null)return;show.classList.remove('drag');dragX=null;if(moved<6){const c=document.elementsFromPoint(e.clientX,e.clientY).find(el=>el.classList&&el.classList.contains('rc'));if(c){const i=+c.dataset.i;if(i===shown)location.hash=FEAT[i].id;else goTo(i)}return}goTo(Math.round(rot))};
+show.addEventListener('pointerup',endDrag);show.addEventListener('pointercancel',endDrag);
+const reelRO=new ResizeObserver(()=>place());reelRO.observe(show);setTimeout(place,0);
 
 /* case studies */
-const caseCard=k=>{const p=P.find(x=>x.id===k.img)||{id:k.img,cat:'apps',c:k.c,title:k.title};return `<button class="case rv" data-id="${k.id}" style="--c:${k.c}"><span class="cnum">${k.n}</span><span class="cimg">${frame({...p,c:k.c},'',false)}</span><span class="ctext"><span class="cat">Case study ${k.n}</span><h3 class="d">${k.title}</h3><p>${k.sub}</p><span class="cstats">${k.stats.map(([a,b])=>`<span><b>${a}</b>${b}</span>`).join('')}</span><span class="more">Read the case study →</span></span></button>`};
+const caseCard=k=>{const p=P.find(x=>x.id===k.img)||{id:k.img,cat:'apps',c:k.c,title:k.title};return `<button class="case rv" data-id="${k.id}" style="--c:${k.c}"><span class="cnum">${k.n}</span><span class="cimg">${frame({...p,c:k.c},'',false)}</span><span class="ctext"><span class="cat">Project ${k.n}</span><h3 class="d">${k.title}</h3><p>${k.sub}</p><span class="cstats">${k.stats.map(([a,b])=>`<span><b>${a}</b>${b}</span>`).join('')}</span><span class="more">Read the project →</span></span></button>`};
 document.getElementById('cases').innerHTML=CASES.map(caseCard).join('');
 const openCase=id=>{const k=CASES.find(x=>x.id===id);if(!k)return false;const i=CASES.indexOf(k),nx=CASES[(i+1)%CASES.length],pr=CASES[(i+2)%CASES.length];const p=P.find(x=>x.id===k.img);
 sheet.style.setProperty('--c',k.c);
-sheet.innerHTML=`<div class="stage">${frame({...p,c:k.c})}<div class="sbar"><a class="ic" href="#${pr.id}" aria-label="Previous case study">←</a><a class="ic" href="#${nx.id}" aria-label="Next case study">→</a><button class="ic" id="x" aria-label="Close">✕</button></div></div>
-<div class="cbody"><div class="eyebrow">Case study ${k.n}</div><h2 class="d" id="s-title">${k.title}</h2><p class="sum">${k.sub}</p>
+sheet.innerHTML=`<div class="stage">${frame({...p,c:k.c})}<div class="sbar"><a class="ic" href="#${pr.id}" aria-label="Previous project">←</a><a class="ic" href="#${nx.id}" aria-label="Next project">→</a><button class="ic" id="x" aria-label="Close">✕</button></div></div>
+<div class="cbody"><div class="eyebrow">Project ${k.n}</div><h2 class="d" id="s-title">${k.title}</h2><p class="sum">${k.sub}</p>
 <div class="cstats big">${k.stats.map(([a,b])=>`<span><b>${a}</b>${b}</span>`).join('')}</div>
 <div class="steps">${[['The problem',k.problem,'01'],['What I built',k.built,'02'],['The result',k.result,'03']].map(([h,L,n])=>`<section class="step"><span class="sn">${n}</span><h3 class="d">${h}</h3><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`).join('')}</div>
 <div class="eyebrow" style="margin-top:30px">Projects in this story</div><div class="rel">${k.rel.map(r=>{const q=P.find(x=>x.id===r);return `<button data-id="${q.id}" style="--c:${q.c}"><span class="th">${vis(q,false)}</span><span><b>${esc(q.title)}</b><span>${q.date}</span></span></button>`}).join('')}</div></div>`;
@@ -612,7 +704,7 @@ q.addEventListener('input',renderGrid);
 /* timeline */
 const tlItem=p=>`<button data-id="${p.id}" style="--c:${p.c}"><span class="th">${vis(p,false)}</span><span><b>${esc(p.title)}</b><span>${p.date==='2026'?CATS[p.cat][0]:p.date}</span></span></button>`;
 const CH=[
- {y:'2026',org:'Emirates Group',role:'Application & Infrastructure Advisor · Mar 2026 – present',note:'Work for the LMS, a new LMS pilot and the teams around them, grouped by stream.',streams:['pilot','mlz','apps','ops','games','collab']},
+ {y:'2026',org:'Emirates Group',role:'Application & Infrastructure Advisor · Mar 2026 – present',note:'Work for the LMS, a new LMS pilot and the teams around them, grouped by stream.',streams:['pilot','lmsx','apps','ops','games','collab']},
  {y:'2026',org:'Side projects',role:'Built in my own time',note:'Games and apps I make to learn new things, from hand tracking to VR.',streams:['personal']},
  {y:'2025',org:'Apparel Group (R&B)',role:'HR Intern · Nov 2025 – Feb 2026',ids:['apparel-recruit','apparel-buddy','apparel-visa','seasonal-cards']},
  {y:'2024',org:'GAOTek Inc.',role:'Human Resource Assistant · Jul – Oct 2024',ids:['gaotek-reports','gaotek-records','gaotek-audit']},
@@ -620,12 +712,51 @@ const CH=[
  {y:'2021',org:'Karkhana Zinda Tilismath',role:'HR Intern · Jan – Dec 2021',ids:['salary-calc']}];
 document.getElementById('tl').innerHTML=CH.map(c=>{const body=c.streams?c.streams.map(k=>{const L=P.filter(p=>p.cat===k&&!/^hg-/.test(p.id));return L.length?`<div class="stream" style="--c:${CATS[k][2]}"><h4>${CATS[k][0]}<span>${L.length}</span></h4><div class="tli">${L.map(tlItem).join('')}</div></div>`:''}).join(''):`<div class="tli">${c.ids.map(i=>P.find(p=>p.id===i)).map(tlItem).join('')}</div>`;
 return `<div class="month rv"><h3 class="d">${c.y}<small><b>${c.org}</b><br>${c.role}${c.note?`<br><span class="nt">${c.note}</span>`:''}</small></h3><div>${body}</div></div>`}).join('');
-document.getElementById('toolkit').innerHTML=[...tk].sort().map(t=>`<span class="tag">${esc(t)}</span>`).join('');
+const TKG=[['Power Platform','#7b5cff',['Power Apps','Power Automate','Power BI','Power Fx','Power Query (M)','DAX','Copilot Studio','AI Builder','SharePoint']],
+ ['Data & office','#58d3c8',['Excel','Office Scripts','SQL','Oracle','Outlook','Data analysis','Data reconciliation']],
+ ['Web & games','#f0466e',['HTML/CSS/JS','WebXR','3D / WebGL','MediaPipe hand tracking','Web Speech API','IndexedDB','PWA','Firebase','SCORM','GitHub Pages']],
+ ['HR & learning','#e2b46a',['Workday HCM','HRIS','Talent acquisition','Onboarding','Payroll','Compliance','Learning design']]];
+document.getElementById('toolkit').innerHTML=TKG.map(([g,c,a])=>`<div class="tkg" style="--c:${c}"><span class="tkh">${g}</span><div class="tkl">${a.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></div>`).join('');
+
+/* journey orbit */
+{const ORD=['salary-calc','aavtr-sourcing','aavtr-newjoiner','aavtr-reports','gaotek-records','gaotek-reports','gaotek-audit','apparel-recruit','apparel-buddy','apparel-visa','seasonal-cards','pilot-leaderboard','pilot-powerbi','pilot-flows','privacy-escape','privacy-vr','hr-millionaire','course-revision','de-intake','rollout','one-app','sapjam','dangerous-goods','datawings','counter-intel','phish-guard','hand-games','box-stacking','voice-runner','gym-coach','aisle-run'];
+ const L=ORD.map(i=>P.find(p=>p.id===i)).filter(Boolean),n=L.length;
+ const yr=p=>p.cat==='early'?(p.date.match(/20\d\d/g)||['2026']).pop():'2026';
+ const ORG={salary:'Karkhana Zinda Tilismath',aavtr:'AAVTR Asia',gaotek:'GAOTek Inc.',apparel:'Apparel Group (R&B)',seasonal:'Apparel Group (R&B)'};
+ const orgOf=p=>ORG[p.id.split('-')[0]]||(p.cat==='personal'?'Side project':'Emirates Group');
+ const box=document.getElementById('ocards'),stage=document.getElementById('ostage'),sec=document.getElementById('orbit');
+ box.innerHTML=L.map(p=>`<button class="oc" data-id="${p.id}" style="--c:${p.c}" aria-label="${esc(p.title)}, ${yr(p)}">${vis(p,false)}</button>`).join('');
+ const C=[...box.children];let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+ const S=L.map(()=>({x:.08+rnd()*.84,y:.1+rnd()*.8,r:(rnd()-.5)*50}));
+ const yrs=[...new Set(L.map(yr))];
+ let lastPos=-1;document.getElementById('oticks').innerHTML=yrs.map(y=>{const i=L.findIndex(p=>yr(p)===y),x=i/(n-1);if(x-lastPos<.09)return '';lastPos=x;return `<span class="otick" style="left:calc(24px + (100% - 48px)*${x.toFixed(3)})">${y}</span>`}).join('');
+ const ez=x=>x<.5?2*x*x:1-(-2*x+2)**2/2,cl=x=>Math.max(0,Math.min(1,x)),lp=(a,b,k)=>a+(b-a)*k;
+ const oy=document.getElementById('oyear'),ot=document.getElementById('otitle'),oh=document.getElementById('ohint'),oc=document.getElementById('ocenter'),ob=document.getElementById('obar');
+ let last=-1,queued=false;
+ const draw=()=>{queued=false;if(!sec.offsetParent)return;
+  const r=sec.getBoundingClientRect(),W=stage.clientWidth,H=stage.clientHeight,run=Math.max(1,r.height-stage.offsetHeight);
+  const p=cl((70-r.top)/run),a=ez(cl(p/.22)),b=ez(cl((p-.3)/.2)),f=cl((p-.45)/.53)*(n-1);
+  const w=W<640?70:Math.round(Math.min(130,Math.max(84,W/11)));stage.style.setProperty('--w',w+'px');
+  const sm=W<640,cr=Math.min(W,H)*.36,spin=p*2.4,R=sm?Math.min(H*.62,W*.95):Math.min(H*.86,W*.62),cx=W/2,cy=sm?H+R*.02:H+R*.18,step=Math.min(12,150/Math.min(n,13));
+  const act=Math.round(f);
+  C.forEach((el,i)=>{
+   const s=S[i],sx=s.x*W,sy=s.y*H;
+   const ang=i/n*Math.PI*2+spin,ccx=cx+Math.cos(ang)*cr,ccy=H*.5+Math.sin(ang)*cr,crot=ang*180/Math.PI+90;
+   const ad=-90+(i-f)*step,ar=ad*Math.PI/180,ax=cx+Math.cos(ar)*R,ay=cy+Math.sin(ar)*R;
+   const on=b>.6&&i===act,far=Math.abs(i-f)*step;
+   const x=lp(lp(sx,ccx,a),ax,b),y=lp(lp(sy,ccy,a),ay,b),rot=lp(lp(s.r,crot,a),ad+90,b);
+   const sc=lp(lp(.85,.72,a),on?1.55:1-Math.min(.35,far/300),b),op=b>0?lp(1,cl(1.15-far/95),b):1;
+   el.style.transform=`translate(${x-w/2}px,${y-w*.33}px) rotate(${rot}deg) scale(${sc})`;el.style.opacity=op;el.style.zIndex=on?50:Math.round(40-far/4);el.classList.toggle('on',on);el.tabIndex=op<.2?-1:0});
+  oc.style.top=lp(50,sm?30:H<560?58:62,b)+'%';oh.style.opacity=b>.6?0:1;ob.style.width=(cl((p-.45)/.53)*100)+'%';
+  if(b>.6){if(act!==last){last=act;const q=L[act];oy.textContent=yr(q);ot.innerHTML=`${esc(q.title)}<small>${esc(orgOf(q))} · tap the card to open it</small>`}}
+  else if(last!==-1){last=-1;oy.textContent='2021–26';ot.innerHTML='Every role, every build<small>From a salary calculator to VR games</small>'}};
+ const req=()=>{if(!queued){queued=true;requestAnimationFrame(draw)}};
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('hashchange',()=>setTimeout(req,60));const orbitRO=new ResizeObserver(req);orbitRO.observe(stage);req()}
 
 
 /* career */
 const JOBS=[
-['Application & Infrastructure Advisor','Emirates Group · UAE','Mar 2026 – Present',['Run and improve the digital learning platforms for a global workforce, with the production teams','Analyse platform performance, engagement and efficiency to drive improvements','Manage the shared learning inbox (50+ emails a week) and automate inbox, tracking and reporting work','Build Power BI and Excel dashboards for requests, workflow trends and performance'],'#e3243b',1],
+['Application & Infrastructure Advisor','Emirates Group · UAE','Mar 2026 – Present',['Run and improve the digital learning platforms for a global workforce, with the production teams','Analyse platform performance, engagement and efficiency to drive improvements','Manage the shared learning inbox and automate inbox, tracking and reporting work','Build Power BI and Excel dashboards for requests, workflow trends and performance'],'#e3243b',1],
 ['HR Intern','Apparel Group (R&B) · UAE','Nov 2025 – Feb 2026',['Screened 70+ candidate profiles a week and coordinated 20+ interviews a month','Built Excel recruitment trackers, cutting data retrieval time by 20%','Handled visa documents with the PRO team and kept new joiners updated','Created a New Joiner Buddy & Reporting Manager tracker; designed seasonal greetings'],'#d16ba5'],
 ['Human Resource Assistant','GAOTek Inc. · India','Jul 2024 – Oct 2024',['Managed HR records for 500+ employees in Oracle Autonomous Database','Produced 5 weekly HR reports with SQL, Excel and Oracle','Supported internal audits with 100% compliance'],'#7b5cff'],
 ['Junior HR (Apprenticeship)','AAVTR Asia · India','Dec 2022 – Mar 2024',['Sourced 70+ candidates a week and ran first interviews','Tracked onboarding for 50+ new hires a quarter','Processed HR workflows and reports in Workday HCM'],'#58d3c8']];
@@ -634,8 +765,11 @@ document.getElementById('career').innerHTML=JOBS.map(([t,o,w,pts,c,now])=>`<arti
 document.getElementById('edu').innerHTML=[['CIPD Qualifications','Human Resources Management','CIPD · Oct 2024 – Jan 2026'],['MBA / PGDM','Systems with Business & Data Analysis','Osmania University, Hyderabad · 2022–2024'],['BBA','Management & Human Resources','Osmania University, Hyderabad · 2019–2022']].map(([d,f,u])=>`<div class="edu"><b>${d}</b>${f}<br><span>${u}</span></div>`).join('');
 document.getElementById('lang').innerHTML=[['English',5],['Hindi',5],['Urdu',5],['Arabic',2]].map(([l,n])=>`<div class="lang"><b>${l}</b><span class="meter">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span></div>`).join('');
 const CERTS=[['CIPD Foundation Level','CIPD · 2025','CI','#e3243b'],['UAE Labour Law','KHDA certified','UAE','#e2b46a'],['Power BI Data Analyst','Microsoft','PBI','#f2c14e'],['Business Intelligence Analyst','Tableau','TB','#5b8def'],['Human Resource Associate','HRCI','HR','#7b5cff'],['Generative AI for HR Professionals','','AI','#f0466e'],['Advanced Data Analytics','Google','G','#58d3c8'],['Business Intelligence','Google','G','#58d3c8'],['Data Analytics','Google','G','#58d3c8'],['Project Management','Google','G','#58d3c8'],['Compensation & Benefits Analyst','ADP · entry level','ADP','#e3243b'],['Payroll','ADP · entry level','ADP','#e3243b'],['Designing an SAP Solution','SAP','SAP','#3d8bff'],['Tally Bookkeeper','Tally Education · 2024','TL','#21c3a0'],['PL-300 Exam Preparation and Practice','Microsoft','PL','#f2c14e'],['Extract, Transform and Load Data in Power BI','LinkedIn Learning','ETL','#f2c14e'],['Excel Essential Training','Microsoft 365','XL','#21a366'],['Career Essentials in Administrative Assistance','Microsoft & LinkedIn','MS','#5b8def'],['Employee Relations','LinkedIn Learning','ER','#d16ba5']];
+const COVER={'CIPD Foundation Level':'People practice basics: HR roles, employment law and supporting people through the employee lifecycle.','UAE Labour Law':'UAE employment rules: contracts, working hours, leave, end-of-service and worker rights.','Power BI Data Analyst':'Preparing, modelling and visualising data in Power BI, and sharing reports.','Business Intelligence Analyst':'Building dashboards and visual stories from data in Tableau.','Human Resource Associate':'HR operations fundamentals: recruitment, employee relations, compliance and HR data.','Generative AI for HR Professionals':'Using generative AI in everyday HR work, responsibly.','Advanced Data Analytics':'Statistics, Python, regression and machine-learning basics for analysis.','Business Intelligence':'Data modelling, ETL pipelines and dashboards for decision makers.','Data Analytics':'The analysis process end to end: spreadsheets, SQL, R and Tableau.','Project Management':'Planning, risk, stakeholders, and running projects with Agile and Scrum.','Compensation & Benefits Analyst':'Pay structures, benefits plans and how they are administered.','Payroll':'Running payroll: gross to net, deductions and compliance.','Designing an SAP Solution':'Mapping business processes onto an SAP system design.','Tally Bookkeeper':'Bookkeeping in Tally: ledgers, vouchers, GST and reports.','PL-300 Exam Preparation and Practice':'Practice for the Microsoft Power BI Data Analyst exam.','Extract, Transform and Load Data in Power BI':'Cleaning and shaping data with Power Query before it reaches a report.','Excel Essential Training':'Formulas, tables, charts and everyday Excel workflows.','Career Essentials in Administrative Assistance':'Microsoft 365 for admin work: scheduling, documents and communication.','Employee Relations':'Handling grievances, policies and healthy workplace relations.'};
 document.getElementById('ccount').textContent=CERTS.length;
-document.getElementById('certs').innerHTML=CERTS.map(([n,b,i,c])=>`<div class="cert rv" style="--c:${c}"><i>${i}</i><span><b>${n}</b><span>${b}</span></span></div>`).join('');
+document.getElementById('certs').innerHTML=CERTS.map(([n,b,i,c])=>`<button type="button" class="cert rv" style="--c:${c}" aria-pressed="false" aria-label="${esc(n)}: tap to see what it covers"><span class="cf"><i>${i}</i><span><b>${esc(n)}</b><span>${esc(b||'Certificate')}</span></span><em class="cflip" aria-hidden="true">↻</em></span><span class="cb"><small>What it covers</small><span>${esc(COVER[n]||'')}</span></span></button>`).join('');
+document.getElementById('certs').addEventListener('click',e=>{const c=e.target.closest('.cert');if(!c)return;c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true')});
+document.getElementById('certs').addEventListener('pointermove',e=>{const c=e.target.closest('.cert');if(!c||e.pointerType!=='mouse')return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')});
 
 /* sheet */
 const veil=document.getElementById('veil'),sheet=document.getElementById('sheet');let lastView='home';
@@ -646,7 +780,7 @@ sheet.innerHTML=`<div class="stage">${frame(p)}<div class="sbar"><a class="ic" h
 <div class="facts">${IMPACT[p.id]?`<div class="fact impf"><small>Impact</small><span>${esc(IMPACT[p.id])}</span></div>`:''}<div class="fact"><small>Project</small><b>${p.code}</b></div><div class="fact"><small>When</small><b>${p.date}</b></div><div class="fact"><small>Status</small><b><span class="dot" style="--s:${SC[p.status]}">${p.status}</span></b></div>
 <div class="tools" style="margin:4px 0">${p.tools.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
 ${p.link?`<a class="btn red" href="${p.link}" target="_blank" rel="noopener">Open live build ↗</a>`:''}
-<label class="btn" for="file" hidden>Add a screenshot</label><input id="file" type="file" accept="image/*" hidden><span class="up">${DEMO.has(p.id)?'Demo recreated with sample data: the real app holds company data.':SHOTS.has(p.id)?'Screenshot taken from the live build.':'Internal work: the picture shown is an illustration, not a screenshot.'}</span></div></div>`;
+<label class="btn" for="file">${SHOTS.has(p.id)||mine(p.id)?'Replace picture':'Add a real screenshot'}</label><input id="file" type="file" accept="image/*" hidden><span class="up">${DEMO.has(p.id)?'Demo recreated with sample data: the real app holds company data.':SHOTS.has(p.id)?'Screenshot taken from the live build.':'The picture shown is an illustration. Add a real screenshot (blur names and staff numbers first). It stays in this browser; send it to me to add it for everyone.'}</span></div></div>`;
 veil.classList.add('on');document.body.style.overflow='hidden';sheet.scrollTop=0;playVisible();
 document.getElementById('x').onclick=closeP;document.getElementById('x').focus({preventScroll:true});
 document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),w=Math.min(1280,im.width);c.width=w;c.height=Math.round(im.height*w/im.width);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',.82);try{localStorage.setItem('shot-'+p.id,d)}catch(err){}openP(p.id);renderGrid()};im.src=r.result};r.readAsDataURL(f)};
@@ -689,7 +823,7 @@ document.getElementById('copymail').onclick=async()=>{const o=document.getElemen
 const TOUR=[
  ['home','.hero','Welcome','This is a portfolio of everything I\'ve designed and built: learning games, apps, dashboards, automations and experiments.'],
  ['home','#show','The showreel','My favourite builds, one at a time. Use the arrows, and hover a screenshot to watch the game being played.'],
- ['home','#cases','Case studies','Three deeper stories: the problem, what I built and the result.'],
+ ['home','#cases','Featured projects','Three deeper stories: the problem, what I built and the result.'],
  ['work','#chips','All the work','Every project in one place. Filter by area, or search for a tool like Power BI or VR. Tap any card to open it.'],
  ['timeline','#tl','The journey','Role by role, from my first HR internship in 2021 to my current role today.'],
  ['about','#career','About me','My career so far, education, languages and certifications.'],
@@ -700,7 +834,7 @@ const unlit=()=>document.querySelectorAll('.lit').forEach(e=>e.classList.remove(
 const tourGo=i=>{ti=i;unlit();if(i<0||i>=TOUR.length){tour.hidden=true;ti=-1;return}const [v,sel,t,x]=TOUR[i];if(location.hash!=='#'+v)location.hash=v;
  setTimeout(()=>{const el=document.querySelector(sel);if(el){el.classList.add('in','lit');el.scrollIntoView({behavior:'smooth',block:'center'})}},280);
  document.getElementById('tstep').textContent=`Step ${i+1} of ${TOUR.length}`;document.getElementById('ttitle').textContent=t;document.getElementById('ttext').textContent=x;
- document.getElementById('tback').disabled=i===0;document.getElementById('tnext').textContent=i===TOUR.length-1?'Finish':'Next';tour.hidden=false};
+ document.getElementById('tback').disabled=i===0;document.getElementById('tnext').querySelector('.bl').textContent=i===TOUR.length-1?'Finish':'Next';tour.hidden=false};
 document.getElementById('tnext').onclick=()=>tourGo(ti+1);document.getElementById('tback').onclick=()=>tourGo(ti-1);document.getElementById('tx').onclick=()=>tourGo(-1);
 
 /* portfolio guide: Claude when available, built-in answers otherwise */
@@ -727,7 +861,7 @@ const local=q=>{const n=norm(q);
  if(/tool|skill|software|tech|stack/.test(n))return ['In Huba\'s words: '+FAQ[1][1]];
  if(/cv|resume/.test(n))return ['You can download Huba\'s CV from the About page.',[['Open About',()=>{location.hash='about'}]]];
  if(/game|play|fun/.test(n)){const L=P.filter(p=>p.cat==='games'||p.cat==='personal'&&/game|tennis|ninja|puzzle|tidy|rock|runner|box/i.test(p.title));return ['Here are the games. The hand games use your webcam, and the escape room also comes in VR:',L.slice(0,8).map(p=>[p.title,openId(p.id)])]}
- if(/best|start|favourite|favorite|proud|highlight|top/.test(n))return ['Good places to start are the three case studies, or the VR escape room:',[...CASES.map(c=>[c.title,openId(c.id)]),['Data Privacy VR',openId('privacy-vr')]]];
+ if(/best|start|favourite|favorite|proud|highlight|top/.test(n))return ['Good places to start are the three featured projects, or the VR escape room:',[...CASES.map(c=>[c.title,openId(c.id)]),['Data Privacy VR',openId('privacy-vr')]]];
  const W=words(q);if(!W.length)return ['Try asking about a project, a tool like Power BI, or Huba\'s experience.'];
  const sc=t=>W.reduce((a,w)=>a+(norm(t).includes(w)?1:0),0);
  const f=FAQ.map(([qq,a])=>[sc(qq)*2+sc(a),qq,a]).sort((x,y)=>y[0]-x[0])[0];
@@ -744,11 +878,11 @@ const KNOW=()=>['ABOUT HUBA: Application & Infrastructure Advisor (current role,
  'EDUCATION: CIPD Qualifications, Human Resources Management, Oct 2024 – Jan 2026; MBA/PGDM Systems with Business & Data Analysis, Osmania University 2022–2024; BBA Management & HR, Osmania University 2019–2022. TOP SKILLS: Human Resources, Stakeholder Management, Employee Recognition. Based in Dubai. LANGUAGES: English, Hindi, Urdu (fluent), Arabic (basic).',
  'CERTIFICATIONS: '+CERTS.map(c=>c[0]+(c[1]?' ('+c[1]+')':'')).join('; '),
  'PROJECTS (id | title | area | when | status | summary | impact | details | tools):\n'+P.map(p=>[p.id,p.title,CATS[p.cat][0],p.date,p.status,p.sum,IMPACT[p.id]||'',p.pts.join('; '),p.tools.join(', ')].join(' | ')).join('\n'),
- 'CASE STUDIES (id | title): '+CASES.map(c=>c.id+' | '+c.title+' | problem: '+c.problem.join(' ')+' | result: '+c.result.join(' ')).join('\n'),
+ 'FEATURED PROJECTS (id | title): '+CASES.map(c=>c.id+' | '+c.title+' | problem: '+c.problem.join(' ')+' | result: '+c.result.join(' ')).join('\n'),
  'FAQ: '+FAQ.map(f=>f.join(' A: ')).join(' | ')].join('\n\n');
-const RULES='You are the friendly guide on Huba Rahman\'s portfolio website. Answer visitors\' questions about Huba and her work in 1–4 short sentences of plain, warm English, in the third person (Huba / she). Use ONLY the facts below. Never invent projects, numbers, dates, employers or opinions; if something is not covered, say so and suggest emailing Huba. Never share any contact detail except the email and LinkedIn (https://www.linkedin.com/in/huba-rahman-070424189/). Do not discuss how the site was built or which tools were used to make the portfolio itself. When a project, case study or section would help, call the tools to open it for the visitor. To walk someone through the site, call start_tour.\n\nFACTS:\n';
+const RULES='You are the friendly guide on Huba Rahman\'s portfolio website. Answer visitors\' questions about Huba and her work in 1–4 short sentences of plain, warm English, in the third person (Huba / she). Use ONLY the facts below. Never invent projects, numbers, dates, employers or opinions; if something is not covered, say so and suggest emailing Huba. Never share any contact detail except the email and LinkedIn (https://www.linkedin.com/in/huba-rahman-070424189/). Do not discuss how the site was built or which tools were used to make the portfolio itself. When a project or section would help, call the tools to open it for the visitor. To walk someone through the site, call start_tour.\n\nFACTS:\n';
 const TOOLS=()=>[
- {name:'open_project',description:'Open a project or case study for the visitor by its id.',inputSchema:{type:'object',properties:{id:{type:'string'}},required:['id']},execute:({id})=>{if(!P.some(p=>p.id===id)&&!CASES.some(c=>c.id===id))throw new Error('unknown id');location.hash=id;return 'opened '+id}},
+ {name:'open_project',description:'Open a project for the visitor by its id.',inputSchema:{type:'object',properties:{id:{type:'string'}},required:['id']},execute:({id})=>{if(!P.some(p=>p.id===id)&&!CASES.some(c=>c.id===id))throw new Error('unknown id');location.hash=id;return 'opened '+id}},
  {name:'go_to_section',description:'Show a section of the site: home, work, timeline, about, faq or contact.',inputSchema:{type:'object',properties:{section:{type:'string',enum:['home','work','timeline','about','faq','contact']}},required:['section']},execute:({section})=>{location.hash=section;return 'showing '+section}},
  {name:'start_tour',description:'Start the guided, step-by-step walkthrough of the whole portfolio.',inputSchema:{type:'object',properties:{}},execute:()=>{setTimeout(()=>{toggleAsk(false);tourGo(0)},600);return 'tour started'}}];
 async function askIt(q){q=q.trim();if(!q)return;addMsg('me',q);askq.value='';
@@ -787,8 +921,7 @@ if(window.gsap&&window.ScrollTrigger&&!calmV){gsap.registerPlugin(ScrollTrigger)
  document.querySelectorAll('#cases .case').forEach((c,i)=>{const im=c.querySelector('.cimg');if(im)gsap.from(im,{x:i%2?90:-90,rotate:i%2?4:-4,opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 82%'}})});
  const countUp=el=>{const raw=el.textContent,m=raw.match(/^([\d,.]+)(.*)$/);if(!m)return;const end=parseFloat(m[1].replace(/,/g,'')),comma=m[1].includes(','),o={v:0};
   gsap.to(o,{v:end,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 90%'},onUpdate:()=>{const v=Math.round(o.v);el.textContent=(comma?v.toLocaleString('en-US'):v)+m[2]},onComplete:()=>{el.textContent=raw}})};
- document.querySelectorAll('#stats .stat b,#split .stat b').forEach(countUp);
- gsap.from('#show .slide .tilt',{y:60,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'#show',start:'top 80%'}})}
+ gsap.from('#show .ring',{y:60,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'#show',start:'top 80%'}})}
 
 /* routing */
 const V=['home','work','timeline','about'];
@@ -809,6 +942,61 @@ size();draw();addEventListener('resize',size);
 const scene=document.getElementById('scene'),root=document.documentElement;
 if(!calm&&matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{root.style.setProperty('--mx',e.clientX+'px');root.style.setProperty('--my',e.clientY+'px');const dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;scene.style.transform=`translate(${dx*-18}px,${dy*-14}px)`},{passive:true});
 }
+
+/* button fx: split label/arrow, letter scramble, magnetic primary */
+const fxCalm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ARW=/\s*([→↗↓↑←])\s*$/;
+const fxBtn=b=>{if(b.dataset.fx||b.getAttribute('aria-label')==='Send')return;b.dataset.fx=1;
+ const tn=[...b.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(!tn)return;
+ let s=tn.textContent.trim(),a='';const m=s.match(ARW);if(m){a=m[1];s=s.replace(ARW,'')}
+ const red=b.classList.contains('red');if(red&&!a)a='→';
+ const bl=document.createElement('span');bl.className='bl';bl.textContent=s;tn.replaceWith(bl);
+ if(a){const ba=document.createElement('span');ba.className='ba';ba.setAttribute('aria-hidden','true');ba.textContent=a;b.appendChild(ba)}
+ if(red)b.style.setProperty('--fill',Math.ceil(b.offsetWidth/20)+2||9)};
+const fxAll=r=>(r.querySelectorAll?r:document).querySelectorAll('.btn').forEach(fxBtn);
+fxAll(document);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.classList.contains('btn'))fxBtn(n);fxAll(n)}))).observe(document.body,{childList:true,subtree:true});
+const GL='ABCDEFGHJKLMNPQRSTUVWXYZ#/*+';
+document.addEventListener('mouseover',e=>{const b=e.target.closest('.btn:not(.red)');if(!b||b.contains(e.relatedTarget)||fxCalm)return;const bl=b.querySelector('.bl');if(!bl||bl._t)return;
+ const o=bl.dataset.o||(bl.dataset.o=bl.textContent);let f=0;bl._t=setInterval(()=>{f++;bl.textContent=o.split('').map((c,i)=>c===' '||i<f*o.length/9?c:GL[Math.random()*GL.length|0]).join('');if(f>=9){clearInterval(bl._t);bl._t=0;bl.textContent=o}},32)});
+document.addEventListener('pointermove',e=>{if(fxCalm||e.pointerType!=='mouse')return;const b=e.target.closest('.btn.red');document.querySelectorAll('.btn.red[data-mag]').forEach(x=>{if(x!==b){x.style.translate='';delete x.dataset.mag}});if(!b)return;const r=b.getBoundingClientRect();b.dataset.mag=1;b.style.translate=`${((e.clientX-r.left)/r.width-.5)*10}px ${((e.clientY-r.top)/r.height-.5)*8}px`},{passive:true});
+
+/* bouncy planet: drag, flick, poke */
+(()=>{const orb=document.getElementById('orb'),hint=document.getElementById('orbhint');if(!orb)return;
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;if(matchMedia('(pointer:coarse)').matches)hint.textContent='Tap or drag the planet';
+ let x=0,y=0,vx=0,vy=0,drag=null,raf=0,lastT=0,px=0,py=0;
+ const lim=()=>orb.offsetWidth*.55;
+ const hide=()=>hint.classList.add('gone');
+ const render=()=>{const sp=Math.hypot(vx,vy),st=Math.min(.22,sp/2600),ang=Math.atan2(vy,vx)*180/Math.PI;
+  orb.style.transform=`translate(${x}px,${y}px) rotate(${ang}deg) scale(${1+st},${1-st}) rotate(${-ang}deg)`;
+  const r=lim();orb.style.setProperty('--hx',(34-x/r*14)+'%');orb.style.setProperty('--hy',(30-y/r*12)+'%')};
+ const step=t=>{const dt=Math.min(.032,(t-(lastT||t))/1000)||.016;lastT=t;
+  if(!drag){const k=still?400:170,c=still?40:9;vx+=(-k*x-c*vx)*dt;vy+=(-k*y-c*vy)*dt;x+=vx*dt;y+=vy*dt;
+   const r=lim(),d=Math.hypot(x,y);if(d>r){const nx=x/d,ny=y/d;x=nx*r;y=ny*r;const dot=vx*nx+vy*ny;if(dot>0){vx-=1.7*dot*nx;vy-=1.7*dot*ny}}}
+  render();if(drag||Math.hypot(x,y)>.3||Math.hypot(vx,vy)>3)raf=requestAnimationFrame(step);else{x=y=vx=vy=0;render();raf=0;lastT=0}};
+ const kick=()=>{if(!raf){lastT=0;raf=requestAnimationFrame(step)}};
+ orb.addEventListener('pointerdown',e=>{e.preventDefault();hide();orb.setPointerCapture(e.pointerId);orb.classList.add('grab');drag={sx:e.clientX-x,sy:e.clientY-y,t:performance.now(),moved:0};px=e.clientX;py=e.clientY;vx=vy=0;kick()});
+ orb.addEventListener('pointermove',e=>{if(!drag)return;const now=performance.now(),dt=Math.max(8,now-drag.t)/1000;let nx=e.clientX-drag.sx,ny=e.clientY-drag.sy;const r=lim(),d=Math.hypot(nx,ny);if(d>r){const f=r+(d-r)*.25;nx=nx/d*f;ny=ny/d*f}
+  vx=vx*.5+(nx-x)/dt*.5;vy=vy*.5+(ny-y)/dt*.5;x=nx;y=ny;drag.t=now;drag.moved+=Math.abs(e.clientX-px)+Math.abs(e.clientY-py);px=e.clientX;py=e.clientY});
+ const up=e=>{if(!drag)return;orb.classList.remove('grab');const tap=drag.moved<6;drag=null;
+  if(tap){const a=Math.random()*Math.PI*2;vx=Math.cos(a)*900;vy=Math.sin(a)*900-300}else{vx=Math.max(-3000,Math.min(3000,vx));vy=Math.max(-3000,Math.min(3000,vy))}kick()};
+ orb.addEventListener('pointerup',up);orb.addEventListener('pointercancel',up);
+ // gentle poke when the mouse brushes past
+ if(!still&&matchMedia('(pointer:fine)').matches)orb.addEventListener('pointerenter',e=>{if(drag)return;const r=orb.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=cx-e.clientX,dy=cy-e.clientY,d=Math.hypot(dx,dy)||1;vx+=dx/d*260;vy+=dy/d*260;kick()});
+ render()})();
+
+/* number count-up when a stat scrolls into view */
+(()=>{const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const sel='#stats .stat b,#split .stat b,#ccount,.cstats b';
+ const run=el=>{const raw=el.dataset.raw;const m=raw.match(/^(\D{0,2})([\d,.]+)(.*)$/);if(!m||still){el.textContent=raw;return}
+  const end=parseFloat(m[2].replace(/,/g,'')),dec=(m[2].split('.')[1]||'').length,comma=m[2].includes(','),dur=1300+Math.min(900,end*10),t0=performance.now();
+  const f=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,4),v=end*e;el.textContent=m[1]+(comma?Math.round(v).toLocaleString('en-US'):v.toFixed(dec))+m[3];if(k<1)requestAnimationFrame(f);else el.textContent=raw};requestAnimationFrame(f)};
+ const io='IntersectionObserver' in window&&!still?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.unobserve(x.target);run(x.target)}}),{threshold:.5}):null;
+ const watch=()=>document.querySelectorAll(sel).forEach(el=>{if(el.dataset.raw!==undefined)return;el.dataset.raw=el.textContent;if(!io||!/^\D{0,2}\d/.test(el.textContent))return;el.textContent=el.textContent.replace(/[\d.]+/,'0');io.observe(el)});
+ watch();new MutationObserver(watch).observe(document.body,{childList:true,subtree:true})})();
+
+/* visit counter: GoatCounter, only on the public GitHub Pages copy (no cookies) */
+if(/github\.io$/.test(location.hostname)){const s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.dataset.goatcounter='https://hubarahman.goatcounter.com/count';document.head.appendChild(s);
+ addEventListener('hashchange',()=>{try{window.goatcounter&&goatcounter.count({path:location.pathname+location.hash,title:document.title})}catch(e){}})}
 </script>
 </body>
 </html>
