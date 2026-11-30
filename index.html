@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Huba Rahman · 2026</title>
+<link rel="artifact-thumbnail" href="images/og.jpg">
 <meta name="description" content="Huba Rahman, Application &amp; Infrastructure Advisor in Dubai: learning games, VR, Power Apps, automations and dashboards I've designed and built.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Huba Rahman · Things I've designed &amp; built">
@@ -161,6 +162,36 @@ main{max-width:1260px;margin:0 auto;padding:0 max(4vw,18px) 120px}
 .tkh::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c);box-shadow:0 0 12px var(--c);flex:none}
 .tkl{display:flex;flex-wrap:wrap;gap:6px 14px}
 @media(max-width:640px){.tkg{grid-template-columns:1fr;gap:8px}.mail .addr{font-size:clamp(20px,6.4vw,32px);word-break:keep-all;overflow-wrap:normal;white-space:nowrap}}
+.open{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:-4px 0 22px;padding:8px 16px 8px 12px;border-radius:999px;border:1px solid rgba(88,211,200,.3);background:rgba(88,211,200,.07);font-size:14px;color:var(--soft)}
+.open b{color:var(--ink);font-weight:700}.open .pulse{position:relative;width:10px;height:10px;border-radius:50%;background:#3ee08f;flex:none}
+.open .pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:#3ee08f;animation:pul 1.8s ease-out infinite}
+@keyframes pul{to{transform:scale(2.8);opacity:0}}
+.fillsec{padding:clamp(60px,9vw,130px) 0 clamp(30px,5vw,60px)}
+.fill{margin:0;max-width:1100px;font:400 clamp(30px,4.4vw,62px)/1.12 var(--df);text-transform:uppercase;letter-spacing:.005em}
+.fill .w{display:inline-block;color:rgba(255,255,255,.14);transform:translateY(.12em);transition:color .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.fill .w.on{color:var(--ink);transform:none}
+.fill u{text-decoration:none;position:relative;display:inline-block;white-space:nowrap}
+.fill u .w.on{color:var(--gold)}
+.fill u::after{content:"";position:absolute;left:0;right:0;bottom:-.04em;height:.07em;border-radius:9px;background:linear-gradient(90deg,var(--red),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.fill u.on::after{transform:scaleX(1)}
+.carts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.cart{position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);padding:14px 14px 16px;border-radius:18px 18px 12px 12px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 34%,#171a33),#10142b 70%);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);box-shadow:0 26px 50px -30px var(--c),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.cart::before{content:"";position:absolute;top:-1px;left:50%;width:44%;height:12px;transform:translateX(-50%);border-radius:0 0 10px 10px;background:var(--bg,#0a0f24);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-top:0}
+.cart:hover,.cart:focus-visible{transform:translateY(-8px) rotate(-1deg);box-shadow:0 40px 70px -30px var(--c),inset 0 1px 0 rgba(255,255,255,.18)}
+.cart:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.cart .lbl{position:relative;margin-top:14px;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#0b1230;box-shadow:inset 0 0 0 3px rgba(0,0,0,.35)}
+.cart .lbl>img,.cart .lbl>video,.cart .lbl>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}.cart .livetag{display:none}
+.cart .ps{position:absolute;inset:auto 0 0 0;z-index:4;padding:22px 10px 10px;text-align:center;font:400 18px var(--df);letter-spacing:.12em;color:#fff;background:linear-gradient(transparent,rgba(5,8,20,.85));opacity:0;transition:opacity .3s}
+.cart:hover .ps,.cart:focus-visible .ps{opacity:1;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+.cart h3{margin:14px 2px 4px;font:400 26px/1 var(--df);text-transform:uppercase}
+.cart p{margin:0 2px 12px;color:var(--soft);font-size:13.5px;line-height:1.45}
+.cart .how{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mute)}
+.cart .how b{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--ink);font-weight:600;font-size:12px}
+.cart .how b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.cart .go{color:var(--gold);font-weight:700}
+@media(max-width:640px){.carts{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cart{padding:10px 10px 12px}.cart h3{font-size:20px}.cart p{display:none}.cart .how{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.fill .w{color:var(--ink);transform:none}.open .pulse::after,.cart:hover .ps{animation:none}}
 /* cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
 .card{position:relative;display:flex;flex-direction:column;text-align:left;padding:0;border:0;background:transparent;cursor:pointer;border-radius:18px;isolation:isolate;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
@@ -446,6 +477,7 @@ video.clip.on{opacity:1}
       <div class="eyebrow">Application &amp; Infrastructure Advisor · Dubai</div>
       <h1 class="d"><span class="ln"><span>Things I've</span></span><span class="ln"><span><em class="acc">designed</em> &amp;</span></span><span class="ln"><span>built</span></span></h1>
       <p class="lede">A 2026 portfolio of digital experiences, automations, learning games, dashboards, apps and experiments.</p>
+      <p class="open"><span class="pulse" aria-hidden="true"></span><b>Open to new roles</b><span>Digital learning, HR tech &amp; L&amp;D · UAE</span></p>
       <div class="btns"><a class="btn red" href="#work">Explore the work ↓</a><a class="btn" href="#timeline">Jump to timeline ↗</a><a class="btn" href="cv/Huba_Rahman_CV.pdf" target="_blank" rel="noopener">CV ↓</a><a class="btn" href="https://www.linkedin.com/in/huba-rahman-070424189/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
     </div>
     <div class="scene" id="scene" aria-hidden="true">
@@ -462,6 +494,7 @@ video.clip.on{opacity:1}
   </div>
   <div class="marq" aria-hidden="true"><div class="mtrack" id="marq"></div></div>
   <div class="stats rv" id="stats"></div>
+  <section class="fillsec" aria-label="What I do"><p class="fill" id="fill">I look after the digital <u>learning platforms</u> for a global workforce: designing and running them, analysing how people use them, and <u>automating</u> the work around them. Then I turn the boring bits into <u>games</u>.</p></section>
   <section class="chartwrap rv" aria-labelledby="mixh"><div><div class="eyebrow">By the numbers</div><h2 class="d" id="mixh">What I <em class="acc">build</em></h2><p>Every project in this portfolio, counted by area. Tap a bar to see that area's work.</p></div><div class="chartbox" id="mix"></div></section>
   <svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C150 30 300 100 450 72 S750 20 900 58 S1100 96 1200 60 V120 H0Z" fill="rgba(123,92,255,.10)"/><path d="M0 86 C200 56 340 112 520 90 S820 50 980 80 S1140 104 1200 86 V120 H0Z" fill="rgba(240,70,110,.10)"/><path d="M0 102 C180 86 360 118 560 104 S880 82 1040 100 S1160 112 1200 104 V120 H0Z" fill="rgba(226,180,106,.10)"/></svg>
   <div class="sechead rv"><div><div class="eyebrow">Featured · Showreel</div><h2 class="d">Selected <em class="acc">work</em></h2></div><div class="arrows"><button class="ab" id="prev" aria-label="Previous">←</button><button class="ab" id="next" aria-label="Next">→</button></div></div>
@@ -469,7 +502,9 @@ video.clip.on{opacity:1}
   <div class="dots" id="dots"></div>
   <div class="rinfo" id="rinfo" aria-live="polite"></div>
   <svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C150 30 300 100 450 72 S750 20 900 58 S1100 96 1200 60 V120 H0Z" fill="rgba(123,92,255,.10)"/><path d="M0 86 C200 56 340 112 520 90 S820 50 980 80 S1140 104 1200 86 V120 H0Z" fill="rgba(240,70,110,.10)"/><path d="M0 102 C180 86 360 118 560 104 S880 82 1040 100 S1160 112 1200 104 V120 H0Z" fill="rgba(226,180,106,.10)"/></svg>
-  <div class="sechead rv" style="margin-top:40px"><div><div class="eyebrow">Deep dives</div><h2 class="d">Featured <em class="acc">projects</em></h2></div></div>
+  <div class="sechead rv" id="play" style="margin-top:40px"><div><div class="eyebrow">Playground</div><h2 class="d">Pick a game, <em class="acc">press start</em></h2><p class="lede" style="margin:10px 0 0;max-width:640px">These run in your browser right now. Most use your webcam or voice, and nothing is recorded or uploaded.</p></div></div>
+  <div class="carts" id="carts"></div>
+ <div class="sechead rv" style="margin-top:70px"><div><div class="eyebrow">Deep dives</div><h2 class="d">Featured <em class="acc">projects</em></h2></div></div>
   <div class="cases" id="cases"></div>
 </section>
 
@@ -684,6 +719,11 @@ const reelRO=new ResizeObserver(()=>place());reelRO.observe(show);setTimeout(pla
 /* case studies */
 const caseCard=k=>{const p=P.find(x=>x.id===k.img)||{id:k.img,cat:'apps',c:k.c,title:k.title};return `<button class="case rv" data-id="${k.id}" style="--c:${k.c}"><span class="cnum">${k.n}</span><span class="cimg">${frame({...p,c:k.c},'',false)}</span><span class="ctext"><span class="cat">Project ${k.n}</span><h3 class="d">${k.title}</h3><p>${k.sub}</p><span class="cstats">${k.stats.map(([a,b])=>`<span><b>${a}</b>${b}</span>`).join('')}</span><span class="more">Read the project →</span></span></button>`};
 document.getElementById('cases').innerHTML=CASES.map(caseCard).join('');
+/* playground cartridges */
+{const PLAY=[['hg-fruit','Webcam','Slice fruit with your bare hands.'],['hg-tennis','Webcam','Move your hand to swing the paddle.'],['hg-puzzle','Webcam','Make a fist to grab a piece.'],['hg-rps','Webcam','Beat the computer with real hand shapes.'],['voice-runner','Voice','Say "jump" and "duck" to run.'],['hr-millionaire','Mouse or touch','A game show about HR values.'],['privacy-escape','Mouse or touch','Escape the office before the breach.'],['privacy-vr','VR or browser','The escape room in 3D, for Meta Quest.']];
+ const carts=document.getElementById('carts');
+ carts.innerHTML=PLAY.map(([id,how,line])=>{const p=P.find(x=>x.id===id);if(!p||!p.link)return'';return `<a class="cart rv" href="${p.link}" target="_blank" rel="noopener" style="--c:${p.c}" aria-label="Play ${esc(p.title)} (opens in a new tab)"><span class="lbl">${vis(p,true)}<span class="ps" aria-hidden="true">Press start</span></span><h3>${esc(p.title)}</h3><p>${esc(line)}</p><span class="how"><b>${how}</b><span class="go">Play ↗</span></span></a>`}).join('');}
+
 const openCase=id=>{const k=CASES.find(x=>x.id===id);if(!k)return false;const i=CASES.indexOf(k),nx=CASES[(i+1)%CASES.length],pr=CASES[(i+2)%CASES.length];const p=P.find(x=>x.id===k.img);
 sheet.style.setProperty('--c',k.c);
 sheet.innerHTML=`<div class="stage">${frame({...p,c:k.c})}<div class="sbar"><a class="ic" href="#${pr.id}" aria-label="Previous project">←</a><a class="ic" href="#${nx.id}" aria-label="Next project">→</a><button class="ic" id="x" aria-label="Close">✕</button></div></div>
@@ -799,7 +839,7 @@ const calmV=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const startClip=v=>{if(!v||calmV)return;if(!v.src)v.src=v.dataset.src;v.classList.add('on');const pr=v.play();if(pr)pr.catch(()=>{})};
 const stopClip=v=>{if(!v)return;v.pause();v.classList.remove('on');try{v.currentTime=0}catch(e){}};
 let hovered=null;
-document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const c=e.target.closest('.card,.slide,.case');if(c===hovered)return;if(hovered)stopClip(hovered.querySelector('video.clip'));hovered=c;if(c)startClip(c.querySelector('video.clip'))});
+document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const c=e.target.closest('.card,.slide,.case,.cart,.rc');if(c===hovered)return;if(hovered)stopClip(hovered.querySelector('video.clip'));hovered=c;if(c)startClip(c.querySelector('video.clip'))});
 document.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse'||!hovered)return;if(!e.relatedTarget||!hovered.contains(e.relatedTarget)){stopClip(hovered.querySelector('video.clip'));hovered=null}});
 function playVisible(){const v=sheet.querySelector('.stage video.clip');if(v)startClip(v)}
 
@@ -994,6 +1034,12 @@ document.addEventListener('pointermove',e=>{if(fxCalm||e.pointerType!=='mouse')r
  const watch=()=>document.querySelectorAll(sel).forEach(el=>{if(el.dataset.raw!==undefined)return;el.dataset.raw=el.textContent;if(!io||!/^\D{0,2}\d/.test(el.textContent))return;el.textContent=el.textContent.replace(/[\d.]+/,'0');io.observe(el)});
  watch();new MutationObserver(watch).observe(document.body,{childList:true,subtree:true})})();
 
+
+/* statement: words light up as you scroll */
+{const fl=document.getElementById('fill');if(fl){const wrap=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(s=>{if(!s)return;if(/^\s+$/.test(s))f.append(s);else{const w=document.createElement('span');w.className='w';w.textContent=s;f.append(w)}});c.replaceWith(f)}else wrap(c)})};wrap(fl);
+ const W=[...fl.querySelectorAll('.w')],U=[...fl.querySelectorAll('u')];let fr=0;
+ const upd=()=>{fr=0;const r=fl.getBoundingClientRect(),vh=innerHeight,p=Math.max(0,Math.min(1,(vh*.85-r.top)/(r.height+vh*.35))),n=Math.round(p*W.length);W.forEach((w,i)=>w.classList.toggle('on',i<n));U.forEach(u=>u.classList.toggle('on',[...u.querySelectorAll('.w')].every(w=>w.classList.contains('on'))))};
+ const q=()=>{if(!fr)fr=requestAnimationFrame(upd)};addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('hashchange',()=>setTimeout(upd,80));upd()}}
 /* visit counter: GoatCounter, only on the public GitHub Pages copy (no cookies) */
 if(/github\.io$/.test(location.hostname)){const s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.dataset.goatcounter='https://hubarahman.goatcounter.com/count';document.head.appendChild(s);
  addEventListener('hashchange',()=>{try{window.goatcounter&&goatcounter.count({path:location.pathname+location.hash,title:document.title})}catch(e){}})}
