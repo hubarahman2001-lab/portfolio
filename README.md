@@ -1,5 +1,36 @@
 # Huba Rahman · Portfolio
 
-Learning games, apps, automations and dashboards I've designed and built.
+[![Portfolio preview](images/og.jpg)](https://hubarahman2001-lab.github.io/portfolio/)
 
-**Live site:** https://hubarahman2001-lab.github.io/portfolio/
+**Live site → [hubarahman2001-lab.github.io/portfolio](https://hubarahman2001-lab.github.io/portfolio/)**
+
+I'm an Application & Infrastructure Advisor in Dubai, with a background in HR and an MBA in Systems and Business & Data Analysis. I look after digital learning platforms, automate the work around them, and turn dry training into games people want to play.
+
+## What's inside
+
+- **Learning games:** escape rooms (including a VR version for Meta Quest), a game-show quiz, phishing-awareness games and arcade-style course games
+- **Power Platform:** Power Apps, Power Automate flows and Power BI dashboards (shown with sample data only)
+- **Personal builds:** webcam hand-tracking games, a voice-controlled runner, a gym coach, trackers and study tools
+- **Earlier roles:** HR trackers, reports and tools from my time in talent acquisition and HR operations
+
+## Play something now
+
+| Game | How you play |
+| --- | --- |
+| [Hand Games](https://hubarahman2001-lab.github.io/Hand-gmaes/): Fruit Ninja, Tennis, Jigsaw, Rock Paper Scissors, Tidy Up | Webcam |
+| [Voice Runner](https://hubarahman2001-lab.github.io/Voice-control/voice-runner.html) | Voice |
+| [HR Values Millionaire](https://hubarahman2001-lab.github.io/Who-s-the-Next-Millionaire/) | Mouse or touch |
+| [Data Privacy Escape Room](https://hubarahman2001-lab.github.io/Mini-trivia-escape-room-game/) | Mouse or touch |
+| [Data Privacy Escape Room VR](https://hubarahman2001-lab.github.io/Data-privacy-escape-room-3D-VR-vr/) | VR headset or browser |
+
+Nothing is recorded or uploaded: camera and voice games run entirely in your browser.
+
+## Contact
+
+- Email: hubarahman2001@gmail.com
+- LinkedIn: [huba-rahman](https://www.linkedin.com/in/huba-rahman-070424189/)
+- CV: [Huba_Rahman_CV.pdf](cv/Huba_Rahman_CV.pdf)
+
+---
+
+Built as one HTML page with plain JavaScript, GSAP and ECharts. Screenshots of work tools use sample data only.
