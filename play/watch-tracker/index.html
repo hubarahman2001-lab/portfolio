@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121216" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Watch Tracker">
+  <title>Watch Tracker</title>
+  <link rel="stylesheet" href="styles.css?v=10">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Watch Tracker</h1>
+    <div class="topbar-actions">
+      <button id="btn-next" class="pill-btn accent" type="button">★ For you</button>
+      <button id="btn-menu" class="pill-btn" type="button">Menu</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="backup-banner" class="banner" role="status" hidden>
+      <span id="backup-banner-text"></span>
+      <div class="banner-buttons">
+        <button type="button" id="btn-banner-backup" class="pill-btn accent">Back up now</button>
+        <button type="button" id="btn-banner-later" class="link-btn">Later</button>
+      </div>
+    </div>
+    <div class="searchbar">
+      <input id="search" type="search" placeholder="Search by name" autocomplete="off" enterkeyhint="search" aria-label="Search by name">
+      <button id="btn-filters" class="pill-btn" type="button" aria-expanded="false" aria-controls="filters">Filter</button>
+    </div>
+
+    <div id="filters" class="filters" hidden>
+      <label>Type
+        <select id="f-type"></select>
+      </label>
+      <label>Tag
+        <select id="f-tag"></select>
+      </label>
+      <label>Genre
+        <select id="f-genre"></select>
+      </label>
+      <label>Sort
+        <select id="f-sort">
+          <option value="updated">Recently updated</option>
+          <option value="name">Name (A–Z)</option>
+          <option value="rating">Rating (high first)</option>
+        </select>
+      </label>
+      <button id="btn-clear-filters" class="link-btn" type="button">Clear filters</button>
+    </div>
+
+    <div class="tiles">
+      <button id="btn-swipe" class="tile-btn" type="button">
+        <span class="tile-icon" aria-hidden="true">⇆</span><b>Swipe</b><small>Sort titles fast</small>
+      </button>
+      <button id="btn-shelves" class="tile-btn" type="button">
+        <span class="tile-icon" aria-hidden="true">▤</span><b>Shelves</b><small>By status or genre</small>
+      </button>
+      <button id="btn-friends" class="tile-btn" type="button">
+        <span class="tile-icon" aria-hidden="true">☺</span><b>Friends</b><small>Lists and comments</small>
+        <span class="badge tile-badge" id="friends-badge" hidden></span>
+      </button>
+    </div>
+
+    <section id="continue-section" class="continue" hidden>
+      <h2>Continue</h2>
+      <div id="continue-row" class="hscroll"></div>
+    </section>
+
+    <nav id="tabs" class="tabs" aria-label="Status"></nav>
+
+    <div id="list" class="list"></div>
+    <div id="empty" class="empty" hidden></div>
+  </main>
+
+  <button id="btn-add" class="fab" type="button" aria-label="Add a title">+</button>
+
+  <!-- Add / edit a title -->
+  <dialog id="dlg-edit" class="sheet">
+    <form id="edit-form" method="dialog" novalidate>
+      <div class="sheet-head">
+        <button type="button" class="link-btn" data-close>Cancel</button>
+        <h2 id="edit-title">Add title</h2>
+        <button type="submit" class="link-btn strong">Save</button>
+      </div>
+      <div class="sheet-body">
+        <div class="field">Type
+          <div class="seg" id="type-seg" role="radiogroup" aria-label="Type"></div>
+        </div>
+
+        <div class="field">
+          <label for="f-name">Name</label>
+          <div class="lookup-row">
+            <input id="f-name" name="name" type="text" required autocomplete="off" autocorrect="off" enterkeyhint="search" placeholder="e.g. Solo Leveling">
+            <button type="button" id="btn-lookup" class="pill-btn accent">Look up</button>
+          </div>
+        </div>
+        <p class="field-error" id="name-error" hidden>Please type a name.</p>
+        <p class="muted small" id="lookup-hint">Pick the type, type a name, then tap Look up to fill in the cover and totals.</p>
+        <div id="lookup-results" class="lookup-results" hidden></div>
+        <input type="hidden" name="source">
+
+        <label class="field">Status
+          <select name="status" id="status-select"></select>
+        </label>
+
+        <div class="row2">
+          <label class="field" id="season-field">Season
+            <input name="season" type="number" inputmode="numeric" min="1" step="1" placeholder="—">
+          </label>
+          <label class="field"><span id="progress-label">Current episode</span>
+            <input name="progress" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+          </label>
+          <label class="field"><span id="total-label">Total episodes</span>
+            <input name="total" type="number" inputmode="numeric" min="1" step="1" placeholder="unknown">
+          </label>
+        </div>
+
+        <label class="switch">
+          <input name="ongoing" type="checkbox">
+          <span class="switch-ui" aria-hidden="true"></span>
+          <span>Ongoing <small>(still coming out)</small></span>
+        </label>
+
+        <div class="about-box" id="form-about" hidden>
+          <div id="form-about-text"></div>
+          <div class="muted small" id="form-about-seasons"></div>
+          <button type="button" class="link-btn" id="btn-refresh-info" hidden>Refresh info</button>
+        </div>
+        <input type="hidden" name="details">
+
+        <label class="field" id="drop-field"><span>Why I dropped it <small>(optional)</small></span>
+          <input name="dropReason" type="text" autocomplete="off" placeholder="e.g. too slow">
+        </label>
+
+        <label class="field"><span>Tags <small>(comma between each)</small></span>
+          <input name="tags" type="text" autocomplete="off" placeholder="e.g. K-drama, Romance">
+        </label>
+        <div class="tag-suggest" id="tag-suggest"></div>
+
+        <label class="field"><span>Genres <small>(filled in by Look up, or type your own)</small></span>
+          <input name="genres" type="text" autocomplete="off" placeholder="e.g. Action, Fantasy">
+        </label>
+
+        <label class="field"><span>Cover image link <small>(optional)</small></span>
+          <input name="cover" type="url" inputmode="url" autocomplete="off" placeholder="https://…">
+        </label>
+
+        <label class="field"><span>Rating <small>(out of 10)</small></span>
+          <select name="rating" id="rating-select"></select>
+        </label>
+
+        <div class="row2">
+          <label class="field">Started
+            <input name="startDate" type="date">
+          </label>
+          <label class="field">Finished
+            <input name="finishDate" type="date">
+          </label>
+        </div>
+
+        <label class="field">Notes
+          <textarea name="notes" rows="3" placeholder="Anything you want to remember"></textarea>
+        </label>
+
+        <button type="button" id="btn-delete" class="danger-btn">Delete this title</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Yes / no questions -->
+  <dialog id="dlg-confirm" class="small-dlg">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-text"></p>
+    <div id="confirm-buttons" class="dlg-buttons"></div>
+  </dialog>
+
+  <!-- Stats -->
+  <dialog id="dlg-stats" class="sheet">
+    <div class="sheet-head">
+      <span></span>
+      <h2>Stats</h2>
+      <button type="button" class="link-btn strong" data-close>Done</button>
+    </div>
+    <div class="sheet-body" id="stats-body"></div>
+  </dialog>
+
+  <!-- Backup -->
+  <dialog id="dlg-backup" class="sheet">
+    <div class="sheet-head">
+      <span></span>
+      <h2>Backup</h2>
+      <button type="button" class="link-btn strong" data-close>Done</button>
+    </div>
+    <div class="sheet-body">
+      <p>Your list is saved only on this device, in this browser. Save a backup file now and then so you never lose it.</p>
+      <p class="muted"><b>Tip for iPhone:</b> in Safari tap Share → <b>Add to Home Screen</b> and open the app from there. iPhones can clear data for websites you have not opened in a few weeks, but not for apps on your Home Screen. Clearing Safari history or using Private browsing also removes the list.</p>
+      <p class="muted" id="last-export"></p>
+      <button type="button" id="btn-export" class="big-btn">Export backup</button>
+      <p class="muted">Saves one small file (.json) with your whole list.</p>
+      <button type="button" id="btn-import" class="big-btn secondary">Import backup</button>
+      <p class="muted">Pick a backup file to bring your list back.</p>
+      <input type="file" id="import-file" accept=".json,application/json" hidden>
+    </div>
+  </dialog>
+
+  <!-- Menu -->
+  <dialog id="dlg-menu" class="sheet">
+    <div class="sheet-head">
+      <span></span>
+      <h2>Menu</h2>
+      <button type="button" class="link-btn strong" data-close>Done</button>
+    </div>
+    <div class="sheet-body">
+      <button type="button" id="btn-stats" class="big-btn secondary">Stats</button>
+      <button type="button" id="btn-backup" class="big-btn secondary">Backup</button>
+      <button type="button" id="btn-update-info" class="big-btn secondary">Update title info</button>
+      <p class="muted">Gets the latest seasons, episode and chapter counts, genres, and whether each title is still coming out.</p>
+      <button type="button" id="btn-settings" class="big-btn secondary">Settings and credits</button>
+    </div>
+  </dialog>
+
+  <!-- Settings -->
+  <dialog id="dlg-settings" class="sheet">
+    <div class="sheet-head">
+      <span></span>
+      <h2>Settings</h2>
+      <button type="button" class="link-btn strong" data-close>Done</button>
+    </div>
+    <div class="sheet-body">
+      <h3>Movie lookup (TMDB key)</h3>
+      <p>Anime, manga, manhwa, webtoons and TV shows can be looked up with no setup. Movies need your own free key from TMDB:</p>
+      <ol class="steps">
+        <li>Make a free account at <a href="https://www.themoviedb.org/signup" target="_blank" rel="noopener">themoviedb.org</a>.</li>
+        <li>Open your account Settings → <b>API</b> and ask for a key. Choose personal, non-commercial use.</li>
+        <li>Copy the long <b>API Read Access Token</b> (the short API Key works too) and paste it below.</li>
+      </ol>
+      <label class="field">TMDB key
+        <input id="tmdb-key" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste your key here">
+      </label>
+      <button type="button" id="btn-save-key" class="big-btn">Save and test key</button>
+      <p class="muted" id="key-status"></p>
+      <button type="button" id="btn-remove-key" class="big-btn secondary" hidden>Remove key</button>
+      <p class="muted">Your key stays only on this device. It is not put in backup files.</p>
+
+      <h3>Credits</h3>
+      <p class="credits">Anime, manga, manhwa and webtoon info comes from <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>.
+        TV show info comes from <a href="https://www.tvmaze.com" target="_blank" rel="noopener">TVmaze</a> (CC BY-SA).
+        Movie info and posters come from <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>.</p>
+      <p class="credits tmdb-credit">
+        <img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg" alt="TMDB" height="14">
+        This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+      <p class="muted">Only the words you search for are sent to these sites. Your list never leaves this device.</p>
+    </div>
+  </dialog>
+
+  <!-- For you: personal recommendations + random pick -->
+  <dialog id="dlg-next" class="sheet">
+    <div class="sheet-head">
+      <span></span>
+      <h2>For you</h2>
+      <button type="button" class="link-btn strong" data-close>Done</button>
+    </div>
+    <div class="sheet-body">
+      <div class="chips" id="next-types" role="group" aria-label="Type"></div>
+
+      <section class="panel">
+        <h3>Recommended for you</h3>
+        <p class="muted">Things you haven't watched or read yet, picked from what you rated highly, your favourite genres, and your friends' top picks.</p>
+        <div id="recs"></div>
+        <button type="button" id="btn-recs" class="big-btn secondary">Refresh</button>
+      </section>
+
+      <section class="panel">
+        <h3>Random pick</h3>
+        <p class="muted">Can't decide? Pick from your Plan to start list.</p>
+        <div id="random-result"></div>
+        <button type="button" id="btn-random" class="big-btn">Pick one for me</button>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- Shelves: grouped by status or genre -->
+  <dialog id="dlg-shelves" class="sheet">
+    <div class="sheet-head">
+      <span></span>
+      <h2>Shelves</h2>
+      <button type="button" class="link-btn strong" data-close>Done</button>
+    </div>
+    <div class="sheet-body">
+      <div class="seg two" role="group" aria-label="Group by">
+        <button type="button" class="seg-btn" data-groupby="status">By status</button>
+        <button type="button" class="seg-btn" data-groupby="genre">By genre</button>
+      </div>
+      <label class="field">Sort inside each shelf
+        <select id="shelf-sort">
+          <option value="rating">Rating (high first)</option>
+          <option value="updated">Recently updated</option>
+          <option value="name">Name (A–Z)</option>
+        </select>
+      </label>
+      <div id="shelves"></div>
+    </div>
+  </dialog>
+
+  <!-- Friends: private groups, lists and comments -->
+  <dialog id="dlg-friends" class="sheet">
+    <div class="sheet-head">
+      <button type="button" class="link-btn" id="btn-friends-back" hidden>‹ Back</button>
+      <h2 id="friends-title">Friends</h2>
+      <button type="button" class="link-btn strong" data-close>Done</button>
+    </div>
+    <div class="sheet-body" id="friends-body"></div>
+  </dialog>
+
+  <!-- Swipe deck -->
+  <dialog id="dlg-swipe" class="sheet full">
+    <div class="sheet-head">
+      <button type="button" class="link-btn" id="btn-swipe-undo" disabled>Undo</button>
+      <h2>Swipe</h2>
+      <button type="button" class="link-btn strong" data-close>Done</button>
+    </div>
+    <div class="swipe-body">
+      <div class="chips" id="swipe-types" role="group" aria-label="Type"></div>
+      <div class="swipe-help" aria-hidden="true">
+        <span>→ Seen it</span><span>← Not seen</span><span>↑ Dropped</span><span>↓ On hold</span>
+      </div>
+      <div class="deck" id="deck"></div>
+      <p class="swipe-status" id="swipe-status" role="status" aria-live="polite"></p>
+      <div class="rate-panel" id="rate-panel" hidden>
+        <div class="rate-head"><span id="rate-title">Rate it?</span><button type="button" class="link-btn" id="btn-rate-close">Skip</button></div>
+        <div class="rate-row" id="rate-row" role="group" aria-label="Rating out of 10"></div>
+        <div class="note-row">
+          <input id="rate-note" type="text" maxlength="200" autocomplete="off" enterkeyhint="done" placeholder="Short note (optional)">
+          <button type="button" class="pill-btn accent" id="btn-rate-save">Save</button>
+        </div>
+      </div>
+      <div class="swipe-buttons">
+        <button type="button" class="sb skip" data-swipe="left"><span>✕</span>Not seen</button>
+        <button type="button" class="sb drop" data-swipe="up"><span>↑</span>Dropped</button>
+        <button type="button" class="sb hold" data-swipe="down"><span>↓</span>On hold</button>
+        <button type="button" class="sb seen" data-swipe="right"><span>✓</span>Seen it</button>
+      </div>
+      <p class="swipe-note">On hold = you stopped because the season ended or it's still coming out.</p>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-text"></span>
+    <button type="button" id="toast-action" class="toast-action" hidden></button>
+  </div>
+
+  <script src="firebase-config.js?v=10"></script>
+  <script src="storage.js?v=10"></script>
+  <script src="sources.js?v=10"></script>
+  <script src="app.js?v=10"></script>
+  <script src="menu.js?v=10"></script>
+  <script src="lookup.js?v=10"></script>
+  <script src="next.js?v=10"></script>
+  <script src="swipe.js?v=10"></script>
+  <script src="shelves.js?v=10"></script>
+  <script src="share.js?v=10"></script>
+  <script src="friends.js?v=10"></script>
+  <script src="foryou.js?v=10"></script>
+  <script src="grouppop.js?v=10"></script>
+</body>
+</html>

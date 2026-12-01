@@ -1,0 +1,176 @@
+/* scrapbook.css — the "Scrapbook" page style.
+   Patterned papers with a grain texture, photos laid out as an overlapping collage that changes
+   from page to page, washi tape and paperclips, photo corners, stickers, a torn-paper note for the
+   caption and an ink-stamp date. Everything is drawn with CSS and small inline pictures, so it
+   works offline. */
+
+.deco { display: none; }
+
+.sheet.theme-scrapbook {
+  --hand: 'Ink Free', 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Papers (one of six, changing page to page) ---------- */
+
+.sheet.theme-scrapbook.paper-0 { /* kraft */
+  background: var(--grain), radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.25), transparent 60%), linear-gradient(160deg, #dcbf95, #c9a476);
+}
+.sheet.theme-scrapbook.paper-1 { /* cream grid notebook */
+  background: var(--grain),
+    linear-gradient(rgba(110,150,200,.2) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, rgba(110,150,200,.2) 1px, transparent 1px) 0 0 / 20px 20px,
+    #fbf6e8;
+}
+.sheet.theme-scrapbook.paper-2 { /* pastel polka dots */
+  background: var(--grain),
+    radial-gradient(circle, rgba(239,140,165,.32) 0 3px, transparent 3.5px) 0 0 / 24px 24px,
+    radial-gradient(circle, rgba(120,195,185,.32) 0 3px, transparent 3.5px) 12px 12px / 24px 24px,
+    #fdf3ee;
+}
+.sheet.theme-scrapbook.paper-3 { /* pink linen */
+  background: var(--grain),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.28) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(-45deg, rgba(160,80,100,.07) 0 2px, transparent 2px 6px),
+    #f4d7da;
+}
+.sheet.theme-scrapbook.paper-4 { /* lavender gingham */
+  background: var(--grain),
+    repeating-linear-gradient(0deg, rgba(150,130,210,.16) 0 14px, transparent 14px 28px),
+    repeating-linear-gradient(90deg, rgba(150,130,210,.16) 0 14px, transparent 14px 28px),
+    #f6f2fc;
+}
+.sheet.theme-scrapbook.paper-5 { /* mint stripes */
+  background: var(--grain),
+    repeating-linear-gradient(90deg, rgba(120,190,165,.22) 0 10px, transparent 10px 26px),
+    #eef8f2;
+}
+
+/* ---------- Collage: photos overlap at different sizes and angles ---------- */
+
+.theme-scrapbook .photos { display: block; position: relative; margin: 1% 0 0; }
+.theme-scrapbook .photos figure {
+  position: absolute; margin: 0; overflow: visible;
+  background: #fff; padding: 2.4%; border-radius: 2px;
+  box-shadow: 0 6px 14px rgba(50,30,15,.28), 0 1px 2px rgba(0,0,0,.18);
+}
+.theme-scrapbook .photos figure img { width: 100%; height: 100%; object-fit: cover; border-radius: 1px; }
+.theme-scrapbook .photos figure:hover { z-index: 5; }
+
+/* box positions: left, top, width, height, tilt */
+.theme-scrapbook .photos figure:nth-child(1) { --l: 6%;  --t: 2%;  --w: 86%; --h: 94%; --r: -2deg; }
+
+/* 2 photos */
+.theme-scrapbook .layout-2.v-0 figure:nth-child(1) { --l: 1%;  --t: 0%;  --w: 62%; --h: 60%; --r: -4deg; }
+.theme-scrapbook .layout-2.v-0 figure:nth-child(2) { --l: 36%; --t: 37%; --w: 62%; --h: 60%; --r: 3deg; }
+.theme-scrapbook .layout-2.v-1 figure:nth-child(1) { --l: 37%; --t: 0%;  --w: 62%; --h: 60%; --r: 4deg; }
+.theme-scrapbook .layout-2.v-1 figure:nth-child(2) { --l: 1%;  --t: 37%; --w: 62%; --h: 60%; --r: -3deg; }
+.theme-scrapbook .layout-2.tall figure:nth-child(1) { --l: 2%;  --t: 2%;  --w: 49%; --h: 84%; --r: -3.5deg; }
+.theme-scrapbook .layout-2.tall figure:nth-child(2) { --l: 49%; --t: 13%; --w: 49%; --h: 84%; --r: 3deg; }
+
+/* 3 photos: one big, two smaller tucked around it */
+.theme-scrapbook .layout-3.v-0 figure:nth-child(1) { --l: 1%;  --t: 1%;  --w: 62%; --h: 56%; --r: -3deg; }
+.theme-scrapbook .layout-3.v-0 figure:nth-child(2) { --l: 59%; --t: 6%;  --w: 39%; --h: 40%; --r: 5deg; }
+.theme-scrapbook .layout-3.v-0 figure:nth-child(3) { --l: 22%; --t: 52%; --w: 56%; --h: 46%; --r: -1.5deg; }
+.theme-scrapbook .layout-3.v-1 figure:nth-child(1) { --l: 37%; --t: 1%;  --w: 62%; --h: 56%; --r: 3deg; }
+.theme-scrapbook .layout-3.v-1 figure:nth-child(2) { --l: 2%;  --t: 9%;  --w: 39%; --h: 40%; --r: -5deg; }
+.theme-scrapbook .layout-3.v-1 figure:nth-child(3) { --l: 20%; --t: 52%; --w: 56%; --h: 46%; --r: 2deg; }
+.theme-scrapbook .layout-3.tall figure:nth-child(1) { --l: 0%;  --t: 2%;  --w: 37%; --h: 76%; --r: -4deg; }
+.theme-scrapbook .layout-3.tall figure:nth-child(2) { --l: 31%; --t: 22%; --w: 37%; --h: 76%; --r: 2deg; }
+.theme-scrapbook .layout-3.tall figure:nth-child(3) { --l: 62%; --t: 5%;  --w: 37%; --h: 76%; --r: 4.5deg; }
+
+/* 4 photos: a scattered pile, or one hero with three around it */
+.theme-scrapbook .layout-4.v-0 figure:nth-child(1) { --l: 0%;  --t: 0%;  --w: 52%; --h: 49%; --r: -3deg; }
+.theme-scrapbook .layout-4.v-0 figure:nth-child(2) { --l: 48%; --t: 4%;  --w: 50%; --h: 45%; --r: 3.5deg; }
+.theme-scrapbook .layout-4.v-0 figure:nth-child(3) { --l: 3%;  --t: 50%; --w: 48%; --h: 46%; --r: 2deg; }
+.theme-scrapbook .layout-4.v-0 figure:nth-child(4) { --l: 47%; --t: 49%; --w: 52%; --h: 49%; --r: -2.5deg; }
+.theme-scrapbook .layout-4.v-1 figure:nth-child(1) { --l: 1%;  --t: 1%;  --w: 63%; --h: 56%; --r: -2deg; }
+.theme-scrapbook .layout-4.v-1 figure:nth-child(2) { --l: 63%; --t: 3%;  --w: 35%; --h: 34%; --r: 5deg; }
+.theme-scrapbook .layout-4.v-1 figure:nth-child(3) { --l: 61%; --t: 38%; --w: 37%; --h: 34%; --r: -4deg; }
+.theme-scrapbook .layout-4.v-1 figure:nth-child(4) { --l: 8%;  --t: 57%; --w: 55%; --h: 41%; --r: 3deg; }
+.theme-scrapbook .layout-4.tall figure:nth-child(1) { --l: 0%;  --t: 0%;  --w: 48%; --h: 50%; --r: -3deg; }
+.theme-scrapbook .layout-4.tall figure:nth-child(2) { --l: 51%; --t: 2%;  --w: 47%; --h: 48%; --r: 3deg; }
+.theme-scrapbook .layout-4.tall figure:nth-child(3) { --l: 3%;  --t: 50%; --w: 46%; --h: 48%; --r: 2.5deg; }
+.theme-scrapbook .layout-4.tall figure:nth-child(4) { --l: 50%; --t: 51%; --w: 48%; --h: 48%; --r: -2deg; }
+
+.theme-scrapbook .photos figure { left: var(--l); top: var(--t); width: var(--w); height: var(--h); transform: rotate(var(--r)); }
+.theme-scrapbook .photos figure:nth-child(2) { z-index: 2; }
+.theme-scrapbook .photos figure:nth-child(3) { z-index: 3; }
+.theme-scrapbook .photos figure:nth-child(4) { z-index: 4; }
+
+/* ---------- Washi tape, paperclips and photo corners ---------- */
+
+.theme-scrapbook .photos figure::before {
+  content: ''; position: absolute; z-index: 6; pointer-events: none;
+  width: 36%; height: 11%; min-height: 14px; max-height: 30px;
+  top: -5%; left: 50%; transform: translateX(-50%) rotate(-4deg);
+  box-shadow: 0 1px 2px rgba(0,0,0,.14); opacity: .9;
+  background: repeating-linear-gradient(90deg, #f6a5b8 0 6px, #fbd0da 6px 12px);
+}
+.theme-scrapbook .photos figure:nth-child(2)::before {
+  left: auto; right: -9%; top: 3%; transform: rotate(42deg);
+  background: radial-gradient(circle, #fff 0 2px, transparent 2.5px) 0 0 / 9px 9px, #8fd3c7;
+}
+.theme-scrapbook .photos figure:nth-child(3)::before {
+  left: -9%; top: 3%; transform: rotate(-42deg);
+  background: repeating-linear-gradient(45deg, #ffd66b 0 5px, #ffe9a8 5px 10px);
+}
+.theme-scrapbook .photos figure:nth-child(4)::before { /* a paperclip instead of tape */
+  width: 7%; height: 22%; max-height: none; min-height: 0; top: -9%; left: 12%; transform: rotate(8deg);
+  box-shadow: none; opacity: 1; background: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 50'%3E%3Cpath d='M6 14 V38 a4 4 0 0 0 8 0 V10 a6 6 0 0 0 -12 0 V40 a8 8 0 0 0 16 0 V16' fill='none' stroke='%23959ca8' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.theme-scrapbook .layout-1 figure::after, .theme-scrapbook .photos figure:nth-child(3)::after { /* black photo corners */
+  content: ''; position: absolute; inset: auto -3px -3px -3px; height: 20%; z-index: 6; pointer-events: none;
+  background:
+    linear-gradient(45deg, #2b2622 0 50%, transparent 50%) 0 100% / 15% 100% no-repeat,
+    linear-gradient(-45deg, #2b2622 0 50%, transparent 50%) 100% 100% / 15% 100% no-repeat;
+  opacity: .85;
+}
+
+/* ---------- Stickers ---------- */
+
+.theme-scrapbook .deco {
+  display: block; position: absolute; z-index: 7; pointer-events: none;
+  width: 13%; aspect-ratio: 1; background: center / contain no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,.18));
+}
+.theme-scrapbook .spot-a { top: 1.5%; right: 3%; transform: rotate(12deg); }
+.theme-scrapbook .spot-b { bottom: 4%; left: 4%; transform: rotate(-10deg); width: 11%; }
+.theme-scrapbook .deco-flower { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23f4a7b9'%3E%3Ccircle cx='20' cy='9' r='7'/%3E%3Ccircle cx='31' cy='17' r='7'/%3E%3Ccircle cx='27' cy='30' r='7'/%3E%3Ccircle cx='13' cy='30' r='7'/%3E%3Ccircle cx='9' cy='17' r='7'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='5.5' fill='%23ffd166'/%3E%3C/svg%3E"); }
+.theme-scrapbook .deco-butterfly { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%2390cdf4'%3E%3Cellipse cx='12' cy='14' rx='9' ry='10'/%3E%3Cellipse cx='28' cy='14' rx='9' ry='10'/%3E%3C/g%3E%3Cg fill='%23b5a4f2'%3E%3Cellipse cx='13' cy='29' rx='7' ry='7'/%3E%3Cellipse cx='27' cy='29' rx='7' ry='7'/%3E%3C/g%3E%3Crect x='18.5' y='8' width='3' height='26' rx='1.5' fill='%23574b44'/%3E%3C/svg%3E"); }
+.theme-scrapbook .deco-heart { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 35 C6 25 2 17 6 10 C10 4 17 5 20 11 C23 5 30 4 34 10 C38 17 34 25 20 35Z' fill='%23ef7a92'/%3E%3Cpath d='M11 12 C12 10 14 9 16 10' stroke='%23fff' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.theme-scrapbook .deco-star { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 3 L24.5 15 L37 15.5 L27 23.5 L30.5 36 L20 28.5 L9.5 36 L13 23.5 L3 15.5 L15.5 15Z' fill='%23ffd166' stroke='%23f4a261' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.theme-scrapbook .deco-leaf { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M8 36 C14 24 22 14 34 6' stroke='%236aa97a' stroke-width='2' fill='none'/%3E%3Cg fill='%2387c38f'%3E%3Cellipse cx='15' cy='24' rx='6' ry='3' transform='rotate(-40 15 24)'/%3E%3Cellipse cx='22' cy='16' rx='6' ry='3' transform='rotate(-40 22 16)'/%3E%3Cellipse cx='12' cy='18' rx='5' ry='2.6' transform='rotate(-80 12 18)'/%3E%3Cellipse cx='20' cy='9' rx='5' ry='2.6' transform='rotate(-80 20 9)'/%3E%3C/g%3E%3C/svg%3E"); }
+.theme-scrapbook .deco-sparkle { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 C22 14 26 18 38 20 C26 22 22 26 20 38 C18 26 14 22 2 20 C14 18 18 14 20 2Z' fill='%23a0d8cf'/%3E%3C/svg%3E"); }
+
+/* ---------- Caption note, date stamp, page number ---------- */
+
+.theme-scrapbook .page-text { position: relative; z-index: 8; padding-top: 3%; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.theme-scrapbook .caption {
+  font-family: var(--hand); font-style: normal; font-weight: 600; color: #3b2a1e;
+  font-size: clamp(1.05rem, 4.4vw, 1.4rem);
+  background: #fffdf4; padding: 6px 18px 10px; transform: rotate(-1.5deg);
+  box-shadow: 0 3px 6px rgba(60,40,20,.22);
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 96% 100%, 91% 90%, 85% 100%, 79% 91%, 73% 100%, 67% 90%, 61% 100%, 55% 91%, 49% 100%, 43% 90%, 37% 100%, 31% 91%, 25% 100%, 19% 90%, 13% 100%, 7% 91%, 2% 100%, 0 90%);
+  background-image: linear-gradient(transparent 0 calc(100% - 2px), rgba(0,0,0,0) 0), repeating-linear-gradient(transparent 0 22px, rgba(110,150,200,.25) 22px 23px);
+}
+.theme-scrapbook .date {
+  margin: 0; display: inline-block; padding: 2px 9px; transform: rotate(3deg);
+  border: 2px solid rgba(178,62,54,.72); border-radius: 4px; color: rgba(178,62,54,.85);
+  font-weight: 700; letter-spacing: .12em; background: rgba(255,255,255,.4);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.4);
+}
+.theme-scrapbook .page-num {
+  left: auto; right: 4%; bottom: 2.5%; width: 26px; height: 26px; line-height: 26px; border-radius: 50%;
+  background: #fff; color: #7a5f45; box-shadow: 0 1px 3px rgba(0,0,0,.2); font-size: .75rem;
+}
+.theme-scrapbook .page-voice { position: relative; z-index: 8; }
+
+.sheet-end.theme-scrapbook, .sheet-end.theme-polaroid { background: #efe3cc; }
+.sheet-end.theme-scrapbook .end-title, .sheet-end.theme-polaroid .end-title { font-family: 'Ink Free', 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive; }
+
+/* the little style picker preview */
+.theme-mini.theme-scrapbook { background: #f4d7da; position: relative; }
+.theme-mini.theme-scrapbook i { border: 2px solid #fff; transform: rotate(-5deg); }
+.theme-mini.theme-scrapbook i:last-child { transform: rotate(6deg) translate(4px, -3px); }
