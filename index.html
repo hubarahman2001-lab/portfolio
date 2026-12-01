@@ -192,6 +192,19 @@ main{max-width:1260px;margin:0 auto;padding:0 max(4vw,18px) 120px}
 .cart .go{color:var(--gold);font-weight:700}
 @media(max-width:640px){.carts{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cart{padding:10px 10px 12px}.cart h3{font-size:20px}.cart p{display:none}.cart .how{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.fill .w{color:var(--ink);transform:none}.open .pulse::after,.cart:hover .ps{animation:none}}
+.otc{margin-top:70px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,50px);align-items:center;padding:clamp(24px,4vw,44px);border-radius:28px;border:1px solid var(--line);background:radial-gradient(60% 90% at 100% 0%,rgba(255,95,158,.18),transparent 70%),radial-gradient(60% 90% at 0% 100%,rgba(226,180,106,.14),transparent 70%),var(--panel);overflow:hidden;position:relative}
+.otc h2{margin:10px 0 12px;font-size:clamp(40px,5vw,66px)}.otc p{color:var(--soft);max-width:52ch}
+.otc-row{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:22px}
+.otc-n b{display:block;font:400 clamp(44px,5vw,64px)/1 var(--df);letter-spacing:.01em;background:linear-gradient(90deg,#ffd27a,#ff6f91,#b9a9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.otc-n span{color:var(--mute);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.otc-h{margin-top:16px;font:italic 400 clamp(22px,2.6vw,30px) var(--sf,Georgia,serif);color:var(--gold)!important}
+.otc-r{position:relative;min-height:320px}
+.pal{position:absolute;left:50%;top:50%;width:min(58%,230px);aspect-ratio:4/5;padding:10px 10px 34px;background:#fbf7ef;border-radius:6px;box-shadow:0 30px 60px -24px rgba(0,0,0,.7);transform:translate(-50%,-50%) rotate(var(--r)) translateX(var(--x));transition:transform .6s cubic-bezier(.2,.8,.2,1),z-index 0s;cursor:pointer}
+.pal span{display:block;width:100%;height:100%;border-radius:3px;background:var(--g)}
+.pal i{position:absolute;left:0;right:0;bottom:9px;text-align:center;font:italic 15px Georgia,serif;color:#5a4c3a}
+.otc-r:hover .pal,.otc-r.open .pal{transform:translate(-50%,-50%) rotate(calc(var(--r)*1.6)) translateX(calc(var(--x)*4))}
+.pal:hover{z-index:9;transform:translate(-50%,-56%) rotate(0deg) translateX(calc(var(--x)*4)) scale(1.06)!important}
+@media(max-width:820px){.otc{grid-template-columns:1fr}.otc-r{min-height:300px}}
 /* cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
 .card{position:relative;display:flex;flex-direction:column;text-align:left;padding:0;border:0;background:transparent;cursor:pointer;border-radius:18px;isolation:isolate;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
@@ -539,6 +552,13 @@ video.clip.on{opacity:1}
     <div class="panel rv"><h3 class="d">Education</h3><div id="edu"></div></div>
     <div class="panel rv"><h3 class="d">Languages</h3><div id="lang"></div></div>
   </div>
+  <section class="otc rv" id="art" aria-label="Off the clock">
+   <div class="otc-l"><div class="eyebrow">Off the clock</div><h2 class="d">I make <em class="acc">art</em> too</h2>
+    <p>Outside work I paint, draw and take photos, and share them on Instagram. It's where the eye for colour and layout in my games and dashboards comes from.</p>
+    <div class="otc-row"><div class="otc-n"><b>2.9K</b><span>followers</span></div><a class="btn red" href="https://www.instagram.com/_.photogenicartzz/" target="_blank" rel="noopener">See my art on Instagram ↗</a></div>
+    <p class="otc-h">@_.photogenicartzz</p></div>
+   <div class="otc-r" id="artfan" aria-hidden="true"></div>
+  </section>
   <div class="sechead rv" style="margin-top:70px"><div><div class="eyebrow">Certifications</div><h2 class="d"><span id="ccount"></span> <em class="acc">certified</em></h2></div></div>
   <p class="chint">Tap a certificate to flip it and see what it covers.</p><div class="certs" id="certs"></div>
   <div class="sechead rv" id="faq" style="margin-top:70px"><div><div class="eyebrow">Questions</div><h2 class="d">Good to <em class="acc">know</em></h2></div></div>
@@ -1049,6 +1069,13 @@ document.addEventListener('pointermove',e=>{if(fxCalm||e.pointerType!=='mouse')r
 /* visit counter: GoatCounter, only on the public GitHub Pages copy (no cookies) */
 if(/github\.io$/.test(location.hostname)){const s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.dataset.goatcounter='https://hubarahman.goatcounter.com/count';document.head.appendChild(s);
  addEventListener('hashchange',()=>{try{window.goatcounter&&goatcounter.count({path:location.pathname+location.hash,title:document.title})}catch(e){}})}
+
+/* off the clock: art fan */
+{const fan=document.getElementById('artfan');if(fan){const ART=[];/* add art: ['images/art-1.jpg','Title'] */
+ const swatch=[['linear-gradient(160deg,#ff9a8b,#ff6a88 45%,#ff99ac)','paint'],['linear-gradient(200deg,#a18cd1,#fbc2eb)','sketch'],['linear-gradient(140deg,#f6d365,#fda085)','photo'],['linear-gradient(170deg,#84fab0,#8fd3f4)','colour']];
+ const items=ART.length?ART.map(([src,cap])=>[`center/cover url('${src}')`,cap]):swatch;
+ const n=items.length;fan.innerHTML=items.map((it,i)=>{const k=i-(n-1)/2;return `<div class="pal" style="--r:${(k*7).toFixed(1)}deg;--x:${(k*14).toFixed(0)}px;z-index:${i}"><span style="--g:${it[0]}"></span><i>${it[1]}</i></div>`}).join('');
+ fan.addEventListener('click',()=>fan.classList.toggle('open'))}}
 </script>
 </body>
 </html>
