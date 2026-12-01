@@ -39,7 +39,7 @@ a{color:inherit}button{font:inherit;color:inherit}
 .glow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(226,180,106,.07),transparent 60%)}
 .grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .d{font-family:var(--df);text-transform:uppercase;letter-spacing:.004em;line-height:.95;font-weight:400}
-html{font-synthesis:none}
+html{font-synthesis:none;overflow-x:hidden}html,body{max-width:100%}
 .acc{font-family:var(--sf);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;font-size:1.12em;line-height:.8;background:linear-gradient(100deg,#f6d7a0 0%,var(--gold) 40%,#c98a3a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.07em}
 .eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold);font:700 12px/1.3 'Plus Jakarta Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase}
 .eyebrow::before{content:"";width:30px;height:2px;background:linear-gradient(90deg,var(--red),var(--pink));flex:none}
@@ -404,7 +404,7 @@ video.clip.on{opacity:1}
 .ask[hidden]{display:none}
 .ask header{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;border-bottom:1px solid var(--line)}
 .ask header div{flex:1}.ask header b{display:block}.ask header small{color:var(--mute);font-size:12px}
-.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msgs{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none;padding:16px;display:flex;flex-direction:column;gap:10px}.msgs::-webkit-scrollbar,.ask *::-webkit-scrollbar{display:none;width:0;height:0}.msgs>*{max-width:100%;min-width:0;overflow-wrap:anywhere}.ask input{min-width:0}.ask form .btn{flex:none}.ask form .btn.red{width:52px;padding:0;justify-content:center;font-size:18px}.ask form .btn.red::before{right:5px}.ask form .btn.red{z-index:0}
 .m{max-width:88%;padding:11px 14px;border-radius:16px;font-size:14.5px;line-height:1.5;white-space:pre-wrap}
 .m.bot{background:rgba(255,255,255,.06);border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
 .m.me{background:linear-gradient(135deg,#ff3b52,#a3163a);align-self:flex-end;border-bottom-right-radius:4px}
@@ -599,7 +599,7 @@ video.clip.on{opacity:1}
  <header><span class="ao face"></span><div><b>Portfolio guide</b><small id="askmode">Answers come from this portfolio</small></div><button class="ic" id="askx" type="button" aria-label="Close guide">✕</button></header>
  <div class="msgs" id="msgs" aria-live="polite"></div>
  <div class="sugg" id="sugg"></div>
- <form id="askf"><input id="askq" type="text" autocomplete="off" placeholder="Ask anything, like 'show me the games'" aria-label="Your question"><button class="btn red" type="submit" aria-label="Send">↑</button></form>
+ <form id="askf"><input id="askq" type="text" autocomplete="off" placeholder="Ask anything, like 'show me the games'" aria-label="Your question"><button class="btn red" type="submit" aria-label="Send"><span style="position:relative;z-index:1">↑</span></button></form>
 </section>
 <div class="tour" id="tour" hidden role="dialog" aria-live="polite"><div class="tstep" id="tstep"></div><h4 id="ttitle"></h4><p id="ttext"></p><div class="tb"><button class="btn" id="tback" type="button">Back</button><button class="btn red" id="tnext" type="button">Next</button><button class="ic" id="tx" type="button" aria-label="End tour">✕</button></div></div>
 
@@ -737,7 +737,7 @@ const card=p=>{const k=kind(p),cls=`card rv ${k}`,head=`<span class="cat">${CATS
 const tk=[...new Set(P.flatMap(p=>p.tools))];
 document.getElementById('marq').innerHTML=[...tk,...tk].map(t=>`<span>${esc(t)}</span>`).join('');
 const STATS=[[P.length,'projects & builds','#f0466e'],['Live','games & apps online','#7b5cff'],['VR','escape room on Meta Quest','#58d3c8'],['Power','Platform apps & flows','#e2b46a']];
-const STATS2=[['3+','years in HR & digital','#f0466e'],[19,'certifications','#e2b46a'],['4','languages','#58d3c8'],[P.length,'projects & builds','#7b5cff']];
+const STATS2=[['4+','years in HR & digital','#f0466e'],[19,'certifications','#e2b46a'],['4','languages','#58d3c8'],[P.length,'projects & builds','#7b5cff']];
 const statHtml=STATS.map(([b,s,c])=>`<div class="stat" style="--c:${c}"><b>${b}</b><span>${s}</span></div>`).join('');
 document.getElementById('stats').innerHTML=statHtml;document.getElementById('split').innerHTML=STATS2.map(([b,x,c])=>`<div class="stat" style="--c:${c}"><b>${b}</b><span>${x}</span></div>`).join('');
 const FEAT=['privacy-vr','privacy-escape','hr-millionaire','hand-games','pilot-leaderboard','box-stacking','gym-coach'].map(id=>P.find(p=>p.id===id));
