@@ -10,7 +10,7 @@ I'm an Application & Infrastructure Advisor in Dubai, with a background in HR an
 
 - **Learning games:** escape rooms (including a VR version for Meta Quest), a game-show quiz, phishing-awareness games and arcade-style course games
 - **Power Platform:** Power Apps, Power Automate flows and Power BI dashboards (shown with sample data only)
-- **Personal builds:** webcam hand-tracking games, a voice-controlled runner, a gym coach, trackers and study tools
+- **Personal builds:** webcam hand-tracking games, a voice-controlled runner, [Gym Coach](https://hubarahman2001-lab.github.io/gym-coach/) (free gym app with AI machine scan and camera rep counting), trackers and study tools
 - **Earlier roles:** HR trackers, reports and tools from my time in talent acquisition and HR operations
 
 ## Play something now
