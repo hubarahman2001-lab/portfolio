@@ -489,7 +489,7 @@ video.clip.on{opacity:1}
  .veil{padding:0;align-items:flex-end}.sheet{border-radius:22px 22px 0 0;max-height:94vh}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero h1 .ln>span{transform:none}.rv{opacity:1;transform:none}}
-@media(max-width:640px){.scene{margin-bottom:34px}}@media(max-width:360px){.hero h1{font-size:clamp(30px,11.5vw,44px)}}</style>
+@media(max-width:640px){.scene{margin-bottom:34px}}@media(max-width:360px){.hero h1{font-size:clamp(30px,11.5vw,44px)}}.launchf .vp video{width:100%;height:100%;object-fit:cover;display:block;background:#000}.lv{background:var(--c,#e11d48);color:#fff;border-radius:999px;padding:2px 9px;font-weight:700;font-size:.85em;letter-spacing:.02em}</style>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas><div class="aura"></div><div class="glow"></div><div class="grain"></div>
@@ -720,12 +720,14 @@ return `<svg class="mk" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slic
 const seedOf=id=>[...id].reduce((a,ch)=>a+ch.charCodeAt(0),0);
 const vis=(p,clip)=>{const m=mine(p.id);if(m)return `<img alt="" src="${m}">`;const ck=CLIPS.has(p.id)?p.id:CLIPOF[p.id];if(clip&&ck)return `<img alt="Screenshot of ${esc(p.title)}" loading="lazy" src="images/${p.id}.jpg"><video class="clip" data-src="clips/${ck}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="livetag"><i></i><b class="h">Hover to play</b><b class="t">${DEMO.has(p.id)?'Demo · sample data':'Gameplay clip'}</b></span>`;if(SHOTS.has(p.id))return `<img alt="Screenshot of ${esc(p.title)}" loading="lazy" src="images/${p.id}.jpg"${LITE.has(p.id)?' class="lite"':''}>`;return mock(MK[p.id]||'app',p.c,seedOf(p.id))};
 const host=p=>p.link?p.link.replace('https://',''):DEMO.has(p.id)?'internal app · sample-data demo':(SHOTS.has(p.id)?(['aisle-run','dead-ward','last-refuge','phish-guard','spot-phish','reel-maker','study-hub'].includes(p.id)?'built with Claude · screenshot':'hubarahman2001-lab.github.io'):(p.cat==='early'?'design archive':'internal · '+CATS[p.cat][0].toLowerCase()));
+const LAUNCH={'gym-coach':1,'hand-games':1,'privacy-vr':1};
+const launchFrame=p=>`<div class="frame launchf" style="--c:${p.c}"><div class="bar"><i></i><i></i><i></i><u>Launch video · 20 sec · sound on</u></div><div class="vp"><video src="launch/${p.id}.mp4" poster="launch/${p.id}.jpg" controls playsinline preload="none"></video></div></div>`;
 const frame=(p,cls='',clip=true)=>`<div class="frame ${cls}" style="--c:${p.c}"><div class="bar"><i></i><i></i><i></i><u>${esc(host(p))}</u></div><div class="vp">${vis(p,clip)}</div></div>`;
 const WIDE=new Set(['privacy-vr','pilot-leaderboard','one-app','hand-games','sapjam']);
 const STAT={'linkedin-hub':['Manual','import, now a few clicks'],'governance':['One','view of a huge report'],'pilot-powerbi':['Live','pilot dashboard'],'apparel-recruit':['20%','faster recruitment data'],'gaotek-records':['500+','employee records managed'],'aavtr-newjoiner':['50+','new hires tracked a quarter'],'mailbox':['Auto','live report refresh']};
 const POSTER=new Set(['hr-millionaire','hg-tidy','hg-puzzle','privacy-escape']);
 const kind=p=>WIDE.has(p.id)?'wide':STAT[p.id]?'stat':POSTER.has(p.id)?'poster':(p.cat==='early'||['pilot-email','lms-faq','course-list','ai-coach','counter-intel'].includes(p.id))?'mini':'std';
-const meta=p=>`<span class="meta"><span>${p.date}</span><span class="dot" style="--s:${SC[p.status]}">${p.status}</span></span>`;
+const meta=p=>`<span class="meta">${LAUNCH[p.id]?'<span class="lv">&#9654; Video</span>':''}<span>${p.date}</span><span class="dot" style="--s:${SC[p.status]}">${p.status}</span></span>`;
 const imp=p=>IMPACT[p.id]?`<span class="imp">${esc(IMPACT[p.id])}</span>`:'';
 const card=p=>{const k=kind(p),cls=`card rv ${k}`,head=`<span class="cat">${CATS[p.cat][0]}</span><h3 class="d">${esc(p.title)}</h3>`;
  if(k==='poster')return `<button class="${cls}" data-id="${p.id}" style="--c:${p.c}"><span class="in"><span class="vp">${vis(p,true)}</span><span class="badge">${p.code}</span><span class="cb">${head}<p>${esc(p.sum)}</p>${meta(p)}</span></span></button>`;
@@ -865,7 +867,7 @@ document.getElementById('certs').addEventListener('pointermove',e=>{const c=e.ta
 const veil=document.getElementById('veil'),sheet=document.getElementById('sheet');let lastView='home';
 const openP=id=>{const i=P.findIndex(x=>x.id===id);if(i<0)return false;const p=P[i],pr=P[(i-1+P.length)%P.length],nx=P[(i+1)%P.length];
 sheet.style.setProperty('--c',p.c);
-sheet.innerHTML=`<div class="stage">${frame(p)}<div class="sbar"><a class="ic" href="#${pr.id}" aria-label="Previous project">←</a><a class="ic" href="#${nx.id}" aria-label="Next project">→</a><button class="ic" id="x" aria-label="Close">✕</button></div></div>
+sheet.innerHTML=`<div class="stage">${LAUNCH[p.id]?launchFrame(p):frame(p)}<div class="sbar"><a class="ic" href="#${pr.id}" aria-label="Previous project">←</a><a class="ic" href="#${nx.id}" aria-label="Next project">→</a><button class="ic" id="x" aria-label="Close">✕</button></div></div>
 <div class="sbody"><div><div class="eyebrow">${CATS[p.cat][0]}</div><h2 class="d" id="s-title">${esc(p.title)}</h2><p class="sum">${esc(p.sum)}</p><ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
 <div class="facts">${IMPACT[p.id]?`<div class="fact impf"><small>Impact</small><span>${esc(IMPACT[p.id])}</span></div>`:''}<div class="fact"><small>Project</small><b>${p.code}</b></div><div class="fact"><small>When</small><b>${p.date}</b></div><div class="fact"><small>Status</small><b><span class="dot" style="--s:${SC[p.status]}">${p.status}</span></b></div>
 <div class="tools" style="margin:4px 0">${p.tools.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
