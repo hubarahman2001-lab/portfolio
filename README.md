@@ -2,7 +2,7 @@
 
 [![Portfolio preview](images/og.jpg)](https://hubarahman2001-lab.github.io/portfolio/)
 
-**Live site → [hubarahman2001-lab.github.io/portfolio](https://hubarahman2001-lab.github.io/portfolio/)**
+**Live site → [hubarahman2001-lab.github.io/portfolio](https://hubarahman2001-lab.github.io/portfolio/?ref=github)**
 
 I'm an Application & Infrastructure Advisor in Dubai, with a background in HR and an MBA in Systems and Business & Data Analysis. I look after digital learning platforms, automate the work around them, and turn dry training into games people want to play.
 
