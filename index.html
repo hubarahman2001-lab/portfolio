@@ -1071,7 +1071,7 @@ if(/github\.io$/.test(location.hostname)){const s=document.createElement('script
  addEventListener('hashchange',()=>{try{window.goatcounter&&goatcounter.count({path:location.pathname+location.hash,title:document.title})}catch(e){}})}
 
 /* off the clock: art fan */
-{const fan=document.getElementById('artfan');if(fan){const ART=[['images/art-violet.jpg','violet sketch'],['images/art-silhouette.jpg','window light'],['images/art-calligraphy.jpg','calligraphy'],['images/art-portrait.jpg','pencil portrait']];/* add art: ['images/art-1.jpg','Title'] */
+{const fan=document.getElementById('artfan');if(fan){const ART=[['images/art-violet.jpg','violet sketch'],['images/art-silhouette.jpg','window light'],['images/art-portrait.jpg','pencil portrait'],['images/art-calligraphy.jpg','calligraphy']];/* add art: ['images/art-1.jpg','Title'] */
  const swatch=[['linear-gradient(160deg,#ff9a8b,#ff6a88 45%,#ff99ac)','paint'],['linear-gradient(200deg,#a18cd1,#fbc2eb)','sketch'],['linear-gradient(140deg,#f6d365,#fda085)','photo'],['linear-gradient(170deg,#84fab0,#8fd3f4)','colour']];
  const items=ART.length?ART.map(([src,cap])=>[`center/cover url('${src}')`,cap]):swatch;
  const n=items.length;fan.innerHTML=items.map((it,i)=>{const k=i-(n-1)/2;return `<div class="pal" style="--r:${(k*7).toFixed(1)}deg;--x:${(k*14).toFixed(0)}px;z-index:${i}"><span style="--g:${it[0]}"></span><i>${it[1]}</i></div>`}).join('');
