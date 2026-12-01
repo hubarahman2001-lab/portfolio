@@ -961,7 +961,7 @@ if(window.gsap&&window.ScrollTrigger&&!calmV){gsap.registerPlugin(ScrollTrigger)
  document.querySelectorAll('#cases .case').forEach((c,i)=>{const im=c.querySelector('.cimg');if(im)gsap.from(im,{x:i%2?90:-90,rotate:i%2?4:-4,opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 82%'}})});
  const countUp=el=>{const raw=el.textContent,m=raw.match(/^([\d,.]+)(.*)$/);if(!m)return;const end=parseFloat(m[1].replace(/,/g,'')),comma=m[1].includes(','),o={v:0};
   gsap.to(o,{v:end,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 90%'},onUpdate:()=>{const v=Math.round(o.v);el.textContent=(comma?v.toLocaleString('en-US'):v)+m[2]},onComplete:()=>{el.textContent=raw}})};
- gsap.from('#show .ring',{y:60,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'#show',start:'top 80%'}})}
+}
 
 /* routing */
 const V=['home','work','timeline','about'];
