@@ -10,14 +10,14 @@ I'm an Application & Infrastructure Advisor in Dubai, with a background in HR an
 
 - **Learning games:** escape rooms (including a VR version for Meta Quest), a game-show quiz, phishing-awareness games and arcade-style course games
 - **Power Platform:** Power Apps, Power Automate flows and Power BI dashboards (shown with sample data only)
-- **Personal builds:** webcam hand-tracking games, a voice-controlled runner, [Gym Coach](https://hubarahman2001-lab.github.io/gym-coach/) (free gym app with AI machine scan and camera rep counting), trackers and study tools
+- **Personal builds:** webcam hand-tracking games, a voice-controlled runner, Gym Coach (gym app with AI machine scan and camera rep counting, coming soon), trackers and study tools
 - **Earlier roles:** HR trackers, reports and tools from my time in talent acquisition and HR operations
 
 ## Play something now
 
 | Game | How you play |
 | --- | --- |
-| [Hand Games](https://hubarahman2001-lab.github.io/Hand-gmaes/): Fruit Ninja, Tennis, Jigsaw, Rock Paper Scissors, Tidy Up | Webcam |
+| Hand Games (coming soon): Fruit Ninja, Tennis, Jigsaw, Rock Paper Scissors, Tidy Up | Webcam |
 | [Voice Runner](https://hubarahman2001-lab.github.io/portfolio/play/voice-runner.html) | Voice |
 | [HR Values Millionaire](https://hubarahman2001-lab.github.io/Who-s-the-Next-Millionaire/) | Mouse or touch |
 | [Data Privacy Escape Room](https://hubarahman2001-lab.github.io/Mini-trivia-escape-room-game/) | Mouse or touch |
