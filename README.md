@@ -33,3 +33,9 @@ Nothing is recorded or uploaded: camera and voice games run entirely in your bro
 ---
 
 Built as one HTML page with plain JavaScript, GSAP and ECharts. Screenshots of work tools use sample data only.
+
+## Copyright
+
+© 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell.
+
+This is not open source. See [LICENSE](LICENSE).
