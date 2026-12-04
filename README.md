@@ -19,7 +19,6 @@ I'm an Application & Infrastructure Advisor in Dubai, with a background in HR an
 | --- | --- |
 | Hand Games (coming soon): Fruit Ninja, Tennis, Jigsaw, Rock Paper Scissors, Tidy Up | Webcam |
 | [Voice Runner](https://hubarahman2001-lab.github.io/portfolio/play/voice-runner.html) | Voice |
-| [HR Values Millionaire](https://hubarahman2001-lab.github.io/Who-s-the-Next-Millionaire/) | Mouse or touch |
 | [Data Privacy Escape Room](https://hubarahman2001-lab.github.io/Mini-trivia-escape-room-game/) | Mouse or touch |
 | [Data Privacy Escape Room VR](https://hubarahman2001-lab.github.io/Data-privacy-escape-room-3D-VR-vr/) | VR headset or browser |
 
