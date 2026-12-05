@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!-- © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="copyright" content="© 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell.">
+<meta name="theme-color" content="#fdfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121016" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Streaks">
+<title>Streaks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark">🔥</span><div><h1>Streaks</h1><p id="todayLabel"></p></div></div>
+  <button class="icon-btn" id="btn-menu" aria-label="Menu">⋯</button>
+</header>
+
+<main class="wrap">
+  <section class="stats" id="stats"></section>
+  <div class="dayhead"><b>Today</b><span id="daydone"></span></div>
+  <section id="list" class="list"></section>
+
+  <div class="empty" id="empty" hidden>
+    <div class="empty-star">🔥</div>
+    <strong>No habits yet.</strong>
+    <p>Pick one small thing to do every day. Starting tiny is how streaks survive.</p>
+    <button class="ghost" id="empty-add">Add your first habit</button>
+  </div>
+</main>
+
+<button class="fab" id="fab" aria-label="Add a habit">+</button>
+
+<!-- Add / edit habit -->
+<dialog id="dlg" class="sheet">
+  <form id="form" method="dialog">
+    <div class="sheet-head">
+      <button type="button" class="link" data-close>Cancel</button>
+      <b id="dlg-title">New habit</b>
+      <button type="submit" class="link strong">Save</button>
+    </div>
+    <div class="sheet-body">
+      <div class="namepick">
+        <button type="button" class="emojibtn" id="emojibtn">🔥</button>
+        <input name="name" required placeholder="e.g. Read 10 pages" autocomplete="off">
+      </div>
+      <div class="emojigrid" id="emojigrid" hidden></div>
+
+      <span class="lbl">Colour</span>
+      <div class="colors" id="colors"></div>
+
+      <span class="lbl">Which days</span>
+      <div class="sched">
+        <button type="button" class="schip on" data-sched="daily">Every day</button>
+        <div class="daychips" id="daychips"></div>
+      </div>
+
+      <button type="button" class="danger" id="del" hidden>Delete this habit</button>
+    </div>
+    <input type="hidden" name="id">
+    <input type="hidden" name="emoji" value="🔥">
+    <input type="hidden" name="color" value="">
+    <input type="hidden" name="sched" value="daily">
+  </form>
+</dialog>
+
+<!-- Menu -->
+<dialog id="menu" class="sheet">
+  <div class="sheet-head"><button type="button" class="link" data-close>Close</button><b>Menu</b><span></span></div>
+  <div class="sheet-body menu-body">
+    <button class="menu-item" id="m-backup">Export backup (.json)</button>
+    <button class="menu-item" id="m-import">Import backup</button>
+    <input type="file" id="file" accept="application/json" hidden>
+    <p class="menu-note">Everything stays on this device. Back up now and then so you never lose your streaks.</p>
+    <p class="menu-copy">© 2026 Huba Rahman</p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>

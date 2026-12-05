@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<!-- © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="copyright" content="© 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell.">
+<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e16" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Work Wins">
+<title>Work Wins</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark">★</span><h1>Work Wins</h1></div>
+  <button class="icon-btn" id="btn-menu" aria-label="Menu">⋯</button>
+</header>
+
+<main class="wrap">
+  <section class="stats" id="stats"></section>
+
+  <div class="toolbar">
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-view="all">All</button>
+      <button class="tab" data-view="top">★ Top</button>
+    </div>
+    <div class="searchwrap"><input id="search" type="search" placeholder="Search wins" aria-label="Search wins"></div>
+  </div>
+
+  <div class="filters" id="filters"></div>
+
+  <section id="list" class="list"></section>
+
+  <div class="empty" id="empty" hidden>
+    <div class="empty-star">★</div>
+    <strong>No wins logged yet.</strong>
+    <p>Every Friday, take 10 minutes and add the week's wins. The details fade fast — write them while they're fresh.</p>
+    <button class="ghost" id="empty-add">Add your first win</button>
+  </div>
+</main>
+
+<button class="fab" id="fab" aria-label="Add a win">+</button>
+
+<!-- Add / edit win -->
+<dialog id="dlg" class="sheet">
+  <form id="form" method="dialog">
+    <div class="sheet-head">
+      <button type="button" class="link" data-close>Cancel</button>
+      <b id="dlg-title">New win</b>
+      <button type="submit" class="link strong">Save</button>
+    </div>
+    <div class="sheet-body">
+      <label class="fld">
+        <span>What I did</span>
+        <textarea name="action" rows="2" required placeholder="Start with a verb: built, led, fixed, caught, trained…"></textarea>
+      </label>
+
+      <div class="starter">
+        <span class="starter-h">Need a line? Tap one:</span>
+        <div class="starter-chips" id="starters"></div>
+      </div>
+
+      <label class="fld">
+        <span>Impact <i>— what changed, and who it helped</i></span>
+        <textarea name="impact" rows="2" placeholder="e.g. New joiners go live in 5 days instead of 9; two teammates now use it."></textarea>
+      </label>
+
+      <details class="hint">
+        <summary>No hard numbers? Think about these</summary>
+        <div class="hint-grid" id="angles"></div>
+      </details>
+
+      <label class="fld">
+        <span>Proof <i>— so it's not just your word</i></span>
+        <input name="proof" placeholder="Link, email, screenshot in your kudos folder, or who saw it">
+      </label>
+
+      <div class="row2">
+        <label class="fld">
+          <span>Date</span>
+          <input name="date" type="date">
+        </label>
+        <label class="fld star-fld">
+          <span>Top win</span>
+          <button type="button" class="startoggle" id="startoggle" aria-pressed="false">★ Star it</button>
+        </label>
+      </div>
+
+      <div class="cats">
+        <span class="cats-h">Tag it (optional)</span>
+        <div class="cat-chips" id="cats"></div>
+      </div>
+
+      <button type="button" class="danger" id="del" hidden>Delete this win</button>
+    </div>
+    <input type="hidden" name="id">
+    <input type="hidden" name="star" value="0">
+    <input type="hidden" name="cat" value="">
+  </form>
+</dialog>
+
+<!-- Menu -->
+<dialog id="menu" class="sheet">
+  <div class="sheet-head"><button type="button" class="link" data-close>Close</button><b>Menu</b><span></span></div>
+  <div class="sheet-body menu-body">
+    <button class="menu-item" id="m-export">Copy all wins (for a review or resume)</button>
+    <button class="menu-item" id="m-backup">Export backup (.json)</button>
+    <button class="menu-item" id="m-import">Import backup</button>
+    <input type="file" id="file" accept="application/json" hidden>
+    <p class="menu-note">Everything stays on this device. Back up now and then so you never lose your list.</p>
+    <p class="menu-copy">© 2026 Huba Rahman</p>
+  </div>
+</dialog>
+
+<!-- Copy-out -->
+<dialog id="out" class="sheet">
+  <div class="sheet-head"><button type="button" class="link" data-close>Close</button><b>Your wins</b><button type="button" class="link strong" id="copybtn">Copy</button></div>
+  <div class="sheet-body"><textarea id="outtext" rows="14" readonly class="outtext"></textarea></div>
+</dialog>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
