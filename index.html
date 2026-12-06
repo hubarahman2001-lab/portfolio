@@ -104,8 +104,8 @@ main{max-width:1260px;margin:0 auto;padding:0 max(4vw,18px) 120px}
 .yr{position:absolute;right:0;bottom:1%;font:400 clamp(60px,8vw,120px)/1 var(--df);color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.2)}
 /* hero chibi — a little astronaut-you floating by the planet */
 .chibiwrap{position:fixed;z-index:40;width:116px;pointer-events:auto;cursor:grab;will-change:transform}
-.cglow{position:absolute;inset:16% 8% 2% 8%;border-radius:50%;background:radial-gradient(50% 50% at 50% 58%,rgba(123,92,255,.26),rgba(240,70,110,.12) 52%,transparent 74%);filter:blur(20px);animation:breathe 7s ease-in-out infinite;opacity:.75}
-.chibi{position:relative;width:100%;display:block;filter:drop-shadow(0 12px 16px rgba(5,6,22,.55)) drop-shadow(0 2px 5px rgba(0,0,0,.4));animation:chibifloat 7.5s ease-in-out infinite;transform-origin:52% 94%}
+.cglow{display:none}
+.chibi{position:relative;width:100%;display:block;filter:drop-shadow(0 10px 12px rgba(5,6,22,.5)) drop-shadow(0 2px 4px rgba(0,0,0,.4));transform-origin:52% 94%}
 @keyframes chibifloat{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-11px) rotate(1.6deg)}}
 @media(prefers-reduced-motion:reduce){.chibi{animation:none}}
 /* marquee */
@@ -1130,31 +1130,44 @@ if(/github\.io$/.test(location.hostname)){const s=document.createElement('script
 document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{location.hash='work';setTimeout(()=>{const c=document.querySelector(`#chips [data-c="${b.dataset.c}"]`);if(c)c.click();const g=document.getElementById('chips');g&&g.scrollIntoView({block:'start'})},120)}));
 </script>
 <script>
-/* chibi — a little guide who roams the whole site; grab, fling and drop her */
+/* chibi — a shimeji: walks the bottom, climbs the walls, crosses the top and falls. Grab her anytime. */
 (function(){
   const w=document.querySelector('.chibiwrap'); if(!w) return;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rc=document.getElementById('chibireact');let rct;
-  let W=innerWidth,H=innerHeight,cw=w.offsetWidth,ch=w.offsetHeight;
-  let x=0,y=0,face=1,dragging=false,gx=0,gy=0,lx=0,ly=0,mvx=0,moved=0,downT=0;
-  const measure=()=>{W=innerWidth;H=innerHeight;cw=w.offsetWidth;ch=w.offsetHeight;};
-  const park=()=>{x=W-cw-10;y=H-ch-76;};
-  const clamp=()=>{x=Math.max(6,Math.min(W-cw-6,x));y=Math.max(60,Math.min(H-ch-6,y));};
-  measure();park();
-  const draw=ex=>{w.style.transform='translate('+x+'px,'+y+'px) scaleX('+face+')'+(ex||'');};draw();
+  let W,H,cw,ch;const measure=()=>{W=innerWidth;H=innerHeight;cw=w.offsetWidth;ch=w.offsetHeight;};measure();
+  const FL=()=>H-ch-66,RW=()=>W-cw-2,S=0.8;
+  let x=RW()*0.5,y=FL(),face=1,st='walk',vy=0,spin=0,cdir=1,bob=0,next=4000;
+  let drag=false,gx=0,gy=0,lx=0,ly=0,mvx=0,moved=0,downT=0;
   const pop=i=>{if(!rc)return;rc.style.backgroundImage="url(images/faces/f"+i+".png)";rc.classList.add('show');clearTimeout(rct);rct=setTimeout(()=>rc.classList.remove('show'),1000);};
-  addEventListener('resize',()=>{measure();park();draw();});
-  w.addEventListener('pointerdown',e=>{dragging=true;try{w.setPointerCapture(e.pointerId);}catch(_){}
-    gx=e.clientX-x;gy=e.clientY-y;lx=e.clientX;moved=0;downT=e.timeStamp;w.style.cursor='grabbing';e.preventDefault();});
-  w.addEventListener('pointermove',e=>{if(!dragging)return;
-    x=e.clientX-gx;y=e.clientY-gy;mvx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(mvx)+Math.abs(e.clientY-ly);ly=e.clientY;
-    if(Math.abs(mvx)>0.3)face=mvx<0?-1:1;draw(' scale(1.06)');});
-  const drop=e=>{if(!dragging)return;dragging=false;try{w.releasePointerCapture(e.pointerId);}catch(_){}
-    w.style.cursor='grab';if(moved<6&&e.timeStamp-downT<450){if(window.startTour)startTour();return;}
-    clamp();face=1;draw();};
+  const draw=(rot,sc)=>{w.style.transform='translate('+x+'px,'+y+'px) rotate('+(rot||0)+'deg) scaleX('+face+')'+(sc?' scale('+sc+')':'');};draw();
+  w.addEventListener('pointerdown',e=>{drag=true;try{w.setPointerCapture(e.pointerId);}catch(_){}
+    gx=e.clientX-x;gy=e.clientY-y;lx=e.clientX;ly=e.clientY;moved=0;downT=e.timeStamp;w.style.cursor='grabbing';e.preventDefault();});
+  w.addEventListener('pointermove',e=>{if(!drag)return;x=e.clientX-gx;y=e.clientY-gy;mvx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(mvx)+Math.abs(e.clientY-ly);ly=e.clientY;if(Math.abs(mvx)>.3)face=mvx<0?-1:1;draw(Math.max(-16,Math.min(16,mvx*2)),1.06);});
+  const drop=e=>{if(!drag)return;drag=false;try{w.releasePointerCapture(e.pointerId);}catch(_){}w.style.cursor='grab';
+    if(moved<6&&e.timeStamp-downT<450){if(window.startTour)startTour();return;}st='fall';vy=0;spin=0;};
   w.addEventListener('pointerup',drop);w.addEventListener('pointercancel',drop);
   const tb=document.getElementById('tourbtn');if(tb)tb.onclick=()=>window.startTour&&startTour();
-  let hb=0;document.addEventListener('pointerover',e=>{if(reduce||dragging)return;const c=e.target.closest&&e.target.closest('.rc,.case,.slide');if(!c)return;const now=performance.now();if(now-hb<3500)return;hb=now;pop(9);});
+  let hb=0;document.addEventListener('pointerover',e=>{if(reduce||drag)return;const c=e.target.closest&&e.target.closest('.rc,.case,.slide');if(!c||performance.now()-hb<3500)return;hb=performance.now();pop(9);});
+  addEventListener('resize',()=>{measure();if(x>RW())x=RW();if(st==='walk')y=FL();draw();});
+  if(reduce){y=FL();draw();return;}
+  requestAnimationFrame(function tick(ts){
+    if(!drag){
+      if(st==='walk'){x+=face*S;bob+=.18;
+        if(x<=2){x=2;st='climb';face=1;}
+        else if(x>=RW()){x=RW();st='climb';face=-1;}
+        else if(ts>next){next=ts+2500+Math.random()*4000;if(Math.random()<.4)st='sit';else face=-face;}
+        draw(Math.sin(bob)*5);
+      }else if(st==='climb'){y-=S;face=x<=4?1:-1;
+        if(y<=4){y=4;st='ceil';cdir=x<=4?1:-1;next=ts+2000+Math.random()*3000;}draw(0);
+      }else if(st==='ceil'){x+=cdir*S;face=cdir;
+        if(x<=2||x>=RW()||ts>next){x=Math.max(2,Math.min(RW(),x));st='fall';vy=0;spin=0;}draw(180);
+      }else if(st==='fall'){vy=Math.min(vy+.7,18);y+=vy;spin+=vy*.8;
+        if(y>=FL()){y=FL();st='walk';spin=0;next=ts+1200;face=Math.random()<.5?1:-1;}draw(spin);
+      }else if(st==='sit'){if(ts>next){next=ts+1500;st='walk';}draw(0);}
+    }
+    requestAnimationFrame(tick);
+  });
 })();
 </script>
 </body>
