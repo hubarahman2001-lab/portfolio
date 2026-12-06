@@ -103,9 +103,9 @@ main{max-width:1260px;margin:0 auto;padding:0 max(4vw,18px) 120px}
 @keyframes float{50%{transform:translateY(-10px)}}
 .yr{position:absolute;right:0;bottom:1%;font:400 clamp(60px,8vw,120px)/1 var(--df);color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.2)}
 /* hero chibi — a little astronaut-you floating by the planet */
-.chibiwrap{position:absolute;z-index:4;left:-7%;bottom:-6%;width:37%;pointer-events:none}
-.cglow{position:absolute;inset:10% 4% 4% 4%;border-radius:50% 50% 46% 46%;background:radial-gradient(52% 50% at 50% 52%,rgba(240,70,110,.5),rgba(123,92,255,.26) 46%,transparent 72%);filter:blur(26px);animation:breathe 7s ease-in-out infinite}
-.chibi{position:relative;width:100%;display:block;filter:drop-shadow(0 18px 20px rgba(8,8,30,.6)) drop-shadow(0 0 26px rgba(240,70,110,.32));animation:chibifloat 7.5s ease-in-out infinite;transform-origin:52% 94%}
+.chibiwrap{position:fixed;z-index:40;width:116px;pointer-events:auto;cursor:grab;will-change:transform}
+.cglow{position:absolute;inset:16% 8% 2% 8%;border-radius:50%;background:radial-gradient(50% 50% at 50% 58%,rgba(123,92,255,.26),rgba(240,70,110,.12) 52%,transparent 74%);filter:blur(20px);animation:breathe 7s ease-in-out infinite;opacity:.75}
+.chibi{position:relative;width:100%;display:block;filter:drop-shadow(0 12px 16px rgba(5,6,22,.55)) drop-shadow(0 2px 5px rgba(0,0,0,.4));animation:chibifloat 7.5s ease-in-out infinite;transform-origin:52% 94%}
 @keyframes chibifloat{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-11px) rotate(1.6deg)}}
 @media(prefers-reduced-motion:reduce){.chibi{animation:none}}
 /* marquee */
@@ -506,6 +506,7 @@ video.clip.on{opacity:1}
 @media(max-width:640px){.scene{margin-bottom:34px}}@media(max-width:360px){.hero h1{font-size:clamp(30px,11.5vw,44px)}}.launchf .vp video{width:100%;height:100%;object-fit:cover;display:block;background:#000}.lv{background:var(--c,#e11d48);color:#fff;border-radius:999px;padding:2px 9px;font-weight:700;font-size:.85em;letter-spacing:.02em}</style>
 </head>
 <body>
+<div class="chibiwrap"><span class="cglow"></span><img class="chibi" src="images/huba-chibi.png" alt=""><span class="react" id="chibireact" aria-hidden="true"></span></div>
 <canvas id="sky" aria-hidden="true"></canvas><div class="aura"></div><div class="glow"></div><div class="grain"></div>
 <header class="top">
   <a class="logo" href="#home"><i></i><span>HUBA<b>.</b> RAHMAN</span></a>
@@ -533,7 +534,6 @@ video.clip.on{opacity:1}
       <div class="ftag a">Design + Systems + Play</div>
       <div class="ftag b">Digital experience / In motion</div>
       <div class="yr">2026</div>
-      <div class="chibiwrap"><span class="cglow"></span><img class="chibi" src="images/huba-chibi.png" alt=""><span class="react" id="chibireact" aria-hidden="true"></span></div>
     </div>
   </div>
   <section class="do" id="do" aria-labelledby="doh"><div class="sechead rv"><div><div class="eyebrow">What I do</div><h2 class="d" id="doh">Three things, <em class="acc">done well</em></h2></div></div>
@@ -1130,37 +1130,41 @@ if(/github\.io$/.test(location.hostname)){const s=document.createElement('script
 document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{location.hash='work';setTimeout(()=>{const c=document.querySelector(`#chips [data-c="${b.dataset.c}"]`);if(c)c.click();const g=document.getElementById('chips');g&&g.scrollIntoView({block:'start'})},120)}));
 </script>
 <script>
-/* hero chibi — wanders the scene, and you can grab, fling and drop her */
+/* chibi — a little guide who roams the whole site; grab, fling and drop her */
 (function(){
-  const scene=document.getElementById('scene'), w=document.querySelector('.chibiwrap');
-  if(!scene||!w) return;
+  const w=document.querySelector('.chibiwrap'); if(!w) return;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rc=document.getElementById('chibireact');let rct;
-  Object.assign(w.style,{left:'0',top:'0',bottom:'auto',pointerEvents:'auto',cursor:'grab',touchAction:'none',willChange:'transform'});
-  let R,cw,ch,x,y,vx=0,vy=0,face=1,tx=0,ty=0,nextT=0,dragging=false,gx=0,gy=0,lx=0,ly=0,mvx=0,mvy=0,moved=0,downT=0;
-  const measure=()=>{R=scene.getBoundingClientRect();cw=w.offsetWidth;ch=w.offsetHeight;};
-  measure(); x=R.width*0.03; y=R.height-ch-2;
-  const draw=ex=>{w.style.transform='translate('+x+'px,'+y+'px) scaleX('+face+')'+(ex||'');};
-  const target=()=>{tx=Math.random()*(R.width-cw);ty=(R.height-ch)*(0.25+Math.random()*0.72);};
-  addEventListener('resize',()=>{measure();x=Math.min(x,R.width-cw);y=Math.min(y,R.height-ch);});
-  w.addEventListener('pointerdown',e=>{measure();dragging=true;try{w.setPointerCapture(e.pointerId);}catch(_){}
-    gx=(e.clientX-R.left)-x;gy=(e.clientY-R.top)-y;lx=e.clientX;ly=e.clientY;moved=0;downT=e.timeStamp;w.style.cursor='grabbing';e.preventDefault();});
-  w.addEventListener('pointermove',e=>{if(!dragging)return;measure();
-    x=(e.clientX-R.left)-gx;y=(e.clientY-R.top)-gy;mvx=e.clientX-lx;mvy=e.clientY-ly;lx=e.clientX;ly=e.clientY;moved+=Math.abs(mvx)+Math.abs(mvy);
-    if(Math.abs(mvx)>0.3)face=mvx<0?-1:1;draw(' scale(1.07)');});
+  let W=innerWidth,H=innerHeight,cw=w.offsetWidth,ch=w.offsetHeight;
+  let x=W-cw-24,y=H-ch-24,vx=0,vy=0,face=1,tx=x,ty=y,nextT=0;
+  let dragging=false,gx=0,gy=0,lx=0,ly=0,mvx=0,mvy=0,moved=0,downT=0;
+  const measure=()=>{W=innerWidth;H=innerHeight;cw=w.offsetWidth;ch=w.offsetHeight;};
+  const minY=()=>Math.max(70,H*0.34),maxY=()=>H-ch-8,maxX=()=>W-cw-6;
+  const clamp=()=>{x=Math.max(6,Math.min(maxX(),x));y=Math.max(minY(),Math.min(maxY(),y));};
+  measure();clamp();
+  const draw=ex=>{w.style.transform='translate('+x+'px,'+y+'px) scaleX('+face+')'+(ex||'');};draw();
+  const target=()=>{tx=6+Math.random()*(maxX()-6);ty=minY()+Math.random()*Math.max(1,maxY()-minY());};
+  const pop=i=>{if(!rc)return;rc.style.backgroundImage="url(images/faces/f"+i+".png)";rc.classList.add('show');clearTimeout(rct);rct=setTimeout(()=>rc.classList.remove('show'),1000);};
+  addEventListener('resize',()=>{measure();clamp();draw();});
+  w.addEventListener('pointerdown',e=>{dragging=true;try{w.setPointerCapture(e.pointerId);}catch(_){}
+    gx=e.clientX-x;gy=e.clientY-y;lx=e.clientX;ly=e.clientY;moved=0;downT=e.timeStamp;w.style.cursor='grabbing';e.preventDefault();});
+  w.addEventListener('pointermove',e=>{if(!dragging)return;
+    x=e.clientX-gx;y=e.clientY-gy;mvx=e.clientX-lx;mvy=e.clientY-ly;lx=e.clientX;ly=e.clientY;moved+=Math.abs(mvx)+Math.abs(mvy);
+    if(Math.abs(mvx)>0.3)face=mvx<0?-1:1;draw(' scale(1.06)');});
   const drop=e=>{if(!dragging)return;dragging=false;try{w.releasePointerCapture(e.pointerId);}catch(_){}
     w.style.cursor='grab';if(moved<6&&e.timeStamp-downT<450){if(window.startTour)startTour();return;}
-    vx=Math.max(-20,Math.min(20,mvx*0.5));vy=Math.max(-20,Math.min(20,mvy*0.5));nextT=performance.now()+1200;
-    if(Math.abs(vx)+Math.abs(vy)>13&&rc){rc.style.backgroundImage="url(images/faces/f15.png)";rc.classList.add('show');clearTimeout(rct);rct=setTimeout(()=>rc.classList.remove('show'),1000);}};
+    vx=Math.max(-22,Math.min(22,mvx*0.5));vy=Math.max(-22,Math.min(22,mvy*0.5));nextT=performance.now()+1200;
+    if(Math.abs(vx)+Math.abs(vy)>14)pop(15);};
   w.addEventListener('pointerup',drop);w.addEventListener('pointercancel',drop);
   const tb=document.getElementById('tourbtn');if(tb)tb.onclick=()=>window.startTour&&startTour();
-  if(reduce){draw();return;}
+  let hb=0;document.addEventListener('pointerover',e=>{if(reduce||dragging)return;const c=e.target.closest&&e.target.closest('.rc,.case,.slide');if(!c)return;const now=performance.now();if(now-hb<3500)return;hb=now;pop(9);});
+  if(reduce)return;
   requestAnimationFrame(function tick(now){
     if(!dragging){
-      if(now>nextT){target();nextT=now+2600+Math.random()*2800;}
-      vx+=(tx-x)*0.0009;vy+=(ty-y)*0.0009;vx*=0.95;vy*=0.95;x+=vx;y+=vy;
-      if(x<0){x=0;vx=Math.abs(vx)*0.55;}else if(x>R.width-cw){x=R.width-cw;vx=-Math.abs(vx)*0.55;}
-      if(y<0){y=0;vy=Math.abs(vy)*0.55;}else if(y>R.height-ch){y=R.height-ch;vy=-Math.abs(vy)*0.55;}
+      if(now>nextT){target();nextT=now+2800+Math.random()*3000;}
+      vx+=(tx-x)*0.0008;vy+=(ty-y)*0.0008;vx*=0.95;vy*=0.95;x+=vx;y+=vy;
+      if(x<6){x=6;vx=Math.abs(vx)*0.5;}else if(x>maxX()){x=maxX();vx=-Math.abs(vx)*0.5;}
+      if(y<minY()){y=minY();vy=Math.abs(vy)*0.5;}else if(y>maxY()){y=maxY();vy=-Math.abs(vy)*0.5;}
       if(Math.abs(vx)>0.08)face=vx<0?-1:1;
       draw();
     }
