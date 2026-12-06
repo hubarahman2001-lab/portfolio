@@ -425,6 +425,9 @@ video.clip.on{opacity:1}
 .dots3{display:inline-flex;gap:4px}.dots3 i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:pulse 1s infinite}.dots3 i:nth-child(2){animation-delay:.2s}.dots3 i:nth-child(3){animation-delay:.4s}
 .tour{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:47;width:min(460px,calc(100vw - 24px));padding:20px 22px;border-radius:18px;border:1px solid rgba(226,180,106,.45);background:linear-gradient(170deg,rgba(24,34,70,.98),rgba(10,16,38,.98));box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pop .3s ease}
 .tour[hidden]{display:none}
+.tour{overflow:visible}
+.tguide{position:absolute;left:8px;bottom:calc(100% - 14px);width:82px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55));animation:tbob 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes tbob{50%{transform:translateY(-7px) rotate(-2deg)}}
 .tstep{color:var(--gold);font:700 11px 'Plus Jakarta Sans';letter-spacing:.16em;text-transform:uppercase}
 .tour h4{margin:6px 0 6px;font:400 30px/1 var(--df);text-transform:uppercase}.tour p{margin:0 0 14px;color:var(--soft)}
 .tb{display:flex;gap:8px;align-items:center}.tb .ic{margin-left:auto}
@@ -515,7 +518,7 @@ video.clip.on{opacity:1}
       <h1 class="d"><span class="ln"><span>I build the tools</span></span><span class="ln"><span>behind <em class="acc">learning</em></span></span><span class="ln"><span>&amp; HR teams</span></span></h1>
       <p class="lede">Power Apps, automations and dashboards that take manual work off people's plates, and learning games people actually want to play. Backed by 4+ years in HR and an MBA in business &amp; data analysis.</p>
       <p class="open"><span class="pulse" aria-hidden="true"></span><b>Open to new roles</b><span>Digital learning, HR tech &amp; L&amp;D · UAE</span></p>
-      <div class="btns"><a class="btn red" href="#do">See what I do ↓</a><a class="btn" href="cv/Huba_Rahman_CV.pdf" target="_blank" rel="noopener">CV ↓</a><a class="btn" href="https://www.linkedin.com/in/huba-rahman-070424189/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+      <div class="btns"><a class="btn red" href="#do">See what I do ↓</a><button class="btn" type="button" id="tourbtn">✦ Tour with me</button><a class="btn" href="cv/Huba_Rahman_CV.pdf" target="_blank" rel="noopener">CV ↓</a><a class="btn" href="https://www.linkedin.com/in/huba-rahman-070424189/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
     </div>
     <div class="scene" id="scene" aria-hidden="true">
       <div class="halo"></div>
@@ -610,7 +613,7 @@ video.clip.on{opacity:1}
  <div class="sugg" id="sugg"></div>
  <form id="askf"><input id="askq" type="text" autocomplete="off" placeholder="Ask anything, like 'show me the games'" aria-label="Your question"><button class="btn red" type="submit" aria-label="Send"><span style="position:relative;z-index:1">↑</span></button></form>
 </section>
-<div class="tour" id="tour" hidden role="dialog" aria-live="polite"><div class="tstep" id="tstep"></div><h4 id="ttitle"></h4><p id="ttext"></p><div class="tb"><button class="btn" id="tback" type="button">Back</button><button class="btn red" id="tnext" type="button">Next</button><button class="ic" id="tx" type="button" aria-label="End tour">✕</button></div></div>
+<div class="tour" id="tour" hidden role="dialog" aria-live="polite"><img class="tguide" src="images/huba-chibi.png" alt=""><div class="tstep" id="tstep"></div><h4 id="ttitle"></h4><p id="ttext"></p><div class="tb"><button class="btn" id="tback" type="button">Back</button><button class="btn red" id="tnext" type="button">Next</button><button class="ic" id="tx" type="button" aria-label="End tour">✕</button></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -937,11 +940,12 @@ const TOUR=[
  ['about','#contact','Get in touch','Email is the best way to reach me. Thanks for visiting!']];
 let ti=-1;const tour=document.getElementById('tour');
 const unlit=()=>document.querySelectorAll('.lit').forEach(e=>e.classList.remove('lit'));
-const tourGo=i=>{ti=i;unlit();if(i<0||i>=TOUR.length){tour.hidden=true;ti=-1;return}const [v,sel,t,x]=TOUR[i];if(location.hash!=='#'+v)location.hash=v;
+const tourGo=i=>{ti=i;unlit();const cw=document.querySelector('.chibiwrap');if(i<0||i>=TOUR.length){tour.hidden=true;ti=-1;if(cw)cw.style.visibility='';return}if(cw)cw.style.visibility='hidden';const [v,sel,t,x]=TOUR[i];if(location.hash!=='#'+v)location.hash=v;
  setTimeout(()=>{const el=document.querySelector(sel);if(el){el.classList.add('in','lit');el.scrollIntoView({behavior:'smooth',block:'center'})}},280);
  document.getElementById('tstep').textContent=`Step ${i+1} of ${TOUR.length}`;document.getElementById('ttitle').textContent=t;document.getElementById('ttext').textContent=x;
  document.getElementById('tback').disabled=i===0;document.getElementById('tnext').querySelector('.bl').textContent=i===TOUR.length-1?'Finish':'Next';tour.hidden=false};
 document.getElementById('tnext').onclick=()=>tourGo(ti+1);document.getElementById('tback').onclick=()=>tourGo(ti-1);document.getElementById('tx').onclick=()=>tourGo(-1);
+window.startTour=()=>tourGo(0);
 
 /* portfolio guide: Claude when available, built-in answers otherwise */
 const askbtn=document.getElementById('askbtn'),ask=document.getElementById('ask'),msgs=document.getElementById('msgs'),askq=document.getElementById('askq');
@@ -1128,20 +1132,22 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
   if(!scene||!w) return;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   Object.assign(w.style,{left:'0',top:'0',bottom:'auto',pointerEvents:'auto',cursor:'grab',touchAction:'none',willChange:'transform'});
-  let R,cw,ch,x,y,vx=0,vy=0,face=1,tx=0,ty=0,nextT=0,dragging=false,gx=0,gy=0,lx=0,ly=0,mvx=0,mvy=0;
+  let R,cw,ch,x,y,vx=0,vy=0,face=1,tx=0,ty=0,nextT=0,dragging=false,gx=0,gy=0,lx=0,ly=0,mvx=0,mvy=0,moved=0,downT=0;
   const measure=()=>{R=scene.getBoundingClientRect();cw=w.offsetWidth;ch=w.offsetHeight;};
   measure(); x=R.width*0.03; y=R.height-ch-2;
   const draw=ex=>{w.style.transform='translate('+x+'px,'+y+'px) scaleX('+face+')'+(ex||'');};
   const target=()=>{tx=Math.random()*(R.width-cw);ty=(R.height-ch)*(0.25+Math.random()*0.72);};
   addEventListener('resize',()=>{measure();x=Math.min(x,R.width-cw);y=Math.min(y,R.height-ch);});
   w.addEventListener('pointerdown',e=>{measure();dragging=true;try{w.setPointerCapture(e.pointerId);}catch(_){}
-    gx=(e.clientX-R.left)-x;gy=(e.clientY-R.top)-y;lx=e.clientX;ly=e.clientY;w.style.cursor='grabbing';e.preventDefault();});
+    gx=(e.clientX-R.left)-x;gy=(e.clientY-R.top)-y;lx=e.clientX;ly=e.clientY;moved=0;downT=e.timeStamp;w.style.cursor='grabbing';e.preventDefault();});
   w.addEventListener('pointermove',e=>{if(!dragging)return;measure();
-    x=(e.clientX-R.left)-gx;y=(e.clientY-R.top)-gy;mvx=e.clientX-lx;mvy=e.clientY-ly;lx=e.clientX;ly=e.clientY;
+    x=(e.clientX-R.left)-gx;y=(e.clientY-R.top)-gy;mvx=e.clientX-lx;mvy=e.clientY-ly;lx=e.clientX;ly=e.clientY;moved+=Math.abs(mvx)+Math.abs(mvy);
     if(Math.abs(mvx)>0.3)face=mvx<0?-1:1;draw(' scale(1.07)');});
   const drop=e=>{if(!dragging)return;dragging=false;try{w.releasePointerCapture(e.pointerId);}catch(_){}
-    vx=Math.max(-20,Math.min(20,mvx*0.5));vy=Math.max(-20,Math.min(20,mvy*0.5));nextT=performance.now()+1200;w.style.cursor='grab';};
+    w.style.cursor='grab';if(moved<6&&e.timeStamp-downT<450){if(window.startTour)startTour();return;}
+    vx=Math.max(-20,Math.min(20,mvx*0.5));vy=Math.max(-20,Math.min(20,mvy*0.5));nextT=performance.now()+1200;};
   w.addEventListener('pointerup',drop);w.addEventListener('pointercancel',drop);
+  const tb=document.getElementById('tourbtn');if(tb)tb.onclick=()=>window.startTour&&startTour();
   if(reduce){draw();return;}
   requestAnimationFrame(function tick(now){
     if(!dragging){
