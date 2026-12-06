@@ -1136,40 +1136,25 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rc=document.getElementById('chibireact');let rct;
   let W=innerWidth,H=innerHeight,cw=w.offsetWidth,ch=w.offsetHeight;
-  let x=W-cw-24,y=H-ch-24,vx=0,vy=0,face=1,tx=x,ty=y,nextT=0;
-  let dragging=false,gx=0,gy=0,lx=0,ly=0,mvx=0,mvy=0,moved=0,downT=0;
+  let x=0,y=0,face=1,dragging=false,gx=0,gy=0,lx=0,ly=0,mvx=0,moved=0,downT=0;
   const measure=()=>{W=innerWidth;H=innerHeight;cw=w.offsetWidth;ch=w.offsetHeight;};
-  const minY=()=>Math.max(70,H*0.34),maxY=()=>H-ch-8,maxX=()=>W-cw-6;
-  const clamp=()=>{x=Math.max(6,Math.min(maxX(),x));y=Math.max(minY(),Math.min(maxY(),y));};
-  measure();clamp();
+  const park=()=>{x=W-cw-10;y=H-ch-76;};
+  const clamp=()=>{x=Math.max(6,Math.min(W-cw-6,x));y=Math.max(60,Math.min(H-ch-6,y));};
+  measure();park();
   const draw=ex=>{w.style.transform='translate('+x+'px,'+y+'px) scaleX('+face+')'+(ex||'');};draw();
-  const target=()=>{tx=6+Math.random()*(maxX()-6);ty=minY()+Math.random()*Math.max(1,maxY()-minY());};
   const pop=i=>{if(!rc)return;rc.style.backgroundImage="url(images/faces/f"+i+".png)";rc.classList.add('show');clearTimeout(rct);rct=setTimeout(()=>rc.classList.remove('show'),1000);};
-  addEventListener('resize',()=>{measure();clamp();draw();});
+  addEventListener('resize',()=>{measure();park();draw();});
   w.addEventListener('pointerdown',e=>{dragging=true;try{w.setPointerCapture(e.pointerId);}catch(_){}
-    gx=e.clientX-x;gy=e.clientY-y;lx=e.clientX;ly=e.clientY;moved=0;downT=e.timeStamp;w.style.cursor='grabbing';e.preventDefault();});
+    gx=e.clientX-x;gy=e.clientY-y;lx=e.clientX;moved=0;downT=e.timeStamp;w.style.cursor='grabbing';e.preventDefault();});
   w.addEventListener('pointermove',e=>{if(!dragging)return;
-    x=e.clientX-gx;y=e.clientY-gy;mvx=e.clientX-lx;mvy=e.clientY-ly;lx=e.clientX;ly=e.clientY;moved+=Math.abs(mvx)+Math.abs(mvy);
+    x=e.clientX-gx;y=e.clientY-gy;mvx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(mvx)+Math.abs(e.clientY-ly);ly=e.clientY;
     if(Math.abs(mvx)>0.3)face=mvx<0?-1:1;draw(' scale(1.06)');});
   const drop=e=>{if(!dragging)return;dragging=false;try{w.releasePointerCapture(e.pointerId);}catch(_){}
     w.style.cursor='grab';if(moved<6&&e.timeStamp-downT<450){if(window.startTour)startTour();return;}
-    vx=Math.max(-22,Math.min(22,mvx*0.5));vy=Math.max(-22,Math.min(22,mvy*0.5));nextT=performance.now()+1200;
-    if(Math.abs(vx)+Math.abs(vy)>14)pop(15);};
+    clamp();face=1;draw();};
   w.addEventListener('pointerup',drop);w.addEventListener('pointercancel',drop);
   const tb=document.getElementById('tourbtn');if(tb)tb.onclick=()=>window.startTour&&startTour();
   let hb=0;document.addEventListener('pointerover',e=>{if(reduce||dragging)return;const c=e.target.closest&&e.target.closest('.rc,.case,.slide');if(!c)return;const now=performance.now();if(now-hb<3500)return;hb=now;pop(9);});
-  if(reduce)return;
-  requestAnimationFrame(function tick(now){
-    if(!dragging){
-      if(now>nextT){target();nextT=now+2800+Math.random()*3000;}
-      vx+=(tx-x)*0.0008;vy+=(ty-y)*0.0008;vx*=0.95;vy*=0.95;x+=vx;y+=vy;
-      if(x<6){x=6;vx=Math.abs(vx)*0.5;}else if(x>maxX()){x=maxX();vx=-Math.abs(vx)*0.5;}
-      if(y<minY()){y=minY();vy=Math.abs(vy)*0.5;}else if(y>maxY()){y=maxY();vy=-Math.abs(vy)*0.5;}
-      if(Math.abs(vx)>0.08)face=vx<0?-1:1;
-      draw();
-    }
-    requestAnimationFrame(tick);
-  });
 })();
 </script>
 </body>
