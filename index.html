@@ -428,6 +428,9 @@ video.clip.on{opacity:1}
 .tour{overflow:visible}
 .tguide{position:absolute;left:8px;bottom:calc(100% - 14px);width:82px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55));animation:tbob 3.2s ease-in-out infinite;pointer-events:none}
 @keyframes tbob{50%{transform:translateY(-7px) rotate(-2deg)}}
+.react{position:absolute;left:50%;top:-16%;width:48%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#fff6ee center/118% no-repeat;border:3px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.45);opacity:0;scale:.3;transition:opacity .18s,scale .3s cubic-bezier(.2,1.7,.4,1);pointer-events:none}
+.react.show{opacity:1;scale:1}
+.tmood{position:absolute;right:16px;top:-30px;width:56px;height:56px;border-radius:50%;background:#fff6ee center/120% no-repeat;border:3px solid var(--gold);box-shadow:0 8px 18px rgba(0,0,0,.5)}
 .tstep{color:var(--gold);font:700 11px 'Plus Jakarta Sans';letter-spacing:.16em;text-transform:uppercase}
 .tour h4{margin:6px 0 6px;font:400 30px/1 var(--df);text-transform:uppercase}.tour p{margin:0 0 14px;color:var(--soft)}
 .tb{display:flex;gap:8px;align-items:center}.tb .ic{margin-left:auto}
@@ -530,7 +533,7 @@ video.clip.on{opacity:1}
       <div class="ftag a">Design + Systems + Play</div>
       <div class="ftag b">Digital experience / In motion</div>
       <div class="yr">2026</div>
-      <div class="chibiwrap"><span class="cglow"></span><img class="chibi" src="images/huba-chibi.png" alt=""></div>
+      <div class="chibiwrap"><span class="cglow"></span><img class="chibi" src="images/huba-chibi.png" alt=""><span class="react" id="chibireact" aria-hidden="true"></span></div>
     </div>
   </div>
   <section class="do" id="do" aria-labelledby="doh"><div class="sechead rv"><div><div class="eyebrow">What I do</div><h2 class="d" id="doh">Three things, <em class="acc">done well</em></h2></div></div>
@@ -613,7 +616,7 @@ video.clip.on{opacity:1}
  <div class="sugg" id="sugg"></div>
  <form id="askf"><input id="askq" type="text" autocomplete="off" placeholder="Ask anything, like 'show me the games'" aria-label="Your question"><button class="btn red" type="submit" aria-label="Send"><span style="position:relative;z-index:1">↑</span></button></form>
 </section>
-<div class="tour" id="tour" hidden role="dialog" aria-live="polite"><img class="tguide" src="images/huba-chibi.png" alt=""><div class="tstep" id="tstep"></div><h4 id="ttitle"></h4><p id="ttext"></p><div class="tb"><button class="btn" id="tback" type="button">Back</button><button class="btn red" id="tnext" type="button">Next</button><button class="ic" id="tx" type="button" aria-label="End tour">✕</button></div></div>
+<div class="tour" id="tour" hidden role="dialog" aria-live="polite"><img class="tguide" src="images/huba-chibi.png" alt=""><span class="tmood" id="tmood" aria-hidden="true"></span><div class="tstep" id="tstep"></div><h4 id="ttitle"></h4><p id="ttext"></p><div class="tb"><button class="btn" id="tback" type="button">Back</button><button class="btn red" id="tnext" type="button">Next</button><button class="ic" id="tx" type="button" aria-label="End tour">✕</button></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -943,6 +946,7 @@ const unlit=()=>document.querySelectorAll('.lit').forEach(e=>e.classList.remove(
 const tourGo=i=>{ti=i;unlit();const cw=document.querySelector('.chibiwrap');if(i<0||i>=TOUR.length){tour.hidden=true;ti=-1;if(cw)cw.style.visibility='';return}if(cw)cw.style.visibility='hidden';const [v,sel,t,x]=TOUR[i];if(location.hash!=='#'+v)location.hash=v;
  setTimeout(()=>{const el=document.querySelector(sel);if(el){el.classList.add('in','lit');el.scrollIntoView({behavior:'smooth',block:'center'})}},280);
  document.getElementById('tstep').textContent=`Step ${i+1} of ${TOUR.length}`;document.getElementById('ttitle').textContent=t;document.getElementById('ttext').textContent=x;
+ {const tm=document.getElementById('tmood');if(tm)tm.style.backgroundImage="url(images/faces/f"+[0,1,9,1,2,0,2,9][i]+".png)";}
  document.getElementById('tback').disabled=i===0;document.getElementById('tnext').querySelector('.bl').textContent=i===TOUR.length-1?'Finish':'Next';tour.hidden=false};
 document.getElementById('tnext').onclick=()=>tourGo(ti+1);document.getElementById('tback').onclick=()=>tourGo(ti-1);document.getElementById('tx').onclick=()=>tourGo(-1);
 window.startTour=()=>tourGo(0);
@@ -1131,6 +1135,7 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
   const scene=document.getElementById('scene'), w=document.querySelector('.chibiwrap');
   if(!scene||!w) return;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rc=document.getElementById('chibireact');let rct;
   Object.assign(w.style,{left:'0',top:'0',bottom:'auto',pointerEvents:'auto',cursor:'grab',touchAction:'none',willChange:'transform'});
   let R,cw,ch,x,y,vx=0,vy=0,face=1,tx=0,ty=0,nextT=0,dragging=false,gx=0,gy=0,lx=0,ly=0,mvx=0,mvy=0,moved=0,downT=0;
   const measure=()=>{R=scene.getBoundingClientRect();cw=w.offsetWidth;ch=w.offsetHeight;};
@@ -1145,7 +1150,8 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
     if(Math.abs(mvx)>0.3)face=mvx<0?-1:1;draw(' scale(1.07)');});
   const drop=e=>{if(!dragging)return;dragging=false;try{w.releasePointerCapture(e.pointerId);}catch(_){}
     w.style.cursor='grab';if(moved<6&&e.timeStamp-downT<450){if(window.startTour)startTour();return;}
-    vx=Math.max(-20,Math.min(20,mvx*0.5));vy=Math.max(-20,Math.min(20,mvy*0.5));nextT=performance.now()+1200;};
+    vx=Math.max(-20,Math.min(20,mvx*0.5));vy=Math.max(-20,Math.min(20,mvy*0.5));nextT=performance.now()+1200;
+    if(Math.abs(vx)+Math.abs(vy)>13&&rc){rc.style.backgroundImage="url(images/faces/f15.png)";rc.classList.add('show');clearTimeout(rct);rct=setTimeout(()=>rc.classList.remove('show'),1000);}};
   w.addEventListener('pointerup',drop);w.addEventListener('pointercancel',drop);
   const tb=document.getElementById('tourbtn');if(tb)tb.onclick=()=>window.startTour&&startTour();
   if(reduce){draw();return;}
