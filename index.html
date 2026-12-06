@@ -542,7 +542,7 @@ video.clip.on{opacity:1}
     <button class="pil rv" data-c="games" style="--c:#f0466e"><span class="pn">02</span><h3>Learning games &amp; VR</h3><p>Escape rooms, game shows and hand-tracking games that turn mandatory training into something people want to play.</p><span class="ex">Data privacy escape room (2D + VR) · phishing games · HR quiz show</span><span class="go">See these projects →</span></button>
     <button class="pil rv" data-c="early" style="--c:#e2b46a"><span class="pn">03</span><h3>HR operations &amp; data</h3><p>Recruitment, onboarding, offboarding and HR reporting, with trackers and reports that save everyone time.</p><span class="ex">Recruitment pipelines · onboarding &amp; inductions · HR reports</span><span class="go">See these projects →</span></button>
    </div></section>
-  <div class="cut" hidden>
+  <div class="cut">
   <div class="marq" aria-hidden="true"><div class="mtrack" id="marq"></div></div>
   <div class="stats rv" id="stats"></div>
   <section class="fillsec" aria-label="What I do"><p class="fill" id="fill">I look after the digital <u>learning platforms</u> for a global workforce: designing and running them, analysing how people use them, and <u>automating</u> the work around them. Then I turn the boring bits into <u>games</u>.</p></section>
@@ -750,8 +750,8 @@ const kind=p=>WIDE.has(p.id)?'wide':STAT[p.id]?'stat':POSTER.has(p.id)?'poster':
 const meta=p=>`<span class="meta">${LAUNCH[p.id]?'<span class="lv">&#9654; Video</span>':''}<span>${p.date}</span><span class="dot" style="--s:${SC[p.status]}">${p.status}</span></span>`;
 const imp=p=>IMPACT[p.id]?`<span class="imp">${esc(IMPACT[p.id])}</span>`:'';
 const card=p=>{const k=kind(p),cls=`card rv ${k}`,head=`<span class="cat">${CATS[p.cat][0]}</span><h3 class="d">${esc(p.title)}</h3>`;
- if(k==='poster')return `<button class="${cls}" data-id="${p.id}" style="--c:${p.c}"><span class="in"><span class="vp">${vis(p,true)}</span><span class="badge">${p.code}</span><span class="cb">${head}<p>${esc(p.sum)}</p>${meta(p)}</span></span></button>`;
- if(k==='stat'){const [n,l]=STAT[p.id];return `<button class="${cls}" data-id="${p.id}" style="--c:${p.c}"><span class="in"><span class="big"><b>${n}</b><span>${l}</span></span><span class="cb">${head}<p>${esc(p.sum)}</p>${meta(p)}</span><span class="ghostc">${p.code}</span></span></button>`}
+ if(k==='poster')return `<button class="${cls}" data-id="${p.id}" style="--c:${p.c}"><span class="in"><span class="vp">${vis(p,true)}</span><span class="badge">${p.code}</span><span class="cb">${head}<p>${esc(p.sum)}</p>${imp(p)}${meta(p)}</span></span></button>`;
+ if(k==='stat'){const [n,l]=STAT[p.id];return `<button class="${cls}" data-id="${p.id}" style="--c:${p.c}"><span class="in"><span class="big"><b>${n}</b><span>${l}</span></span><span class="cb">${head}<p>${esc(p.sum)}</p>${imp(p)}${meta(p)}</span><span class="ghostc">${p.code}</span></span></button>`}
  if(k==='mini')return `<button class="${cls}" data-id="${p.id}" style="--c:${p.c}"><span class="in"><span class="mrow"><span class="th">${vis(p,false)}</span><span class="badge">${p.code}</span></span><span class="cb">${head}<p>${esc(p.sum)}</p>${imp(p)}${meta(p)}</span></span></button>`;
  return `<button class="${cls}" data-id="${p.id}" style="--c:${p.c}"><span class="in"><span class="cv">${frame(p)}<span class="badge">${p.code}</span></span><span class="cb">${head}<p>${esc(p.sum)}</p>${imp(p)}${meta(p)}</span></span></button>`};
 
