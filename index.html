@@ -261,7 +261,7 @@ main{max-width:1260px;margin:0 auto;padding:0 max(4vw,18px) 120px}
 .pagehead .ghost{position:absolute;right:0;top:30px;font:400 clamp(90px,16vw,230px)/1 var(--df);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);pointer-events:none;text-transform:uppercase}
 /* journey orbit: cards scatter → circle → rainbow arc as you scroll (idea from Scroll Morph Hero, rebuilt in plain JS) */
 .orbit{position:relative;height:420vh;margin:6px 0 50px}
-.ostage{position:sticky;top:70px;height:calc(100vh - 86px);min-height:460px;overflow:hidden;border-radius:26px;border:1px solid var(--line);background:radial-gradient(55% 55% at 50% 60%,rgba(123,92,255,.20),transparent 70%),radial-gradient(40% 40% at 20% 20%,rgba(227,36,59,.12),transparent 70%),linear-gradient(160deg,rgba(20,30,62,.92),rgba(9,14,32,.97))}
+.ostage{position:sticky;top:70px;height:calc(100vh - 86px);min-height:460px;overflow:hidden}
 .ocards{position:absolute;inset:0}
 .oc{position:absolute;left:0;top:0;width:var(--w);height:calc(var(--w)*.66);padding:0;border:1px solid rgba(255,255,255,.2);border-radius:10px;overflow:hidden;background:#0b1230;cursor:pointer;box-shadow:0 16px 30px -14px rgba(0,0,0,.8),0 0 24px -8px var(--c);will-change:transform,opacity;transition:box-shadow .3s}
 .oc img,.oc svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none}
@@ -273,7 +273,7 @@ main{max-width:1260px;margin:0 auto;padding:0 max(4vw,18px) 120px}
 .ohint{margin-top:6px;color:var(--gold);font:700 11px 'Plus Jakarta Sans';letter-spacing:.18em;text-transform:uppercase}
 .obar{position:absolute;left:24px;right:24px;bottom:16px;height:3px;background:rgba(255,255,255,.08);border-radius:2px;z-index:2}.obar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:2px}
 .otick{position:absolute;bottom:26px;transform:translateX(-50%);font:700 10px 'Plus Jakarta Sans';letter-spacing:.14em;color:var(--mute);z-index:2}
-@media(max-width:640px){.otick{display:none}.oyear{font-size:52px}.orbit{height:360vh}.ostage{top:60px;height:calc(100vh - 150px);border-radius:18px}.ohint{font-size:10px}}
+@media(max-width:640px){.otick{display:none}.oyear{font-size:52px}.orbit{height:360vh}.ostage{top:60px;height:calc(100vh - 150px)}.ohint{font-size:10px}}
 /* timeline */
 .tlw{position:relative}
 .month{position:relative;display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:30px;padding:38px 0;border-top:1px solid var(--line)}
@@ -569,7 +569,7 @@ video.clip.on{opacity:1}
 </section>
 
 <section class="view" id="v-timeline">
-  <div class="pagehead"><span class="ghost">2021–26</span><div class="eyebrow">Role by role</div><h2 class="d">The <em class="acc">journey</em></h2><p class="lede">From a salary calculator in my first HR internship in 2021 to VR games in 2026, role by role.</p></div>
+  <div class="pagehead"><span class="ghost">2021–26</span><div class="eyebrow">Role by role</div><h2 class="d">The <em class="acc">journey</em></h2><p class="lede">From a salary calculator in my first HR role in 2021 to VR games in 2026, role by role.</p></div>
   <section class="orbit" id="orbit" aria-label="Journey at a glance"><div class="ostage" id="ostage"><div class="ocards" id="ocards"></div><div class="ocenter" id="ocenter"><div class="oyear" id="oyear">2021–26</div><div class="otitle" id="otitle">Every role, every build<small>From a salary calculator to VR games</small></div><div class="ohint" id="ohint">Scroll to travel through the years ↓</div></div><div id="oticks"></div><div class="obar"><i id="obar"></i></div></div></section>
   <div id="tl" class="tlw"></div>
 </section>
@@ -712,7 +712,7 @@ const P=[
 ['aavtr-reports','early','Headcount & Attendance Reports','2022–24','Done','HR reporting at AAVTR Asia: headcount, attendance and onboarding metrics.',['Regular reports on headcount, attendance and onboarding','HR workflows and employee records kept in Workday HCM'],['Excel','Workday HCM']],
 ['aavtr-newjoiner','early','New Joiner Progress Tracker','2022–24','Done','Tracked every new hire through their onboarding milestones.',['Followed 50+ new hires every quarter','Collected documents, completed joining formalities and guided new hires'],['Excel','Onboarding']],
 ['aavtr-sourcing','early','Candidate Sourcing Pipeline','2022–24','Done','A steady flow of qualified candidates for multiple departments.',['Sourced 70+ qualified candidates a week from job portals and internal databases','HR screening and first interviews','Coordinated interview rounds and kept candidates informed'],['Sourcing','Screening']],
-['salary-calc','early','Salary Calculator','2021','Done','A pay calculator built during my HR internship at Karkhana Zinda Tilismath.',['Works out pay from the time and days each person worked','Took the manual maths out of a routine payroll task'],['Payroll','Calculator']],
+['salary-calc','early','Salary Calculator','2021','Done','A pay calculator built during my HR role at Karkhana Zinda Tilismath.',['Works out pay from the time and days each person worked','Took the manual maths out of a routine payroll task'],['Payroll','Calculator']],
 ['seasonal-cards','early','Seasonal Greetings','Winter 2025','Archived','A Christmas card and a Ramadan Kareem greeting, designed during my HR role at Apparel Group (R&B).',['Christmas card design','Ramadan Kareem greeting design'],['Graphic design']]
 ].map(([id,cat,title,date,status,sum,pts,tools,link])=>({id,cat,title,date,status,sum,pts,tools,link}));
 let k={};P.forEach(p=>{k[p.cat]=(k[p.cat]||0)+1;p.code=CATS[p.cat][1]+String(k[p.cat]).padStart(2,'0');p.c=CATS[p.cat][2]});
@@ -818,10 +818,10 @@ const tlItem=p=>`<button data-id="${p.id}" style="--c:${p.c}"><span class="th">$
 const CH=[
  {y:'2026',org:'Emirates Group',role:'Application & Infrastructure Advisor · Mar 2026 – present',note:'Work for the LMS, a new LMS pilot and the teams around them, grouped by stream.',streams:['pilot','lmsx','apps','ops','games','collab']},
  {y:'2026',org:'Side projects',role:'Built in my own time',note:'Games and apps I make to learn new things, from hand tracking to VR.',streams:['personal']},
- {y:'2025',org:'Apparel Group (R&B)',role:'HR Intern · Nov 2025 – Feb 2026',ids:['apparel-jds','apparel-recruit','apparel-templates','apparel-offers','apparel-visa','apparel-buddy','apparel-induction','apparel-exit','apparel-events','seasonal-cards']},
+ {y:'2025',org:'Apparel Group (R&B)',role:'HR · Nov 2025 – Feb 2026',ids:['apparel-jds','apparel-recruit','apparel-templates','apparel-offers','apparel-visa','apparel-buddy','apparel-induction','apparel-exit','apparel-events','seasonal-cards']},
  {y:'2024',org:'GAOTek Inc.',role:'Human Resource Assistant · Jul – Oct 2024',ids:['gaotek-reports','gaotek-records','gaotek-audit']},
  {y:'2022',org:'AAVTR Asia',role:'Junior HR (Apprenticeship) · Dec 2022 – Mar 2024',ids:['aavtr-sourcing','aavtr-newjoiner','aavtr-reports']},
- {y:'2021',org:'Karkhana Zinda Tilismath',role:'HR Intern · Jan – Dec 2021',ids:['salary-calc']}];
+ {y:'2021',org:'Karkhana Zinda Tilismath',role:'HR · Jan – Dec 2021',ids:['salary-calc']}];
 document.getElementById('tl').innerHTML=CH.map(c=>{const body=c.streams?c.streams.map(k=>{const L=P.filter(p=>p.cat===k&&!/^hg-/.test(p.id));return L.length?`<div class="stream" style="--c:${CATS[k][2]}"><h4>${CATS[k][0]}<span>${L.length}</span></h4><div class="tli">${L.map(tlItem).join('')}</div></div>`:''}).join(''):`<div class="tli">${c.ids.map(i=>P.find(p=>p.id===i)).map(tlItem).join('')}</div>`;
 return `<div class="month rv"><h3 class="d">${c.y}<small><b>${c.org}</b><br>${c.role}${c.note?`<br><span class="nt">${c.note}</span>`:''}</small></h3><div>${body}</div></div>`}).join('');
 const TKG=[['Power Platform','#7b5cff',['Power Apps','Power Automate','Power BI','Power Fx','Power Query (M)','DAX','Copilot Studio','AI Builder','SharePoint']],
@@ -937,7 +937,7 @@ const TOUR=[
  ['home','#show','The showreel','My favourite builds, one at a time. Use the arrows, and hover a screenshot to watch the game being played.'],
  ['home','#cases','Featured projects','Three deeper stories: the problem, what I built and the result.'],
  ['work','#chips','All the work','Every project in one place. Filter by area, or search for a tool like Power BI or VR. Tap any card to open it.'],
- ['timeline','#tl','The journey','Role by role, from my first HR internship in 2021 to my current role today.'],
+ ['timeline','#tl','The journey','Role by role, from my first HR role in 2021 to my current role today.'],
  ['about','#career','About me','My career so far, education, languages and certifications.'],
  ['about','#faq','Questions','Quick answers to the things people usually ask.'],
  ['about','#contact','Get in touch','Email is the best way to reach me. Thanks for visiting!']];
@@ -970,7 +970,7 @@ const local=q=>{const n=norm(q);
  if(/study|studied|degree|education|university|mba|bba|college|qualif/.test(n))return ['Huba has an MBA/PGDM in Systems with Business & Data Analysis (2022–2024) and a BBA in Management & Human Resources (2019–2022), both from Osmania University, Hyderabad, plus CIPD Qualifications in Human Resources Management (2024–2026).',[['See About',()=>{location.hash='about'}]]];
  if(/certif|course|licen/.test(n))return ['Huba holds '+CERTS.length+' certifications, including '+CERTS.slice(0,6).map(c=>c[0]).join(', ')+' and more.',[['See them all',()=>{location.hash='about'}]]];
  if(/language|speak|arabic|hindi|urdu/.test(n))return ['Huba speaks English, Hindi and Urdu fluently, and basic Arabic.'];
- if(/experience|career|worked|previous|before|background|history|year/.test(n))return ['Huba has 4+ years across HR and digital: '+JOBS.map(j=>j[0]+' at '+j[1].split(' · ')[0]+' ('+j[2]+')').join('; ')+', plus earlier HR internships.',[['See the career',()=>{location.hash='about'}],['See the journey',()=>{location.hash='timeline'}]]];
+ if(/experience|career|worked|previous|before|background|history|year/.test(n))return ['Huba has 4+ years across HR and digital: '+JOBS.map(j=>j[0]+' at '+j[1].split(' · ')[0]+' ('+j[2]+')').join('; ')+', plus earlier HR roles.',[['See the career',()=>{location.hash='about'}],['See the journey',()=>{location.hash='timeline'}]]];
  if(/what (do|does)|who is|who s|job|role|about (her|huba|you)|do for work|position|title/.test(n))return ['In Huba\'s words: '+FAQ[0][1],[['About Huba',()=>{location.hash='about'}]]];
  if(/tool|skill|software|tech|stack/.test(n))return ['In Huba\'s words: '+FAQ[1][1]];
  if(/cv|resume/.test(n))return ['You can download Huba\'s CV from the About page.',[['Open About',()=>{location.hash='about'}]]];
