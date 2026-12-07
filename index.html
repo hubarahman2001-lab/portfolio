@@ -518,7 +518,7 @@ video.clip.on{opacity:1}
 <section class="view" id="v-home">
   <div class="hero">
     <div>
-      <div class="hi"><img src="images/huba-avatar.jpg" alt="" width="56" height="56"><div><b>Hi, I'm Huba Rahman</b><span>Digital learning · HR tech · Automation · UAE</span></div></div>
+      <div class="hi"><img src="images/huba-avatar.jpg" alt="" width="56" height="56"><div><b>Hi, I'm Huba Rahman</b><span><em class="acc">Emirates Group</em> · Digital learning &amp; HR tech · UAE</span></div></div>
       <h1 class="d"><span class="ln"><span>I build the tools</span></span><span class="ln"><span>behind <em class="acc">learning</em></span></span><span class="ln"><span>&amp; HR teams</span></span></h1>
       <p class="lede">Power Apps, automations and dashboards that take manual work off people's plates, and learning games people actually want to play. Backed by 4+ years in HR and an MBA in business &amp; data analysis.</p>
       <p class="open"><span class="pulse" aria-hidden="true"></span><b>Open to new roles</b><span>Digital learning, HR tech &amp; L&amp;D · UAE</span></p>
@@ -575,7 +575,7 @@ video.clip.on{opacity:1}
 </section>
 
 <section class="view" id="v-about">
-  <div class="pagehead hello"><span class="ghost">Hello</span><div class="me"><img src="images/huba-avatar.jpg" alt="Illustrated portrait of Huba Rahman"><i></i></div><div class="eyebrow">About</div><h2 class="d">Hi, I'm <em class="acc">Huba</em></h2><p class="lede">Application &amp; Infrastructure Advisor in Dubai. An HR professional and MBA graduate in Systems and HR, with 4+ years across HR operations, digital learning systems and data analytics.</p></div>
+  <div class="pagehead hello"><span class="ghost">Hello</span><div class="me"><img src="images/huba-avatar.jpg" alt="Illustrated portrait of Huba Rahman"><i></i></div><div class="eyebrow">About</div><h2 class="d">Hi, I'm <em class="acc">Huba</em></h2><p class="lede">At <em class="acc">Emirates Group</em> in Dubai, on the Digital Experience team (Application &amp; Infrastructure Advisor). An HR professional and MBA graduate in Systems and HR, with 4+ years across HR operations, digital learning systems and data analytics.</p></div>
   <div class="two">
     <div class="panel"><h3 class="d">What I do</h3>
       <p>I look after the digital learning platforms for a global workforce: designing and running them, analysing how people use them, and automating the work around them.</p>
@@ -713,7 +713,7 @@ const P=[
 ['aavtr-newjoiner','early','New Joiner Progress Tracker','2022–24','Done','Tracked every new hire through their onboarding milestones.',['Followed 50+ new hires every quarter','Collected documents, completed joining formalities and guided new hires'],['Excel','Onboarding']],
 ['aavtr-sourcing','early','Candidate Sourcing Pipeline','2022–24','Done','A steady flow of qualified candidates for multiple departments.',['Sourced 70+ qualified candidates a week from job portals and internal databases','HR screening and first interviews','Coordinated interview rounds and kept candidates informed'],['Sourcing','Screening']],
 ['salary-calc','early','Salary Calculator','2021','Done','A pay calculator built during my HR internship at Karkhana Zinda Tilismath.',['Works out pay from the time and days each person worked','Took the manual maths out of a routine payroll task'],['Payroll','Calculator']],
-['seasonal-cards','early','Seasonal Greetings','Winter 2025','Archived','A Christmas card and a Ramadan Kareem greeting, designed during my HR internship at Apparel Group (R&B).',['Christmas card design','Ramadan Kareem greeting design'],['Graphic design']]
+['seasonal-cards','early','Seasonal Greetings','Winter 2025','Archived','A Christmas card and a Ramadan Kareem greeting, designed during my HR role at Apparel Group (R&B).',['Christmas card design','Ramadan Kareem greeting design'],['Graphic design']]
 ].map(([id,cat,title,date,status,sum,pts,tools,link])=>({id,cat,title,date,status,sum,pts,tools,link}));
 let k={};P.forEach(p=>{k[p.cat]=(k[p.cat]||0)+1;p.code=CATS[p.cat][1]+String(k[p.cat]).padStart(2,'0');p.c=CATS[p.cat][2]});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -869,10 +869,10 @@ document.getElementById('toolkit').innerHTML=TKG.map(([g,c,a])=>`<div class="tkg
 /* career */
 const JOBS=[
 ['Application & Infrastructure Advisor','Emirates Group · UAE','Mar 2026 – Present',['Run and improve the digital learning platforms for a global workforce, with the production teams','Analyse platform performance, engagement and efficiency to drive improvements','Manage the shared learning inbox and automate inbox, tracking and reporting work','Build Power BI and Excel dashboards for requests, workflow trends and performance'],'#e3243b',1],
-['HR Intern','Apparel Group (R&B) · UAE','Nov 2025 – Feb 2026',['Wrote job descriptions and postings; screened 70+ profiles a week and coordinated 20+ interviews a month','Prepared offer letters and contracts, and built interview and email templates','Built Excel recruitment trackers, cutting data retrieval time by 20%','Handled visa documents with the PRO team, ran inductions and a New Joiner Buddy tracker','Ran exit interviews and leaver checklists','Organised Ramadan, National Day, Fitness 30x30, Best Place to Work and monthly birthday events'],'#d16ba5'],
+['HR','Apparel Group (R&B) · UAE','Nov 2025 – Feb 2026',['Wrote job descriptions and postings; screened 70+ profiles a week and coordinated 20+ interviews a month','Prepared offer letters and contracts, and built interview and email templates','Built Excel recruitment trackers, cutting data retrieval time by 20%','Handled visa documents with the PRO team, ran inductions and a New Joiner Buddy tracker','Ran exit interviews and leaver checklists','Organised Ramadan, National Day, Fitness 30x30, Best Place to Work and monthly birthday events'],'#d16ba5'],
 ['Human Resource Assistant','GAOTek Inc. · India','Jul 2024 – Oct 2024',['Managed HR records for 500+ employees in Oracle Autonomous Database','Produced 5 weekly HR reports with SQL, Excel and Oracle','Supported internal audits with 100% compliance'],'#7b5cff'],
 ['Junior HR (Apprenticeship)','AAVTR Asia · India','Dec 2022 – Mar 2024',['Sourced 70+ candidates a week and ran first interviews','Tracked onboarding for 50+ new hires a quarter','Processed HR workflows and reports in Workday HCM'],'#58d3c8']];
-const EARLY=[['Junior HR','Younity.in · India','Jul – Oct 2022'],['HR Intern','Karkhana Zinda Tilismath · India','Jan – Dec 2021'],['HR Intern','BlackBuck · India','May – Oct 2020']];
+const EARLY=[['Junior HR','Younity.in · India','Jul – Oct 2022'],['HR','Karkhana Zinda Tilismath · India','Jan – Dec 2021'],['HR','BlackBuck · India','May – Oct 2020']];
 document.getElementById('career').innerHTML=JOBS.map(([t,o,w,pts,c,now])=>`<article class="job rv${now?' now':''}" style="--c:${c}"><header><h4>${t}${now?'<span class="now-tag">NOW</span>':''}</h4><span class="when">${w}</span></header><p class="org">${o}</p><ul>${pts.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('')+`<div class="small-jobs rv">${EARLY.map(([t,o,w])=>`<article class="job"><header><h4>${t}</h4></header><p class="org">${o}</p><span class="when">${w}</span></article>`).join('')}</div>`;
 document.getElementById('edu').innerHTML=[['CIPD Qualifications','Human Resources Management','CIPD · Oct 2024 – Jan 2026'],['MBA / PGDM','Systems with Business & Data Analysis','Osmania University, Hyderabad · 2022–2024'],['BBA','Management & Human Resources','Osmania University, Hyderabad · 2019–2022']].map(([d,f,u])=>`<div class="edu"><b>${d}</b>${f}<br><span>${u}</span></div>`).join('');
 document.getElementById('lang').innerHTML=[['English',5],['Hindi',5],['Urdu',5],['Arabic',2]].map(([l,n])=>`<div class="lang"><b>${l}</b><span class="meter">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span></div>`).join('');
@@ -1130,44 +1130,76 @@ if(/github\.io$/.test(location.hostname)){const s=document.createElement('script
 document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{location.hash='work';setTimeout(()=>{const c=document.querySelector(`#chips [data-c="${b.dataset.c}"]`);if(c)c.click();const g=document.getElementById('chips');g&&g.scrollIntoView({block:'start'})},120)}));
 </script>
 <script>
-/* chibi — a shimeji: walks the bottom, climbs the walls, crosses the top and falls. Grab her anytime. */
+/* chibi — a full shimeji: perches on the planet, jumps off, walks, climbs walls, crawls the ceiling, sits on cards. Grab her anytime. */
 (function(){
   const w=document.querySelector('.chibiwrap'); if(!w) return;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rc=document.getElementById('chibireact');let rct;
-  let W,H,cw,ch;const measure=()=>{W=innerWidth;H=innerHeight;cw=w.offsetWidth;ch=cw*465/364;};measure();
-  const nav=document.querySelector('.nav'),S=0.8,PADw=26;
-  const bar=()=>{if(!nav)return null;const r=nav.getBoundingClientRect();return r.top>H*0.6?r:null;};
-  const FL=()=>{const r=bar();return Math.round(r?r.top-ch+6:H-ch-8);};
-  const XL=()=>{const r=bar();return Math.round(r?r.left-PADw:-PADw);};
-  const XR=()=>{const r=bar();return Math.round(r?r.right-cw+PADw:W-cw+PADw);};
-  let x=(XL()+XR())/2,y=FL(),face=1,st='walk',vy=0,spin=0,next=4000;
-  let drag=false,gx=0,gy=0,lx=0,ly=0,mvx=0,moved=0,downT=0;
+  const nav=document.querySelector('.nav'),orb=document.getElementById('orb'),veil=document.getElementById('veil'),sheet=document.getElementById('sheet');
+  const CW=466,CHc=628;
+  const M={stand:[.322,.676,.296,.998],walk1:[.249,.749,.303,.998],walk2:[.322,.676,.306,.998],walk3:[.247,.749,.304,.998],walk4:[.322,.676,.301,.998],climb1:[.232,.766,.21,.998],climb2:[.23,.768,.209,.998],ceiling1:[.004,.991,.533,.998],ceiling2:[0,.998,.53,.998],sit:[.247,.749,.338,.998],sitedge:[.281,.715,.339,.998],sleep:[.21,.785,.307,.998],dangle:[.275,.721,.18,.998],fall:[.032,.964,.366,.998],grab:[.219,.777,0,.998]};
+  Object.keys(M).forEach(n=>{const i=new Image();i.src='images/poses/'+n+'.png';});
+  const img=w.querySelector('.chibi');let pose='';const setimg=n=>{if(n!==pose){pose=n;img.src='images/poses/'+n+'.png';}};
+  let W,H,cw,ch;const measure=()=>{W=innerWidth;H=innerHeight;cw=w.offsetWidth;ch=cw*CHc/CW;};measure();
+  let x=W/2,y=H/2,face=1,st='perch',vx=0,vy=0,spin=0,wf=0,wft=0,cf=0,cft=0,cy=0,ccx=0,cdir=1,wall=1,next=0,started=false;
+  let drag=false,gx=0,gy=0,lx=0,ly=0,mvx=0,mvy=0,moved=0,downT=0;
+  const m=()=>M[pose],WF=['walk1','walk2','walk3','walk4'];
+  const floorY=()=>{const r=nav&&nav.getBoundingClientRect();return r&&r.top>H*0.6?r.top:H-4;};
+  const draw=(rot,dy)=>{w.style.transform='translate('+Math.round(x)+'px,'+Math.round(y+(dy||0))+'px) rotate('+(rot||0)+'deg) scaleX('+face+')';};
   const pop=i=>{if(!rc)return;rc.style.backgroundImage="url(images/faces/f"+i+".png)";rc.classList.add('show');clearTimeout(rct);rct=setTimeout(()=>rc.classList.remove('show'),1000);};
-  const draw=(rot,sc,dy)=>{w.style.transform='translate('+x+'px,'+(y+(dy||0))+'px) rotate('+(rot||0)+'deg) scaleX('+face+')'+(sc?' scale('+sc+')':'');};draw();
-  const img=w.querySelector('.chibi');
-  const P={w0:'images/poses/walk1.png',w1:'images/poses/walk2.png',c:'images/poses/climb.png',s:'images/poses/sit.png',f:'images/poses/fall.png'};
-  Object.values(P).forEach(s=>{const i=new Image();i.src=s;});
-  let cur='',wf=0,wft=0;const setimg=s=>{if(s!==cur){cur=s;img.src=s;}};
-  w.addEventListener('pointerdown',e=>{drag=true;try{w.setPointerCapture(e.pointerId);}catch(_){}
-    gx=e.clientX-x;gy=e.clientY-y;lx=e.clientX;ly=e.clientY;moved=0;downT=e.timeStamp;w.style.cursor='grabbing';e.preventDefault();});
-  w.addEventListener('pointermove',e=>{if(!drag)return;x=e.clientX-gx;y=e.clientY-gy;mvx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(mvx)+Math.abs(e.clientY-ly);ly=e.clientY;if(Math.abs(mvx)>.3)face=mvx<0?-1:1;draw(Math.max(-16,Math.min(16,mvx*2)),1.06);});
+  addEventListener('pointerdown',()=>{started=true;},true);
+  w.addEventListener('pointerdown',e=>{drag=true;started=true;try{w.setPointerCapture(e.pointerId);}catch(_){}
+    gx=e.clientX-x;gy=e.clientY-y;lx=e.clientX;ly=e.clientY;mvx=mvy=moved=0;downT=e.timeStamp;w.style.cursor='grabbing';e.preventDefault();});
+  w.addEventListener('pointermove',e=>{if(!drag)return;x=e.clientX-gx;y=e.clientY-gy;mvx=e.clientX-lx;mvy=e.clientY-ly;lx=e.clientX;ly=e.clientY;moved+=Math.abs(mvx)+Math.abs(mvy);if(Math.abs(mvx)>.4)face=mvx<0?-1:1;setimg('dangle');draw(Math.max(-14,Math.min(14,mvx*1.5)));});
   const drop=e=>{if(!drag)return;drag=false;try{w.releasePointerCapture(e.pointerId);}catch(_){}w.style.cursor='grab';
-    if(moved<6&&e.timeStamp-downT<450){if(window.startTour)startTour();return;}st='fall';vy=0;spin=0;};
+    if(moved<6&&e.timeStamp-downT<450){if(window.startTour)startTour();return;}
+    vx=Math.max(-26,Math.min(26,mvx*.6));vy=Math.max(-24,Math.min(24,mvy*.6));st='fall';spin=0;};
   w.addEventListener('pointerup',drop);w.addEventListener('pointercancel',drop);
   const tb=document.getElementById('tourbtn');if(tb)tb.onclick=()=>window.startTour&&startTour();
   let hb=0;document.addEventListener('pointerover',e=>{if(reduce||drag)return;const c=e.target.closest&&e.target.closest('.rc,.case,.slide');if(!c||performance.now()-hb<3500)return;hb=performance.now();pop(9);});
-  addEventListener('resize',()=>{measure();x=Math.max(XL(),Math.min(XR(),x));if(st!=='fall')y=FL();draw();});
-  if(reduce){y=FL();setimg(P.w0);draw();return;}
+  addEventListener('resize',measure);
+  if(reduce){setimg('stand');const mm=m();x=W/2-(mm[0]+mm[1])/2*cw;y=floorY()-mm[3]*ch;draw();return;}
   requestAnimationFrame(function tick(ts){
+    const modal=veil&&veil.classList.contains('on');
+    if(modal&&st!=='card'&&!drag){st='card';w.style.zIndex='55';}
+    if(!modal&&st==='card'){st='fall';vx=vy=spin=0;w.style.zIndex='';}
     if(!drag){
-      if(st==='walk'){x+=face*S;y=FL();
-        if(x<=XL()){x=XL();if(Math.random()<.5){st='sit';next=ts+2500+Math.random()*3500;}else face=1;}
-        else if(x>=XR()){x=XR();if(Math.random()<.5){st='sit';next=ts+2500+Math.random()*3500;}else face=-1;}
-        if(ts-wft>180){wf^=1;wft=ts;}setimg(wf?P.w1:P.w0);draw(0,0,wf?-3:0);
-      }else if(st==='sit'){y=FL();if(ts>next){st='walk';face=x<(XL()+XR())/2?1:-1;}setimg(P.s);draw(0);
-      }else if(st==='fall'){vy=Math.min(vy+.7,18);y+=vy;spin+=vy*.8;
-        if(y>=FL()){y=FL();x=Math.max(XL(),Math.min(XR(),x));st='walk';spin=0;next=ts+1200;face=Math.random()<.5?1:-1;}setimg(P.f);draw(spin);
+      let mm;
+      if(st==='perch'){
+        const r=orb&&orb.getBoundingClientRect();
+        if(!r||started||r.bottom<40){st='jump';setimg('grab');mm=m();vy=-13;vx=(W*0.5-x)/55;face=vx>=0?1:-1;}
+        else{setimg('sit');mm=m();x=r.left+r.width/2-(mm[0]+mm[1])/2*cw;y=r.top+r.height*0.16-mm[3]*ch;draw(0,Math.sin(ts/600)*2);}
+      }else if(st==='jump'){
+        setimg(vy<0?'grab':'fall');mm=m();vy+=.7;y+=vy;x+=vx;
+        if(vy>0&&y+mm[3]*ch>=floorY()){y=floorY()-mm[3]*ch;st='walk';vx=0;next=ts+900;}else draw(0);
+      }else if(st==='walk'){
+        if(ts-wft>120){wf=(wf+1)%4;wft=ts;}setimg(WF[wf]);mm=m();
+        x+=face*1.3;y=floorY()-mm[3]*ch;
+        if(x+mm[1]*cw>=W-2&&face>0){wall=1;cy=floorY();st='climb';face=1;}
+        else if(x+mm[0]*cw<=2&&face<0){wall=-1;cy=floorY();st='climb';face=-1;}
+        else if(ts>next){next=ts+2600+Math.random()*4200;const r=Math.random();if(r<.22){st='sit';next=ts+2600+Math.random()*3000;}else if(r<.3){st='sleep';next=ts+4000+Math.random()*4000;}else if(r<.5)face=-face;}
+        draw(0);
+      }else if(st==='climb'){
+        if(ts-cft>170){cf^=1;cft=ts;}setimg(cf?'climb2':'climb1');mm=m();
+        cy-=2.2;x=wall>0?(W-2)-mm[1]*cw:2-mm[0]*cw;y=cy-mm[3]*ch;
+        if(y+mm[2]*ch<=3){st='ceil';cdir=wall>0?-1:1;ccx=wall>0?W-2:2;next=ts+2600+Math.random()*3000;}
+        draw(0);
+      }else if(st==='ceil'){
+        if(ts-cft>170){cf^=1;cft=ts;}setimg(cf?'ceiling2':'ceiling1');mm=m();
+        ccx+=cdir*1.6;face=cdir>0?1:-1;x=ccx-(mm[0]+mm[1])/2*cw;y=3-mm[2]*ch;
+        if(ccx<W*0.1||ccx>W*0.9||ts>next){st='fall';vx=cdir*1.2;vy=0;spin=0;}
+        draw(0);
+      }else if(st==='fall'){
+        setimg('fall');mm=m();vy=Math.min(vy+.7,22);y+=vy;x+=vx;vx*=.99;spin+=vy*.5;
+        if(x+mm[0]*cw<2){x=2-mm[0]*cw;vx=Math.abs(vx)*.5;}else if(x+mm[1]*cw>W-2){x=W-2-mm[1]*cw;vx=-Math.abs(vx)*.5;}
+        if(y+mm[3]*ch>=floorY()){y=floorY()-mm[3]*ch;st='walk';spin=0;vx=0;face=Math.random()<.5?1:-1;next=ts+1000;}
+        draw(spin);
+      }else if(st==='sit'||st==='sleep'){
+        setimg(st);mm=m();y=floorY()-mm[3]*ch;
+        if(ts>next){st='walk';face=Math.random()<.5?1:-1;}draw(0);
+      }else if(st==='card'){
+        setimg('sitedge');mm=m();const r=sheet&&sheet.getBoundingClientRect();
+        if(r){x=r.left+r.width*0.28-(mm[0]+mm[1])/2*cw;y=r.top-mm[3]*ch;face=1;draw(0,Math.sin(ts/700)*2);}
       }
     }
     requestAnimationFrame(tick);
