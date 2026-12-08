@@ -104,9 +104,9 @@ main{max-width:1440px;margin:0 auto;padding:0 max(3vw,18px) 120px}
 @keyframes float{50%{transform:translateY(-10px)}}
 .yr{position:absolute;right:0;bottom:1%;font:400 clamp(60px,8vw,120px)/1 var(--df);color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.2)}
 /* hero chibi — a little astronaut-you floating by the planet */
-.chibiwrap{position:fixed;z-index:40;width:108px;aspect-ratio:466/628;transform-origin:50% 88%;pointer-events:auto;cursor:grab;will-change:transform}
+.chibiwrap{position:fixed;z-index:40;width:108px;transform-origin:50% 88%;pointer-events:auto;cursor:grab;will-change:transform}
 .cglow{display:none}
-.chibi{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(5,6,22,.5)) drop-shadow(0 2px 4px rgba(0,0,0,.4));opacity:0;transition:opacity .08s linear}
+.chibi{position:relative;width:100%;display:block;filter:drop-shadow(0 10px 12px rgba(5,6,22,.5)) drop-shadow(0 2px 4px rgba(0,0,0,.4))}
 @keyframes chibifloat{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-11px) rotate(1.6deg)}}
 @media(prefers-reduced-motion:reduce){.chibi{animation:none}}
 /* marquee */
@@ -515,7 +515,7 @@ video.clip.on{opacity:1}
 @media(max-width:640px){.scene{margin-bottom:34px}}@media(max-width:360px){.hero h1{font-size:clamp(30px,11.5vw,44px)}}.launchf .vp video{width:100%;height:100%;object-fit:cover;display:block;background:#000}.lv{background:var(--c,#e11d48);color:#fff;border-radius:999px;padding:2px 9px;font-weight:700;font-size:.85em;letter-spacing:.02em}</style>
 </head>
 <body>
-<div class="chibiwrap"><span class="cglow"></span><img class="chibi" src="images/poses/walk1.png" alt=""><img class="chibi" aria-hidden="true" alt=""><span class="react" id="chibireact" aria-hidden="true"></span></div>
+<div class="chibiwrap"><span class="cglow"></span><img class="chibi" src="images/poses/walk1.png" alt=""><span class="react" id="chibireact" aria-hidden="true"></span></div>
 <canvas id="sky" aria-hidden="true"></canvas><div class="aura"></div><div class="glow"></div><div class="grain"></div>
 <header class="top">
   <a class="logo" href="#home"><i></i><span>HUBA<b>.</b> RAHMAN</span></a>
@@ -1147,20 +1147,20 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
   const CW=466,CHc=628;
   const M={stand:[.322,.676,.296,.998],walk1:[.249,.749,.303,.998],walk2:[.322,.676,.306,.998],walk3:[.247,.749,.304,.998],walk4:[.322,.676,.301,.998],climb1:[.232,.766,.21,.998],climb2:[.23,.768,.209,.998],ceiling1:[.004,.991,.533,.998],ceiling2:[0,.998,.53,.998],sit:[.247,.749,.338,.998],sitedge:[.281,.715,.339,.998],sleep:[.21,.785,.307,.998],dangle:[.275,.721,.18,.998],fall:[.032,.964,.366,.998],grab:[.219,.777,0,.998]};
   Object.keys(M).forEach(n=>{const i=new Image();i.src='images/poses/'+n+'.png';});
-  const imgs=w.querySelectorAll('.chibi');let pose='',front=0;const setimg=n=>{if(n===pose)return;pose=n;const bk=1-front;imgs[bk].src='images/poses/'+n+'.png';imgs[bk].style.opacity=1;imgs[front].style.opacity=0;front=bk;};
+  const img=w.querySelector('.chibi');let pose='';const setimg=n=>{if(n!==pose){pose=n;img.src='images/poses/'+n+'.png';}};
   let W,H,cw,ch;const measure=()=>{W=innerWidth;H=innerHeight;cw=w.offsetWidth;ch=cw*CHc/CW;};measure();
   let x=W/2,y=H/2,face=1,st='perch',vx=0,vy=0,spin=0,wf=0,wft=0,cf=0,cft=0,cy=0,ccx=0,cdir=1,wall=1,next=0,started=false;
   let drag=false,gx=0,gy=0,lx=0,ly=0,mvx=0,mvy=0,moved=0,downT=0,pst='',expT=0,mission=false,missionT=6000,hangT=0;
   const EXP={climb:12,fall:15,sit:8,sleep:6,jump:1,card:9};
   const m=()=>M[pose],WF=['walk1','walk2','walk3','walk4'];
   const floorY=()=>{const r=nav&&nav.getBoundingClientRect();return r&&r.top>H*0.6?r.top:H-4;};
-  let faceR=1;const draw=(rot,dy)=>{faceR+=(face-faceR)*0.3;w.style.transform='translate('+Math.round(x)+'px,'+Math.round(y+(dy||0))+'px) rotate('+(rot||0)+'deg) scaleX('+faceR.toFixed(3)+')';};
+  const draw=(rot,dy)=>{w.style.transform='translate('+x.toFixed(1)+'px,'+(y+(dy||0)).toFixed(1)+'px) rotate('+(rot||0)+'deg) scaleX('+face+')';};
   const clampx=()=>{const mm=m(),bl=face>0?x+mm[0]*cw:x+(1-mm[1])*cw,br=face>0?x+mm[1]*cw:x+(1-mm[0])*cw;if(bl<2)x+=2-bl;else if(br>W-2)x-=br-(W-2);};
   const pop=i=>{if(!rc)return;rc.style.backgroundImage="url(images/faces/f"+i+".png)";rc.classList.add('show');clearTimeout(rct);rct=setTimeout(()=>rc.classList.remove('show'),1000);};
   addEventListener('pointerdown',()=>{started=true;},true);
   w.addEventListener('pointerdown',e=>{drag=true;started=true;try{w.setPointerCapture(e.pointerId);}catch(_){}
     gx=e.clientX-x;gy=e.clientY-y;lx=e.clientX;ly=e.clientY;mvx=mvy=moved=0;downT=e.timeStamp;w.style.cursor='grabbing';pop(5);e.preventDefault();});
-  w.addEventListener('pointermove',e=>{if(!drag)return;x=e.clientX-gx;y=e.clientY-gy;mvx=e.clientX-lx;mvy=e.clientY-ly;lx=e.clientX;ly=e.clientY;moved+=Math.abs(mvx)+Math.abs(mvy);if(Math.abs(mvx)>.4)face=mvx<0?-1:1;setimg('dangle');draw(Math.max(-14,Math.min(14,mvx*1.5)));});
+  w.addEventListener('pointermove',e=>{if(!drag)return;x=e.clientX-gx;y=e.clientY-gy;mvx=e.clientX-lx;mvy=e.clientY-ly;lx=e.clientX;ly=e.clientY;moved+=Math.abs(mvx)+Math.abs(mvy);if(Math.abs(mvx)>.4)face=mvx<0?-1:1;});
   const drop=e=>{if(!drag)return;drag=false;try{w.releasePointerCapture(e.pointerId);}catch(_){}w.style.cursor='grab';
     if(moved<6&&e.timeStamp-downT<450){if(window.startTour)startTour();return;}
     vx=Math.max(-26,Math.min(26,mvx*.6));vy=Math.max(-24,Math.min(24,mvy*.6));st='fall';spin=0;w.style.transformOrigin='';};
@@ -1173,7 +1173,8 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
     const modal=veil&&veil.classList.contains('on');
     if(modal&&st!=='card'&&!drag){st='card';w.style.zIndex='55';}
     if(!modal&&st==='card'){st='fall';vx=vy=spin=0;w.style.zIndex='';}
-    if(!drag){
+    if(drag){setimg(Math.sin(ts/150)>0?'dangle':'grab');draw(Math.sin(ts/46)*13+Math.max(-10,Math.min(10,mvx*.5)),Math.sin(ts/88)*3);}
+    else{
       let mm;
       if(st==='perch'){
         const r=orb&&orb.getBoundingClientRect();
@@ -1204,7 +1205,7 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
       }else if(st==='hang'){
         setimg('grab');mm=m();x=ccx-(mm[0]+mm[1])/2*cw;y=3-mm[2]*ch;face=1;
         if(ts>hangT){st='fall';w.style.transformOrigin='';vx=0;vy=0;spin=0;}
-        clampx();draw(Math.sin(ts/260)*6);
+        clampx();draw(Math.sin(ts/85)*14,-Math.abs(Math.sin(ts/150))*5);
       }else if(st==='fall'){
         setimg('fall');mm=m();vy=Math.min(vy+.7,22);y+=vy;x+=vx;vx*=.99;spin+=vy*.5;
         if(x+mm[0]*cw<2){x=2-mm[0]*cw;vx=Math.abs(vx)*.5;}else if(x+mm[1]*cw>W-2){x=W-2-mm[1]*cw;vx=-Math.abs(vx)*.5;}
