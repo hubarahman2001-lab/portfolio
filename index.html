@@ -1200,14 +1200,21 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
         if(y+mm[2]*ch<=3){st='ceil';cdir=wall>0?-1:1;ccx=wall>0?W-2:2;next=ts+2600+Math.random()*3000;}
         draw(0);
       }else if(st==='ceil'){
-        if(ts-cft>150){cf=(cf+1)%4;cft=ts;}setimg('ceiling'+(cf+1));mm=m();
+        setimg('ceiling1');mm=m();
         ccx+=cdir*2.0;face=cdir>0?-1:1;x=ccx-(mm[0]+mm[1])/2*cw;y=3-mm[2]*ch;
-        if((cdir<0&&ccx<W*0.1)||(cdir>0&&ccx>W*0.9)||ts>next){st='hang';hangT=ts+1400+Math.random()*1300;w.style.transformOrigin='50% 4%';}
+        if((cdir<0&&ccx<W*0.08)||(cdir>0&&ccx>W*0.92)){wall=cdir<0?-1:1;
+          if(Math.random()<0.34){st='hang';hangT=ts+1300+Math.random()*1200;w.style.transformOrigin='50% 4%';}
+          else{st='climbdn';cy=100;face=wall>0?1:-1;}}
         clampx();draw(0);
       }else if(st==='hang'){
         if(ts-cft>160){cf=(cf+1)%4;cft=ts;}setimg('hang'+(cf+1));mm=m();x=ccx-(mm[0]+mm[1])/2*cw;y=3-mm[2]*ch;face=1;
         if(ts>hangT){st='fall';w.style.transformOrigin='';vx=0;vy=0;spin=0;}
         clampx();draw(Math.sin(ts/420)*5);
+      }else if(st==='climbdn'){
+        if(ts-cft>130){cf=(cf+1)%4;cft=ts;}setimg('climb'+(cf+1));mm=m();
+        cy+=2.8;x=wall>0?(W-2)-mm[1]*cw:2-mm[0]*cw;y=cy-mm[3]*ch;
+        if(cy>=floorY()){cy=floorY();st='walk';face=wall>0?-1:1;next=ts+900;}
+        draw(0);
       }else if(st==='fall'){
         setimg('fall');mm=m();vy=Math.min(vy+.7,22);y+=vy;x+=vx;vx*=.99;spin+=vy*.5;
         if(x+mm[0]*cw<2){x=2-mm[0]*cw;vx=Math.abs(vx)*.5;}else if(x+mm[1]*cw>W-2){x=W-2-mm[1]*cw;vx=-Math.abs(vx)*.5;}
