@@ -438,8 +438,12 @@ video.clip.on{opacity:1}
 .tour{overflow:visible}
 .tguide{position:absolute;left:8px;bottom:calc(100% - 14px);width:82px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55));animation:tbob 3.2s ease-in-out infinite;pointer-events:none}
 @keyframes tbob{50%{transform:translateY(-7px) rotate(-2deg)}}
-.react{position:absolute;left:50%;top:-16%;width:48%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#fff6ee center/118% no-repeat;border:3px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.45);opacity:0;scale:.3;transition:opacity .18s,scale .3s cubic-bezier(.2,1.7,.4,1);pointer-events:none}
-.react.show{opacity:1;scale:1}
+.react{position:absolute;left:46.8%;top:20%;width:82%;aspect-ratio:455/648;transform:translateX(-50%);background:center top/contain no-repeat;opacity:0;transition:opacity .14s;pointer-events:none;z-index:3}
+.react.show{opacity:1}
+.shmenu{position:fixed;z-index:60;background:rgba(13,21,48,.97);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 20px 50px -12px rgba(0,0,0,.7);display:none;min-width:156px;backdrop-filter:blur(10px)}
+.shmenu.on{display:block}
+.shmenu button{display:block;width:100%;background:none;border:0;color:var(--ink);font:600 13.5px 'Plus Jakarta Sans';padding:10px 13px;border-radius:8px;cursor:pointer;text-align:left}
+.shmenu button:hover{background:rgba(255,255,255,.09)}
 .tmood{position:absolute;right:16px;top:-30px;width:56px;height:56px;border-radius:50%;background:#fff6ee center/120% no-repeat;border:3px solid var(--gold);box-shadow:0 8px 18px rgba(0,0,0,.5)}
 .tstep{color:var(--gold);font:700 11px 'Plus Jakarta Sans';letter-spacing:.16em;text-transform:uppercase}
 .tour h4{margin:6px 0 6px;font:400 30px/1 var(--df);text-transform:uppercase}.tour p{margin:0 0 14px;color:var(--soft)}
@@ -516,7 +520,7 @@ video.clip.on{opacity:1}
 @media(max-width:640px){.scene{margin-bottom:34px}}@media(max-width:360px){.hero h1{font-size:clamp(30px,11.5vw,44px)}}.launchf .vp video{width:100%;height:100%;object-fit:cover;display:block;background:#000}.lv{background:var(--c,#e11d48);color:#fff;border-radius:999px;padding:2px 9px;font-weight:700;font-size:.85em;letter-spacing:.02em}</style>
 </head>
 <body>
-<div class="chibiwrap"><span class="cglow"></span><img class="chibi" src="images/poses/walk1.png" alt=""><span class="react" id="chibireact" aria-hidden="true"></span></div>
+<div class="chibiwrap"><span class="cglow"></span><img class="chibi" src="images/poses/walk1.png" alt=""><span class="react" id="chibireact" aria-hidden="true"></span></div><div class="shmenu" id="shmenu"></div>
 <canvas id="sky" aria-hidden="true"></canvas><div class="aura"></div><div class="glow"></div><div class="grain"></div>
 <header class="top">
   <a class="logo" href="#home"><i></i><span>HUBA<b>.</b> RAHMAN</span></a>
@@ -1151,7 +1155,7 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
   const img=w.querySelector('.chibi');let pose='';const setimg=n=>{if(n!==pose){pose=n;img.src='images/poses/'+n+'.png';}};
   let W,H,cw,ch;const measure=()=>{W=innerWidth;H=innerHeight;cw=w.offsetWidth;ch=cw*CHc/CW;};measure();
   let x=W/2,y=H/2,face=1,st='perch',vx=0,vy=0,spin=0,wf=0,wft=0,cf=0,cft=0,cy=0,ccx=0,cdir=1,wall=1,next=0,started=false;
-  let drag=false,gx=0,gy=0,lx=0,ly=0,mvx=0,mvy=0,moved=0,downT=0,pst='',expT=0,mission=false,missionT=6000,hangT=0,fromWall=false;
+  let drag=false,gx=0,gy=0,lx=0,ly=0,mvx=0,mvy=0,moved=0,downT=0,pst='',expT=0,mission=false,missionT=6000,hangT=0,fromWall=false,forced=false,exprEnd=0,lpT=0;
   const EXP={climb:12,fall:15,sit:8,sleep:6,jump:1,card:9};
   const m=()=>M[pose],WF=['walk1','walk2','walk3','walk4','walk5','walk6','walk7','walk8'];
   const floorY=()=>{const r=nav&&nav.getBoundingClientRect();return r&&r.top>H*0.6?r.top:H-4;};
@@ -1159,17 +1163,25 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
   const draw=(rot,dy)=>{w.style.transform='translate('+x.toFixed(1)+'px,'+(y+(dy||0)).toFixed(1)+'px) rotate('+(rot||0)+'deg) scaleX('+face+')';};
   const clampx=()=>{const mm=m(),bl=face>0?x+mm[0]*cw:x+(1-mm[1])*cw,br=face>0?x+mm[1]*cw:x+(1-mm[0])*cw;if(bl<2)x+=2-bl;else if(br>W-2)x-=br-(W-2);};
   const pop=i=>{if(!rc)return;rc.style.backgroundImage="url(images/faces/f"+i+".png)";rc.classList.add('show');clearTimeout(rct);rct=setTimeout(()=>rc.classList.remove('show'),1000);};
-  addEventListener('pointerdown',()=>{started=true;},true);
+  addEventListener('pointerdown',()=>{started=true;forced=false;},true);
   if(orb)orb.addEventListener('click',()=>{st='perch';started=false;w.style.transformOrigin='';});
-  w.addEventListener('pointerdown',e=>{drag=true;started=true;try{w.setPointerCapture(e.pointerId);}catch(_){}
-    gx=e.clientX-x;gy=e.clientY-y;lx=e.clientX;ly=e.clientY;mvx=mvy=moved=0;downT=e.timeStamp;w.style.cursor='grabbing';pop(5);e.preventDefault();});
-  w.addEventListener('pointermove',e=>{if(!drag)return;x=e.clientX-gx;y=e.clientY-gy;mvx=e.clientX-lx;mvy=e.clientY-ly;lx=e.clientX;ly=e.clientY;moved+=Math.abs(mvx)+Math.abs(mvy);if(Math.abs(mvx)>.4)face=mvx<0?-1:1;});
-  const drop=e=>{if(!drag)return;drag=false;try{w.releasePointerCapture(e.pointerId);}catch(_){}w.style.cursor='grab';
+  const menu=document.getElementById('shmenu');
+  if(menu){menu.innerHTML=[['Sit down','sit'],['Go to sleep','sleep'],['Wink','x14'],['Heart eyes','x9'],['Be happy','x0'],['Go home to planet','home']].map(a=>'<button data-a="'+a[1]+'">'+a[0]+'</button>').join('');
+    w.addEventListener('contextmenu',e=>{e.preventDefault();menu.style.left=Math.min(e.clientX,innerWidth-172)+'px';menu.style.top=Math.min(e.clientY,innerHeight-270)+'px';menu.classList.add('on');});
+    document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))menu.classList.remove('on');});
+    menu.addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;menu.classList.remove('on');const a=bt.dataset.a;
+      if(a==='sit'){st='sit';forced=true;}else if(a==='sleep'){st='sleep';forced=true;}
+      else if(a==='home'){st='perch';started=false;w.style.transformOrigin='';}
+      else{st='express';forced=true;rc.style.backgroundImage="url(images/faces/f"+a.slice(1)+".png)";rc.classList.add('show');exprEnd=performance.now()+2800;}});}
+  w.addEventListener('pointerdown',e=>{if(e.button===2)return;drag=true;started=true;try{w.setPointerCapture(e.pointerId);}catch(_){}
+    gx=e.clientX-x;gy=e.clientY-y;lx=e.clientX;ly=e.clientY;mvx=mvy=moved=0;downT=e.timeStamp;w.style.cursor='grabbing';e.preventDefault();
+    lpT=setTimeout(()=>{if(drag&&moved<8){drag=false;w.style.cursor='grab';const mn=document.getElementById('shmenu');mn.style.left=Math.min(lx,innerWidth-172)+'px';mn.style.top=Math.min(ly,innerHeight-270)+'px';mn.classList.add('on');}},520);});
+  w.addEventListener('pointermove',e=>{if(!drag)return;x=e.clientX-gx;y=e.clientY-gy;mvx=e.clientX-lx;mvy=e.clientY-ly;lx=e.clientX;ly=e.clientY;moved+=Math.abs(mvx)+Math.abs(mvy);if(moved>8)clearTimeout(lpT);if(Math.abs(mvx)>.4)face=mvx<0?-1:1;});
+  const drop=e=>{clearTimeout(lpT);if(!drag)return;drag=false;try{w.releasePointerCapture(e.pointerId);}catch(_){}w.style.cursor='grab';
     if(moved<6&&e.timeStamp-downT<450){if(window.startTour)startTour();return;}
     vx=Math.max(-26,Math.min(26,mvx*.6));vy=Math.max(-24,Math.min(24,mvy*.6));st='fall';spin=0;w.style.transformOrigin='';};
   w.addEventListener('pointerup',drop);w.addEventListener('pointercancel',drop);
   const tb=document.getElementById('tourbtn');if(tb)tb.onclick=()=>window.startTour&&startTour();
-  let hb=0;document.addEventListener('pointerover',e=>{if(reduce||drag)return;const c=e.target.closest&&e.target.closest('.rc,.case,.slide');if(!c||performance.now()-hb<3500)return;hb=performance.now();pop(9);});
   addEventListener('resize',measure);
   if(reduce){setimg('stand');const mm=m();x=W/2-(mm[0]+mm[1])/2*cw;y=floorY()-mm[3]*ch;draw();return;}
   requestAnimationFrame(function tick(ts){
@@ -1189,7 +1201,6 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
       }else if(st==='walk'){
         if(ts-wft>75){wf=(wf+1)%8;wft=ts;}setimg(WF[wf]);mm=m();
         x+=face*1.6;y=floorY()-mm[3]*ch;
-        if(ts>expT){expT=ts+7000+Math.random()*8000;pop([0,1,7,14,10][Math.floor(Math.random()*5)]);}
         if(ts>missionT){missionT=ts+9000+Math.random()*8000;mission=true;face=(x+cw/2<W/2)?-1:1;}
         if(x+mm[1]*cw>=W-2&&face>0){wall=1;cy=floorY();st='climb';face=1;mission=false;}
         else if(x+mm[0]*cw<=2&&face<0){wall=-1;cy=floorY();st='climb';face=-1;mission=false;}
@@ -1223,13 +1234,15 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
         clampx();draw(spin);
       }else if(st==='sit'||st==='sleep'){
         setimg(st);mm=m();y=floorY()-mm[3]*ch;
-        if(ts>next){st='walk';face=Math.random()<.5?1:-1;}draw(0);
+        if(!forced&&ts>next){st='walk';face=Math.random()<.5?1:-1;}draw(0);
+      }else if(st==='express'){
+        setimg('sit');mm=m();y=floorY()-mm[3]*ch;face=1;
+        if(ts>exprEnd){rc.classList.remove('show');st='walk';forced=false;}draw(0);
       }else if(st==='card'){
         const r=sheet&&sheet.getBoundingClientRect();
         if(r&&r.left<=40&&r.top>=ch+8){setimg('sitedge');mm=m();x=r.left+r.width*0.5-(mm[0]+mm[1])/2*cw;y=r.top-mm[3]*ch;face=1;draw(0,Math.sin(ts/700)*2);}
         else if(r){setimg('grab');mm=m();x=Math.max(2,r.left+r.width*0.12-(mm[0]+mm[1])/2*cw);y=Math.max(2,r.top-mm[2]*ch);face=1;draw(0,Math.sin(ts/480)*3);}
       }
-      if(st!==pst){if(st in EXP)pop(EXP[st]);pst=st;}
     }
     requestAnimationFrame(tick);
   });
