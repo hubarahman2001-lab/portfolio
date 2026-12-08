@@ -78,7 +78,7 @@ main{max-width:1260px;margin:0 auto;padding:0 max(4vw,18px) 120px}
 .btn:hover .bl,.btn:focus-visible .bl{background-size:100% 2px,100% 1px}
 .btn .ba{display:inline-block;color:var(--gold);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .btn:hover .ba{transform:translate(3px,-2px) rotate(-8deg)}
-.btn.red{isolation:isolate;overflow:hidden;gap:14px;padding:0 6px 0 22px;min-height:52px;border-radius:999px;color:#fff;background:#14101f;border:1px solid transparent;background:linear-gradient(#14101f,#14101f) padding-box,linear-gradient(120deg,#ff3b52,#e2b46a 50%,#ff5f9e) border-box;box-shadow:0 16px 40px -18px rgba(227,36,59,.9);transition:box-shadow .3s,translate .25s}
+.btn.red{isolation:isolate;overflow:hidden;gap:14px;justify-content:space-between;padding:0 6px 0 22px;min-height:52px;border-radius:999px;color:#fff;background:#14101f;border:1px solid transparent;background:linear-gradient(#14101f,#14101f) padding-box,linear-gradient(120deg,#ff3b52,#e2b46a 50%,#ff5f9e) border-box;box-shadow:0 16px 40px -18px rgba(227,36,59,.9);transition:box-shadow .3s,translate .25s}
 .btn.red .bl{background:none;padding:0;position:relative;z-index:1}
 .btn.red .ba{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#ff3b52,#c4122a);color:#fff;font-size:16px;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .btn.red::before{content:"";position:absolute;z-index:0;right:6px;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:linear-gradient(135deg,#ff3b52,#c4122a);transform:scale(1);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
@@ -253,6 +253,12 @@ main{max-width:1260px;margin:0 auto;padding:0 max(4vw,18px) 120px}
 .chip:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}
 .chip[aria-pressed=true]{border-color:transparent;color:#fff;background:linear-gradient(135deg,#ff3b52,#a3163a);box-shadow:0 8px 24px -8px rgba(227,36,59,.8)}
 .chip small{opacity:.7;margin-left:6px}
+.worklayout{display:flex;gap:30px;align-items:flex-start;margin-top:22px}
+.gridwrap{flex:1;min-width:0}
+.filterlist{flex:none;width:210px;display:flex;flex-direction:column;gap:6px;position:sticky;top:84px}
+.filterlist .chip{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;border-radius:11px;padding:12px 15px;min-height:46px;letter-spacing:.1em}
+.filterlist .chip small{margin:0}
+@media(max-width:640px){.worklayout{flex-direction:column;gap:12px;margin-top:16px}.filterlist{position:static;width:auto;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding-bottom:6px}.filterlist .chip{width:auto;flex:none;border-radius:999px}}
 .search{width:100%;max-width:460px;font-size:16px;padding:15px 18px 15px 46px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(13,21,48,.8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%239ba5c6' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") no-repeat 16px 50%;color:var(--ink)}
 .tag{display:inline-flex;align-items:center;gap:1px;font:500 12.5px/1 ui-monospace,'SF Mono',Menlo,Consolas,monospace;letter-spacing:0;text-transform:lowercase;padding:0;border:0;background:none;color:color-mix(in srgb,var(--teal) 85%,#fff);white-space:nowrap}
 .tag::before{content:"#";color:var(--mute);margin-right:1px}
@@ -565,9 +571,7 @@ video.clip.on{opacity:1}
 <section class="view" id="v-work">
   <div class="pagehead"><span class="ghost">Work</span><div class="eyebrow">All projects</div><h2 class="d">The <em class="acc">work</em></h2></div>
   <input class="search" id="q" type="search" placeholder="Search a project or tool, like Power BI or VR" aria-label="Search projects">
-  <div class="tools" id="chips"></div>
-  <div class="grid" id="grid"></div>
-  <p class="lede" id="empty" hidden>Nothing matches that yet.</p>
+  <div class="worklayout"><aside class="filterlist" id="chips"></aside><div class="gridwrap"><div class="grid" id="grid"></div><p class="lede" id="empty" hidden>Nothing matches that yet.</p></div></div>
 </section>
 
 <section class="view" id="v-timeline">
@@ -895,7 +899,7 @@ sheet.innerHTML=`<div class="stage">${LAUNCH[p.id]?launchFrame(p):frame(p)}<div 
 <div class="sbody"><div><div class="eyebrow">${CATS[p.cat][0]}</div><h2 class="d" id="s-title">${esc(p.title)}</h2><p class="sum">${esc(p.sum)}</p><ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
 <div class="facts">${IMPACT[p.id]?`<div class="fact impf"><small>Impact</small><span>${esc(IMPACT[p.id])}</span></div>`:''}<div class="fact"><small>Project</small><b>${p.code}</b></div><div class="fact"><small>When</small><b>${p.date}</b></div><div class="fact"><small>Status</small><b><span class="dot" style="--s:${SC[p.status]}">${p.status}</span></b></div>
 <div class="tools" style="margin:4px 0">${p.tools.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
-${p.link?`<a class="btn red" href="${p.link}" target="_blank" rel="noopener">Open live build ↗</a>`:''}
+${p.link?`<a class="btn red" href="${p.link}" target="_blank" rel="noopener"><span class="bl">Open live build</span><span class="ba">↗</span></a>`:''}
 <span class="up">${DEMO.has(p.id)?'Demo recreated with sample data — the real app holds company data.':SHOTS.has(p.id)?'Screenshot from the live build.':'Illustration — a representative preview of the project.'}</span></div></div>`;
 veil.classList.add('on');document.body.style.overflow='hidden';sheet.scrollTop=0;playVisible();
 document.getElementById('x').onclick=closeP;document.getElementById('x').focus({preventScroll:true});
