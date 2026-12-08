@@ -1151,10 +1151,11 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
   const img=w.querySelector('.chibi');let pose='';const setimg=n=>{if(n!==pose){pose=n;img.src='images/poses/'+n+'.png';}};
   let W,H,cw,ch;const measure=()=>{W=innerWidth;H=innerHeight;cw=w.offsetWidth;ch=cw*CHc/CW;};measure();
   let x=W/2,y=H/2,face=1,st='perch',vx=0,vy=0,spin=0,wf=0,wft=0,cf=0,cft=0,cy=0,ccx=0,cdir=1,wall=1,next=0,started=false;
-  let drag=false,gx=0,gy=0,lx=0,ly=0,mvx=0,mvy=0,moved=0,downT=0,pst='',expT=0,mission=false,missionT=6000,hangT=0;
+  let drag=false,gx=0,gy=0,lx=0,ly=0,mvx=0,mvy=0,moved=0,downT=0,pst='',expT=0,mission=false,missionT=6000,hangT=0,fromWall=false;
   const EXP={climb:12,fall:15,sit:8,sleep:6,jump:1,card:9};
   const m=()=>M[pose],WF=['walk1','walk2','walk3','walk4','walk5','walk6','walk7','walk8'];
   const floorY=()=>{const r=nav&&nav.getBoundingClientRect();return r&&r.top>H*0.6?r.top:H-4;};
+  const hdr=document.querySelector('.top'),ceilY=()=>{const r=hdr&&hdr.getBoundingClientRect();return r&&r.bottom>0?Math.max(2,r.bottom+2):3;};
   const draw=(rot,dy)=>{w.style.transform='translate('+x.toFixed(1)+'px,'+(y+(dy||0)).toFixed(1)+'px) rotate('+(rot||0)+'deg) scaleX('+face+')';};
   const clampx=()=>{const mm=m(),bl=face>0?x+mm[0]*cw:x+(1-mm[1])*cw,br=face>0?x+mm[1]*cw:x+(1-mm[0])*cw;if(bl<2)x+=2-bl;else if(br>W-2)x-=br-(W-2);};
   const pop=i=>{if(!rc)return;rc.style.backgroundImage="url(images/faces/f"+i+".png)";rc.classList.add('show');clearTimeout(rct);rct=setTimeout(()=>rc.classList.remove('show'),1000);};
@@ -1197,17 +1198,17 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
       }else if(st==='climb'){
         if(ts-cft>130){cf=(cf+1)%4;cft=ts;}setimg('climb'+(cf+1));mm=m();
         cy-=2.8;x=wall>0?(W-2)-mm[1]*cw:2-mm[0]*cw;y=cy-mm[3]*ch;
-        if(y+mm[2]*ch<=3){st='ceil';cdir=wall>0?-1:1;ccx=wall>0?W-2:2;next=ts+2600+Math.random()*3000;}
+        if(y+mm[2]*ch<=ceilY()){st='ceil';cdir=wall>0?-1:1;ccx=wall>0?W-2:2;next=ts+2600+Math.random()*3000;}
         draw(0);
       }else if(st==='ceil'){
         setimg('ceiling1');mm=m();
-        ccx+=cdir*2.0;face=cdir>0?-1:1;x=ccx-(mm[0]+mm[1])/2*cw;y=3-mm[2]*ch;
+        ccx+=cdir*2.0;face=cdir>0?-1:1;x=ccx-(mm[0]+mm[1])/2*cw;y=ceilY()-mm[2]*ch;
         if((cdir<0&&ccx<W*0.08)||(cdir>0&&ccx>W*0.92)){wall=cdir<0?-1:1;
-          if(Math.random()<0.34){st='hang';hangT=ts+1300+Math.random()*1200;w.style.transformOrigin='50% 4%';}
-          else{st='climbdn';cy=100;face=wall>0?1:-1;}}
+          if(Math.random()<0.34){st='hang';hangT=ts+1300+Math.random()*1200;fromWall=true;w.style.transformOrigin='50% 4%';}
+          else{st='climbdn';cy=ceilY()+40;face=wall>0?1:-1;}}
         clampx();draw(0);
       }else if(st==='hang'){
-        if(ts-cft>160){cf=(cf+1)%4;cft=ts;}setimg('hang'+(cf+1));mm=m();x=ccx-(mm[0]+mm[1])/2*cw;y=3-mm[2]*ch;face=1;
+        if(ts-cft>160){cf=(cf+1)%4;cft=ts;}setimg('hang'+(cf+1));mm=m();x=ccx-(mm[0]+mm[1])/2*cw;y=ceilY()-mm[2]*ch;face=1;
         if(ts>hangT){st='fall';w.style.transformOrigin='';vx=0;vy=0;spin=0;}
         clampx();draw(Math.sin(ts/420)*5);
       }else if(st==='climbdn'){
@@ -1218,7 +1219,7 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
       }else if(st==='fall'){
         setimg('fall');mm=m();vy=Math.min(vy+.7,22);y+=vy;x+=vx;vx*=.99;spin+=vy*.5;
         if(x+mm[0]*cw<2){x=2-mm[0]*cw;vx=Math.abs(vx)*.5;}else if(x+mm[1]*cw>W-2){x=W-2-mm[1]*cw;vx=-Math.abs(vx)*.5;}
-        if(y+mm[3]*ch>=floorY()){y=floorY()-mm[3]*ch;st='walk';spin=0;vx=0;face=Math.random()<.5?1:-1;next=ts+1000;}
+        if(y+mm[3]*ch>=floorY()){y=floorY()-mm[3]*ch;st='walk';spin=0;vx=0;next=ts+1000;if(fromWall){fromWall=false;face=wall>0?-1:1;mission=true;missionT=ts+20000;}else face=Math.random()<.5?1:-1;}
         clampx();draw(spin);
       }else if(st==='sit'||st==='sleep'){
         setimg(st);mm=m();y=floorY()-mm[3]*ch;
