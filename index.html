@@ -1198,7 +1198,7 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
         draw(0);
       }else if(st==='ceil'){
         if(ts-cft>170){cf^=1;cft=ts;}setimg(cf?'ceiling2':'ceiling1');mm=m();
-        ccx+=cdir*2.0;face=cdir>0?1:-1;x=ccx-(mm[0]+mm[1])/2*cw;y=3-mm[2]*ch;
+        ccx+=cdir*2.0;face=cdir>0?-1:1;x=ccx-(mm[0]+mm[1])/2*cw;y=3-mm[2]*ch;
         if((cdir<0&&ccx<W*0.1)||(cdir>0&&ccx>W*0.9)||ts>next){st='fall';vx=cdir*1.2;vy=0;spin=0;}
         clampx();draw(0);
       }else if(st==='fall'){
