@@ -42,6 +42,7 @@ a{color:inherit}button{font:inherit;color:inherit}
 .grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .d{font-family:var(--df);text-transform:uppercase;letter-spacing:.004em;line-height:.95;font-weight:400}
 html{font-synthesis:none;overflow-x:hidden}html,body{max-width:100%}
+*{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{width:0;height:0;display:none}
 .acc{font-family:var(--sf);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;font-size:1.12em;line-height:.8;background:linear-gradient(100deg,#f6d7a0 0%,var(--gold) 40%,#c98a3a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.07em}
 .eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold);font:700 12px/1.3 'Plus Jakarta Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase}
 .eyebrow::before{content:"";width:30px;height:2px;background:linear-gradient(90deg,var(--red),var(--pink));flex:none}
@@ -59,7 +60,7 @@ html{font-synthesis:none;overflow-x:hidden}html,body{max-width:100%}
 .pill{border:1px solid rgba(226,180,106,.4);border-radius:999px;padding:9px 16px;color:var(--gold);font:700 12px 'Plus Jakarta Sans';letter-spacing:.12em;text-decoration:none;white-space:nowrap;min-height:40px;display:flex;align-items:center;gap:8px;background:rgba(226,180,106,.06)}
 .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);animation:pulse 2s infinite}
 @keyframes pulse{50%{opacity:.35}}
-main{max-width:1260px;margin:0 auto;padding:0 max(4vw,18px) 120px}
+main{max-width:1440px;margin:0 auto;padding:0 max(3vw,18px) 120px}
 .view{display:none}.view.on{display:block}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -1149,7 +1150,8 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
   const img=w.querySelector('.chibi');let pose='';const setimg=n=>{if(n!==pose){pose=n;img.src='images/poses/'+n+'.png';}};
   let W,H,cw,ch;const measure=()=>{W=innerWidth;H=innerHeight;cw=w.offsetWidth;ch=cw*CHc/CW;};measure();
   let x=W/2,y=H/2,face=1,st='perch',vx=0,vy=0,spin=0,wf=0,wft=0,cf=0,cft=0,cy=0,ccx=0,cdir=1,wall=1,next=0,started=false;
-  let drag=false,gx=0,gy=0,lx=0,ly=0,mvx=0,mvy=0,moved=0,downT=0;
+  let drag=false,gx=0,gy=0,lx=0,ly=0,mvx=0,mvy=0,moved=0,downT=0,pst='',expT=0,mission=false,missionT=6000;
+  const EXP={climb:12,fall:15,sit:8,sleep:6,jump:1,card:9};
   const m=()=>M[pose],WF=['walk1','walk2','walk3','walk4'];
   const floorY=()=>{const r=nav&&nav.getBoundingClientRect();return r&&r.top>H*0.6?r.top:H-4;};
   const draw=(rot,dy)=>{w.style.transform='translate('+Math.round(x)+'px,'+Math.round(y+(dy||0))+'px) rotate('+(rot||0)+'deg) scaleX('+face+')';};
@@ -1157,7 +1159,7 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
   const pop=i=>{if(!rc)return;rc.style.backgroundImage="url(images/faces/f"+i+".png)";rc.classList.add('show');clearTimeout(rct);rct=setTimeout(()=>rc.classList.remove('show'),1000);};
   addEventListener('pointerdown',()=>{started=true;},true);
   w.addEventListener('pointerdown',e=>{drag=true;started=true;try{w.setPointerCapture(e.pointerId);}catch(_){}
-    gx=e.clientX-x;gy=e.clientY-y;lx=e.clientX;ly=e.clientY;mvx=mvy=moved=0;downT=e.timeStamp;w.style.cursor='grabbing';e.preventDefault();});
+    gx=e.clientX-x;gy=e.clientY-y;lx=e.clientX;ly=e.clientY;mvx=mvy=moved=0;downT=e.timeStamp;w.style.cursor='grabbing';pop(5);e.preventDefault();});
   w.addEventListener('pointermove',e=>{if(!drag)return;x=e.clientX-gx;y=e.clientY-gy;mvx=e.clientX-lx;mvy=e.clientY-ly;lx=e.clientX;ly=e.clientY;moved+=Math.abs(mvx)+Math.abs(mvy);if(Math.abs(mvx)>.4)face=mvx<0?-1:1;setimg('dangle');draw(Math.max(-14,Math.min(14,mvx*1.5)));});
   const drop=e=>{if(!drag)return;drag=false;try{w.releasePointerCapture(e.pointerId);}catch(_){}w.style.cursor='grab';
     if(moved<6&&e.timeStamp-downT<450){if(window.startTour)startTour();return;}
@@ -1181,21 +1183,23 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
         setimg(vy<0?'grab':'fall');mm=m();vy+=.7;y+=vy;x+=vx;
         if(vy>0&&y+mm[3]*ch>=floorY()){y=floorY()-mm[3]*ch;st='walk';vx=0;next=ts+900;}else{clampx();draw(0);}
       }else if(st==='walk'){
-        if(ts-wft>120){wf=(wf+1)%4;wft=ts;}setimg(WF[wf]);mm=m();
-        x+=face*1.3;y=floorY()-mm[3]*ch;
-        if(x+mm[1]*cw>=W-2&&face>0){wall=1;cy=floorY();st='climb';face=1;}
-        else if(x+mm[0]*cw<=2&&face<0){wall=-1;cy=floorY();st='climb';face=-1;}
-        else if(ts>next){next=ts+2600+Math.random()*4200;const r=Math.random();if(r<.22){st='sit';next=ts+2600+Math.random()*3000;}else if(r<.3){st='sleep';next=ts+4000+Math.random()*4000;}else if(r<.5)face=-face;}
+        if(ts-wft>110){wf=(wf+1)%4;wft=ts;}setimg(WF[wf]);mm=m();
+        x+=face*1.6;y=floorY()-mm[3]*ch;
+        if(ts>expT){expT=ts+7000+Math.random()*8000;pop([0,1,7,14,10][Math.floor(Math.random()*5)]);}
+        if(ts>missionT){missionT=ts+9000+Math.random()*8000;mission=true;face=(x+cw/2<W/2)?-1:1;}
+        if(x+mm[1]*cw>=W-2&&face>0){wall=1;cy=floorY();st='climb';face=1;mission=false;}
+        else if(x+mm[0]*cw<=2&&face<0){wall=-1;cy=floorY();st='climb';face=-1;mission=false;}
+        else if(!mission&&ts>next){next=ts+2600+Math.random()*4200;const r=Math.random();if(r<.2){st='sit';next=ts+2600+Math.random()*3000;}else if(r<.27){st='sleep';next=ts+4000+Math.random()*4000;}else if(r<.4)face=-face;}
         clampx();draw(0);
       }else if(st==='climb'){
         if(ts-cft>170){cf^=1;cft=ts;}setimg(cf?'climb2':'climb1');mm=m();
-        cy-=2.2;x=wall>0?(W-2)-mm[1]*cw:2-mm[0]*cw;y=cy-mm[3]*ch;
+        cy-=2.8;x=wall>0?(W-2)-mm[1]*cw:2-mm[0]*cw;y=cy-mm[3]*ch;
         if(y+mm[2]*ch<=3){st='ceil';cdir=wall>0?-1:1;ccx=wall>0?W-2:2;next=ts+2600+Math.random()*3000;}
         draw(0);
       }else if(st==='ceil'){
         if(ts-cft>170){cf^=1;cft=ts;}setimg(cf?'ceiling2':'ceiling1');mm=m();
-        ccx+=cdir*1.6;face=cdir>0?1:-1;x=ccx-(mm[0]+mm[1])/2*cw;y=3-mm[2]*ch;
-        if(ccx<W*0.1||ccx>W*0.9||ts>next){st='fall';vx=cdir*1.2;vy=0;spin=0;}
+        ccx+=cdir*2.0;face=cdir>0?1:-1;x=ccx-(mm[0]+mm[1])/2*cw;y=3-mm[2]*ch;
+        if((cdir<0&&ccx<W*0.1)||(cdir>0&&ccx>W*0.9)||ts>next){st='fall';vx=cdir*1.2;vy=0;spin=0;}
         clampx();draw(0);
       }else if(st==='fall'){
         setimg('fall');mm=m();vy=Math.min(vy+.7,22);y+=vy;x+=vx;vx*=.99;spin+=vy*.5;
@@ -1208,8 +1212,9 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
       }else if(st==='card'){
         const r=sheet&&sheet.getBoundingClientRect();
         if(r&&r.left<=40&&r.top>=ch+8){setimg('sitedge');mm=m();x=r.left+r.width*0.5-(mm[0]+mm[1])/2*cw;y=r.top-mm[3]*ch;face=1;draw(0,Math.sin(ts/700)*2);}
-        else{setimg('sit');mm=m();x=W-6-mm[1]*cw;y=(H-6)-mm[3]*ch;face=-1;draw(0,Math.sin(ts/700)*2);}
+        else if(r){setimg('grab');mm=m();x=Math.max(2,r.left+r.width*0.12-(mm[0]+mm[1])/2*cw);y=Math.max(2,r.top-mm[2]*ch);face=1;draw(0,Math.sin(ts/480)*3);}
       }
+      if(st!==pst){if(st in EXP)pop(EXP[st]);pst=st;}
     }
     requestAnimationFrame(tick);
   });
