@@ -66,7 +66,8 @@ main{max-width:1440px;margin:0 auto;padding:0 max(3vw,18px) 120px}
 .rv.in{opacity:1;transform:none}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:24px;align-items:center;min-height:0;padding:28px 0 0}
-.hero h1{font-size:clamp(44px,6vw,92px);margin:20px 0 20px;font-weight:400}.hero h1 .ln{white-space:nowrap}
+.hero h1{font-size:clamp(42px,5.6vw,88px);margin:30px 0 26px;font-weight:400}.hero h1 .ln{white-space:nowrap}
+.hero .hi{margin-bottom:6px}.hero .lede{max-width:48ch;margin-bottom:28px}.hero .open{margin:6px 0 26px}.hero .btns{margin-top:8px}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
 .hero h1 .ln>span{display:inline-block;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
 .hero h1 .ln:nth-child(2)>span{animation-delay:.12s}.hero h1 .ln:nth-child(3)>span{animation-delay:.24s}
@@ -1173,7 +1174,7 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
     const modal=veil&&veil.classList.contains('on');
     if(modal&&st!=='card'&&!drag){st='card';w.style.zIndex='55';}
     if(!modal&&st==='card'){st='fall';vx=vy=spin=0;w.style.zIndex='';}
-    if(drag){setimg(Math.sin(ts/150)>0?'dangle':'grab');draw(Math.sin(ts/46)*13+Math.max(-10,Math.min(10,mvx*.5)),Math.sin(ts/88)*3);}
+    if(drag){setimg('dangle');draw(Math.sin(ts/360)*9+Math.sin(ts/150)*3+Math.max(-8,Math.min(8,mvx*.4)),Math.sin(ts/300)*2);}
     else{
       let mm;
       if(st==='perch'){
@@ -1191,7 +1192,7 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
         if(x+mm[1]*cw>=W-2&&face>0){wall=1;cy=floorY();st='climb';face=1;mission=false;}
         else if(x+mm[0]*cw<=2&&face<0){wall=-1;cy=floorY();st='climb';face=-1;mission=false;}
         else if(!mission&&ts>next){next=ts+2600+Math.random()*4200;const r=Math.random();if(r<.2){st='sit';next=ts+2600+Math.random()*3000;}else if(r<.27){st='sleep';next=ts+4000+Math.random()*4000;}else if(r<.4)face=-face;}
-        clampx();draw(0,-2.6*Math.abs(Math.sin(ts/115)));
+        clampx();draw(0);
       }else if(st==='climb'){
         if(ts-cft>170){cf^=1;cft=ts;}setimg(cf?'climb2':'climb1');mm=m();
         cy-=2.8;x=wall>0?(W-2)-mm[1]*cw:2-mm[0]*cw;y=cy-mm[3]*ch;
@@ -1205,7 +1206,7 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
       }else if(st==='hang'){
         setimg('grab');mm=m();x=ccx-(mm[0]+mm[1])/2*cw;y=3-mm[2]*ch;face=1;
         if(ts>hangT){st='fall';w.style.transformOrigin='';vx=0;vy=0;spin=0;}
-        clampx();draw(Math.sin(ts/85)*14,-Math.abs(Math.sin(ts/150))*5);
+        clampx();draw(Math.sin(ts/300)*11,-Math.abs(Math.sin(ts/260))*4);
       }else if(st==='fall'){
         setimg('fall');mm=m();vy=Math.min(vy+.7,22);y+=vy;x+=vx;vx*=.99;spin+=vy*.5;
         if(x+mm[0]*cw<2){x=2-mm[0]*cw;vx=Math.abs(vx)*.5;}else if(x+mm[1]*cw>W-2){x=W-2-mm[1]*cw;vx=-Math.abs(vx)*.5;}
