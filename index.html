@@ -586,7 +586,7 @@ video.clip.on{opacity:1}
 
 <section class="view" id="v-timeline">
   <div class="pagehead"><span class="ghost">2021–26</span><div class="eyebrow">Role by role</div><h2 class="d">The <em class="acc">journey</em></h2><p class="lede">From a salary calculator in my first HR role in 2021 to VR games in 2026, role by role.</p></div>
-  <section class="orbit" id="orbit" aria-label="Journey at a glance"><div class="ostage" id="ostage"><div class="ocards" id="ocards"></div><div class="ocenter" id="ocenter"><div class="oyear" id="oyear">2021–26</div><div class="otitle" id="otitle">Every role, every build<small>From a salary calculator to VR games</small></div><div class="ohint" id="ohint">Scroll to travel through the years ↓</div></div><div id="oticks"></div><div class="obar"><i id="obar"></i></div></div></section>
+  <section class="orbit" id="orbit" aria-label="Journey at a glance"><div class="ostage" id="ostage"><div class="ocards" id="ocards"></div><div class="ocenter" id="ocenter"><div class="oyear" id="oyear">2026–21</div><div class="otitle" id="otitle">Every role, every build<small>From a salary calculator to VR games</small></div><div class="ohint" id="ohint">Scroll to travel through the years ↓</div></div><div id="oticks"></div><div class="obar"><i id="obar"></i></div></div></section>
   <div id="tl" class="tlw"></div>
 </section>
 
@@ -849,7 +849,7 @@ document.getElementById('toolkit').innerHTML=TKG.map(([g,c,a])=>`<div class="tkg
 
 /* journey orbit */
 {const ORD=['salary-calc','aavtr-sourcing','aavtr-newjoiner','aavtr-reports','gaotek-records','gaotek-reports','gaotek-audit','apparel-jds','apparel-recruit','apparel-templates','apparel-offers','apparel-visa','apparel-buddy','apparel-induction','apparel-exit','apparel-events','seasonal-cards','pilot-leaderboard','pilot-powerbi','pilot-flows','privacy-escape','privacy-vr','hr-millionaire','course-revision','de-intake','rollout','one-app','sapjam','dangerous-goods','datawings','counter-intel','phish-guard','hand-games','box-stacking','voice-runner','gym-coach','aisle-run'];
- const L=ORD.map(i=>P.find(p=>p.id===i)).filter(Boolean),n=L.length;
+ const L=ORD.map(i=>P.find(p=>p.id===i)).filter(Boolean).reverse(),n=L.length;   // newest first: the journey starts in 2026
  const yr=p=>p.cat==='early'?(p.date.match(/20\d\d/g)||['2026']).pop():'2026';
  const ORG={salary:'Karkhana Zinda Tilismath',aavtr:'AAVTR Asia',gaotek:'GAOTek Inc.',apparel:'Apparel Group (R&B)',seasonal:'Apparel Group (R&B)'};
  const orgOf=p=>ORG[p.id.split('-')[0]]||(p.cat==='personal'?'Side project':'Emirates Group');
@@ -878,7 +878,7 @@ document.getElementById('toolkit').innerHTML=TKG.map(([g,c,a])=>`<div class="tkg
    el.style.transform=`translate(${x-w/2}px,${y-w*.33}px) rotate(${rot}deg) scale(${sc})`;el.style.opacity=op;el.style.zIndex=on?50:Math.round(40-far/4);el.classList.toggle('on',on);el.tabIndex=op<.2?-1:0});
   oc.style.top=lp(50,sm?30:H<560?62:60,b)+'%';oh.style.opacity=b>.6?0:1;ob.style.width=(cl((p-.45)/.53)*100)+'%';
   if(b>.6){if(act!==last){last=act;const q=L[act];oy.textContent=yr(q);ot.innerHTML=`${esc(q.title)}<small>${esc(orgOf(q))} · tap the card to open it</small>`}}
-  else if(last!==-1){last=-1;oy.textContent='2021–26';ot.innerHTML='Every role, every build<small>From a salary calculator to VR games</small>'}};
+  else if(last!==-1){last=-1;oy.textContent='2026–21';ot.innerHTML='Every role, every build<small>From a salary calculator to VR games</small>'}};
  const req=()=>{if(!queued){queued=true;requestAnimationFrame(draw)}};
  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('hashchange',()=>setTimeout(req,60));const orbitRO=new ResizeObserver(req);orbitRO.observe(stage);req()}
 
