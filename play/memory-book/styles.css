@@ -239,7 +239,7 @@ input:focus, textarea:focus { outline: none; border-color: #c9925a; box-shadow: 
 .sheet-panel {
   width: 100%; max-width: 480px; background: var(--paper); border-radius: 20px 20px 0 0;
   padding: 18px 16px calc(14px + var(--safe-bottom)); display: grid; gap: 10px;
-  transform: translateY(100%); transition: transform .25s ease;
+  transform: translateY(100%); transition: transform .25s cubic-bezier(.32,.72,0,1);
 }
 .sheet-backdrop.open .sheet-panel { transform: none; }
 @media (min-width: 600px) {
@@ -252,7 +252,7 @@ input:focus, textarea:focus { outline: none; border-color: #c9925a; box-shadow: 
 
 .toast {
   position: fixed; left: 50%; bottom: calc(96px + var(--safe-bottom)); z-index: 60;
-  transform: translate(-50%, 20px); opacity: 0; transition: .25s ease;
+  transform: translate(-50%, 20px); opacity: 0; transition: .25s cubic-bezier(.32,.72,0,1);
   background: #2b2622; color: #fff; padding: 12px 18px; border-radius: 999px;
   font-weight: 600; font-size: .95rem; max-width: calc(100vw - 32px); text-align: center;
 }

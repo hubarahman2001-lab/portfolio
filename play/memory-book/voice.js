@@ -63,7 +63,7 @@ const Voice = {
         });
         row.append(play, del);
       } else if (Voice.canRecord()) {
-        const start = el('<button type="button" class="btn btn-soft btn-small">🎙 Record a voice note</button>');
+        const start = el('<button type="button" class="btn btn-soft btn-small">Record a voice note</button>');
         start.addEventListener('click', record);
         row.append(start);
       }

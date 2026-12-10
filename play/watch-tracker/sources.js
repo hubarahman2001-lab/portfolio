@@ -38,7 +38,18 @@ async function fetchJson(url, options, label) {
 
 // ---------- AniList ----------
 
-const AL_FIELDS = 'id type format status genres episodes chapters volumes countryOfOrigin isAdult title{romaji english} coverImage{large} siteUrl startDate{year}';
+const AL_FIELDS = 'id type format status genres episodes chapters volumes countryOfOrigin isAdult title{romaji english} coverImage{large} siteUrl startDate{year} description(asHtml:false)';
+
+// Turn a short HTML blurb (from AniList or TVmaze) into plain text for the summary.
+function stripHtml(s) {
+  return String(s || '')
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/<\/p>/gi, ' ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&').replace(/&quot;/g, '"')
+    .replace(/&#0?39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
 
 const AL_FORMATS = { TV: 'TV series', TV_SHORT: 'Short series', MOVIE: 'Anime movie', SPECIAL: 'Special', OVA: 'OVA', ONA: 'Web series', MUSIC: 'Music', MANGA: 'Comic', NOVEL: 'Novel', ONE_SHOT: 'One shot' };
 
@@ -71,6 +82,7 @@ function fromAniList(m) {
     tags,
     genres: m.genres || [],
     volumes: isAnime ? null : m.volumes || null,
+    synopsis: stripHtml(m.description || ''),
     source: { site: 'anilist', id: String(m.id), url: m.siteUrl },
   };
 }
@@ -117,6 +129,7 @@ function fromTvmaze(s) {
     extra: [s.language, s.network?.name || s.webChannel?.name].filter(Boolean).join(' · '),
     tags,
     genres: s.genres || [],
+    synopsis: stripHtml(s.summary || ''),
     source: { site: 'tvmaze', id: String(s.id), url: s.url, imdb: s.externals?.imdb || '' },
   };
 }
@@ -169,6 +182,7 @@ function fromTmdb(r, kind) {
     extra: isMovie ? 'Movie' : 'TV show',
     tags: [],
     genres: tmdbGenres(r),
+    synopsis: (r.overview || '').trim(),
     source: { site: 'tmdb', kind, id: String(r.id), url: `https://www.themoviedb.org/${kind}/${r.id}` },
   };
 }

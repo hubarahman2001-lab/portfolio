@@ -96,7 +96,7 @@ function popularHtml(gid) {
       <div class="fy-info">
         <b>${esc(t.name)}</b>
         <small>${esc(typeInfo(t.type).label)}</small>
-        <span class="pop-stats">👥 ${e.watchers.length} watched${e.avg !== null ? ` · ★ ${e.avg.toFixed(1)} avg` : ''}${e.ratings.length > 1 ? ` (${e.ratings.length} ratings)` : ''}${e.planners.length ? ` · ${e.planners.length} want to` : ''}</span>
+        <span class="pop-stats">${e.watchers.length} watched${e.avg !== null ? ` · ★ ${e.avg.toFixed(1)} avg` : ''}${e.ratings.length > 1 ? ` (${e.ratings.length} ratings)` : ''}${e.planners.length ? ` · ${e.planners.length} want to` : ''}</span>
         <small class="pop-people">${esc(people.slice(0, 4).join(' · '))}${people.length > 4 ? ` · +${people.length - 4} more` : ''}</small>
         ${mine ? '<small class="pop-mine">✓ In your list</small>'
           : `<div class="fy-buttons"><button type="button" class="pill-btn accent" data-popadd="${esc(e.key)}">+ Plan to start</button></div>`}

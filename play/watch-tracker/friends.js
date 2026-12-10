@@ -81,7 +81,7 @@ function groupHtml(gid) {
   const people = [...st.members.entries()].sort((a, b) => (a[0] === me ? -1 : b[0] === me ? 1 : (a[1].name || '').localeCompare(b[1].name || '')));
   const unread = unreadComments(gid);
   let html = `<h3>${esc(st.group ? st.group.name : saved.name)}</h3>
-    <button type="button" class="big-btn" data-fpopular="${esc(gid)}">🔥 Popular in this group</button>`;
+    <button type="button" class="big-btn" data-fpopular="${esc(gid)}">Popular in this group</button>`;
 
   html += '<div class="flist">' + people.map(([uid, m]) => {
     const list = st.lists.get(uid);
@@ -140,7 +140,7 @@ function personHtml(gid, uid) {
           <b>${esc(t.name)}</b>
           <small>${esc(typeInfo(t.type).label)} · ${esc(progressText(t))}${t.rating !== null ? ` · <span class="rating">★ ${t.rating}</span>` : ''}</small>
           ${t.notes ? `<small class="shelf-note">${esc(t.notes)}</small>` : ''}
-          ${n ? `<small class="ccount">💬 ${n} comment${n === 1 ? '' : 's'}</small>` : ''}
+          ${n ? `<small class="ccount">${n} comment${n === 1 ? '' : 's'}</small>` : ''}
         </span>
       </button>`;
     }).join('') + '</div>';

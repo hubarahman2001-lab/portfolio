@@ -113,6 +113,7 @@ function normalizeTitle(raw) {
     dropReason: typeof raw.dropReason === 'string' ? raw.dropReason : '',
     rating,
     notes: typeof raw.notes === 'string' ? raw.notes : '',
+    synopsis: typeof raw.synopsis === 'string' ? raw.synopsis.slice(0, 4000) : '',
     startDate: cleanDate(raw.startDate),
     finishDate: cleanDate(raw.finishDate),
     source: cleanSource(raw.source),

@@ -169,3 +169,5 @@ textarea::placeholder,input::placeholder{color:var(--faint)}
   z-index:50;box-shadow:0 12px 30px -8px rgba(0,0,0,.6);animation:up .3s}
 
 @media(min-width:460px){body{padding-bottom:40px}.fab{right:calc(50% - 230px + 20px)}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

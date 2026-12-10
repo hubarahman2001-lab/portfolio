@@ -128,8 +128,41 @@ function filtersActive() {
 
 // ---------- Rendering ----------
 
+function heroHtml(t) {
+  const pct = progressPercent(t);
+  const bg = t.cover ? `style="background-image:url('${esc(t.cover)}')"` : '';
+  const rating = t.rating !== null ? `<span class="hero-star">★ ${t.rating}</span>` : '';
+  const cta = canPlusOne(t) ? 'Continue' : 'Open';
+  return `
+    <div class="hero-bg" ${bg}></div>
+    <div class="hero-shade"></div>
+    <div class="hero-inner">
+      <div class="hero-poster">${coverHtml(t, 'hcover')}</div>
+      <div class="hero-text">
+        <span class="hero-kicker">✦ In the spotlight</span>
+        <h2 class="hero-title">${esc(t.name)}</h2>
+        <div class="hero-meta"><span>${esc(typeInfo(t.type).label)}</span>${rating}<span>${esc(progressText(t))}</span></div>
+        ${pct !== null ? `<div class="hero-bar"><span style="width:${pct}%"></span></div>` : ''}
+        <button type="button" class="hero-cta" data-open="${t.id}">▶ ${cta}</button>
+      </div>
+    </div>`;
+}
+
+function renderHero() {
+  const el = $('#hero');
+  const plain = ui.tab === 'all' && !filtersActive() && !($('#search').value || '').trim();
+  if (!titles.length || !plain) { el.hidden = true; el.innerHTML = ''; return; }
+  const score = (t) => (t.rating === null ? -1 : t.rating);
+  const featured =
+    titles.filter(t => t.status === 'active').sort((a, b) => score(b) - score(a) || b.updatedAt - a.updatedAt)[0] ||
+    [...titles].sort((a, b) => score(b) - score(a) || b.updatedAt - a.updatedAt)[0];
+  el.innerHTML = heroHtml(featured);
+  el.hidden = false;
+}
+
 function render() {
   renderFilterOptions();
+  renderHero();
   const visible = titles.filter(matchesSearchAndFilters);
 
   // Continue row: things I'm in the middle of, most recent first.
@@ -186,26 +219,25 @@ function renderFilterOptions() {
   $('#btn-filters').classList.toggle('on', n > 0);
 }
 
-function cardHtml(t) {
+function cardHtml(t, i) {
   const pct = progressPercent(t);
-  const tags = t.tags.map(tag => `<span class="tag">${esc(tag)}</span>`).join('');
-  const rating = t.rating !== null ? `<span class="rating">★ ${t.rating}</span>` : '';
-  const reason = t.status === 'dropped' && t.dropReason ? `<div class="reason">“${esc(t.dropReason)}”</div>` : '';
+  const rating = t.rating !== null ? `<span class="pcard-rating">★ ${t.rating}</span>` : '';
   const plus = canPlusOne(t)
-    ? `<button type="button" class="plus${t.type === 'movie' ? ' wide' : ''}" data-plus="${t.id}" aria-label="${t.type === 'movie' ? 'Mark watched' : 'Add one ' + unitWord(t.type)}: ${esc(t.name)}">${plusLabel(t)}</button>`
+    ? `<button type="button" class="pcard-plus" data-plus="${t.id}" aria-label="${t.type === 'movie' ? 'Mark watched' : 'Add one ' + unitWord(t.type)}: ${esc(t.name)}">${t.type === 'movie' ? '✓' : '+1'}</button>`
     : '';
-  return `<article class="card">
-    <button type="button" class="card-main" data-edit="${t.id}" aria-label="Edit ${esc(t.name)}">
-      ${coverHtml(t, 'cover')}
-      <div class="info">
+  const delay = ` style="--i:${Math.min(Number(i) || 0, 30)}"`;
+  return `<article class="pcard"${delay}>
+    <button type="button" class="pcard-main" data-open="${t.id}" aria-label="Open ${esc(t.name)}">
+      <div class="pcard-poster">
+        ${coverHtml(t, 'pcover')}
+        <span class="pcard-type">${esc(typeInfo(t.type).label)}</span>
+        ${rating}
+        <span class="pcard-scrim"></span>
+        ${pct !== null ? `<span class="pcard-bar"><span style="width:${pct}%"></span></span>` : ''}
+      </div>
+      <div class="pcard-info">
         <h3>${esc(t.name)}</h3>
-        <div class="meta"><span class="type">${esc(typeInfo(t.type).label)}</span><span class="status s-${t.status}">${esc(statusLabel(t.status, t.type))}</span>${rating}</div>
-        <div class="prog">${esc(progressText(t))}</div>
-        ${pct !== null ? `<div class="bar"><span style="width:${pct}%"></span></div>` : ''}
-        ${aboutText(t, false) ? `<div class="about">${esc(aboutText(t, false))}</div>` : ''}
-        ${reason}
-        ${t.notes ? `<div class="card-note">${esc(t.notes)}</div>` : ''}
-        ${tags ? `<div class="tags">${tags}</div>` : ''}
+        <div class="pcard-sub"><span class="status s-${t.status}">${esc(statusLabel(t.status, t.type))}</span><span class="pcard-prog">${esc(progressText(t))}</span></div>
       </div>
     </button>
     ${plus}
@@ -214,12 +246,12 @@ function cardHtml(t) {
 
 function continueCardHtml(t) {
   const pct = progressPercent(t);
+  const ring = pct !== null ? `<span class="cc-ring" style="--p:${pct}"><b>${pct}%</b></span>` : '';
   return `<article class="ccard">
-    <button type="button" class="ccard-main" data-edit="${t.id}" aria-label="Edit ${esc(t.name)}">
-      ${coverHtml(t, 'ccover')}
+    <button type="button" class="ccard-main" data-open="${t.id}" aria-label="Open ${esc(t.name)}">
+      <div class="cc-poster">${coverHtml(t, 'cccover')}${ring}</div>
       <h3>${esc(t.name)}</h3>
       <div class="prog">${esc(progressText(t))}</div>
-      ${pct !== null ? `<div class="bar"><span style="width:${pct}%"></span></div>` : ''}
     </button>
     <button type="button" class="plus" data-plus="${t.id}" aria-label="${t.type === 'movie' ? 'Mark watched' : 'Add one ' + unitWord(t.type)}: ${esc(t.name)}">${plusLabel(t)}</button>
   </article>`;
@@ -354,7 +386,7 @@ function openForm(id) {
   form.finishDate.value = v.finishDate;
   form.notes.value = v.notes;
   form.source.value = v.source ? JSON.stringify(v.source) : '';
-  form.details.value = JSON.stringify({ seasonCount: v.seasonCount || null, seasonEps: v.seasonEps || [], volumes: v.volumes || null });
+  form.details.value = JSON.stringify({ seasonCount: v.seasonCount || null, seasonEps: v.seasonEps || [], volumes: v.volumes || null, synopsis: v.synopsis || '' });
   if (typeof resetLookup === 'function') resetLookup();
 
   updateFormForType();
@@ -426,6 +458,7 @@ function readForm() {
     startDate: form.startDate.value,
     finishDate: form.finishDate.value,
     source: readSourceField(),
+    synopsis: readDetailsField().synopsis || (existing && existing.synopsis) || '',
     ...(({ seasonCount, seasonEps, volumes }) => ({ seasonCount, seasonEps, volumes }))(readDetailsField()),
     createdAt: existing ? existing.createdAt : Date.now(),
     updatedAt: Date.now(),
@@ -501,6 +534,8 @@ $('#btn-delete').addEventListener('click', async () => {
 document.addEventListener('click', (e) => {
   const plus = e.target.closest('[data-plus]');
   if (plus) { plusOne(plus.dataset.plus); return; }
+  const open = e.target.closest('[data-open]');
+  if (open) { if (typeof openDetail === 'function') openDetail(open.dataset.open); else openForm(open.dataset.open); return; }
   const edit = e.target.closest('[data-edit]');
   if (edit) { openForm(edit.dataset.edit); return; }
   const tab = e.target.closest('[data-tab]');

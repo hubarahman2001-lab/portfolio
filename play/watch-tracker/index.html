@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f6f6f8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121216" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#faf7ff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0a14" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Watch Tracker">
   <title>Watch Tracker</title>
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="restyle.css?v=1">
 </head>
 <body>
   <header class="topbar">
@@ -28,6 +29,8 @@
         <button type="button" id="btn-banner-later" class="link-btn">Later</button>
       </div>
     </div>
+    <section id="hero" class="hero" hidden></section>
+
     <div class="searchbar">
       <input id="search" type="search" placeholder="Search by name" autocomplete="off" enterkeyhint="search" aria-label="Search by name">
       <button id="btn-filters" class="pill-btn" type="button" aria-expanded="false" aria-controls="filters">Filter</button>
@@ -354,12 +357,24 @@
     <button type="button" id="toast-action" class="toast-action" hidden></button>
   </div>
 
-  <script src="firebase-config.js?v=10"></script>
-  <script src="storage.js?v=10"></script>
-  <script src="sources.js?v=10"></script>
-  <script src="app.js?v=10"></script>
+  <!-- Title detail -->
+  <dialog id="dlg-detail" class="sheet">
+    <div class="sheet-head">
+      <button type="button" class="link-btn" data-close>Close</button>
+      <h2 id="detail-head">Details</h2>
+      <button type="button" class="link-btn strong" id="btn-detail-edit">Edit</button>
+    </div>
+    <div class="sheet-body" id="detail-body"></div>
+  </dialog>
+
+  <script src="emoji-icons.js"></script>
+<script src="firebase-config.js?v=13"></script>
+  <script src="storage.js?v=13"></script>
+  <script src="sources.js?v=13"></script>
+  <script src="app.js?v=13"></script>
+  <script src="detail.js?v=13"></script>
   <script src="menu.js?v=10"></script>
-  <script src="lookup.js?v=10"></script>
+  <script src="lookup.js?v=13"></script>
   <script src="next.js?v=10"></script>
   <script src="swipe.js?v=10"></script>
   <script src="shelves.js?v=10"></script>

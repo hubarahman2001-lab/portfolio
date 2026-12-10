@@ -1,0 +1,27 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
+/* Restyle 2026-12: sage "film scan" shelf, Young Serif headings, wooden plank under the books. */
+@font-face { font-family: "Young Serif"; src: url(fonts/young-serif.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Figtree; font-weight: 300 900; src: url(fonts/figtree-var.woff2) format("woff2"); font-display: swap; }
+:root {
+  --bg: #e8ede5; --paper: #f4f7f1; --card: #fff; --ink: #1c2624; --muted: #5f6e69; --line: #cbd5c8;
+  --accent: #2d5a52; --soft: #d9e2d6;
+  --serif: "Young Serif", Georgia, serif; --sans: Figtree, -apple-system, "Segoe UI", sans-serif;
+}
+body:not(.reading) { background: var(--bg); }
+.topbar { background: rgba(232, 237, 229, .94); }
+.btn-primary { box-shadow: 0 4px 14px rgba(45, 90, 82, .28); }
+.bottom-bar { background: linear-gradient(to top, var(--bg) 70%, rgba(232, 237, 229, 0)); }
+.btn-danger-soft { background: #f1ddd8; }
+.btn:focus-visible, .icon-btn:focus-visible, .slot:focus-visible, .layout-btn:focus-visible, .cover:focus-visible, .reader-btn:focus-visible { outline-color: #e0a64f; }
+.topbar h1 { letter-spacing: .2px; }
+/* the shelf: books stand on a plank */
+.shelf-wrap .shelf { position: relative; padding-bottom: 22px; }
+.shelf-wrap .shelf::after { content: ""; position: absolute; left: -10px; right: -10px; bottom: 0; height: 14px; border-radius: 3px;
+  background: linear-gradient(#b98a5a, #96693f); box-shadow: 0 8px 14px rgba(28, 38, 36, .22); }
+/* empty shelf: three books leaning on a plank */
+.empty-book { position: relative; width: 150px; height: 112px; margin: 0 auto; background: none !important; box-shadow: none !important; border: 0 !important; }
+.empty-book::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; border-radius: 3px; background: linear-gradient(#b98a5a, #96693f); }
+.empty-book::after { content: ""; position: absolute; left: 14px; bottom: 12px; width: 122px; height: 90px;
+  background: linear-gradient(#2d5a52,#2d5a52) 0 100% / 26px 84px no-repeat, linear-gradient(#c9704a,#c9704a) 32px 100% / 24px 70px no-repeat,
+    linear-gradient(#e0a64f,#e0a64f) 62px 100% / 28px 90px no-repeat, linear-gradient(#4a7a8c,#4a7a8c) 96px 100% / 22px 62px no-repeat; border-radius: 3px 3px 0 0; }
+.empty h2 { font-size: 1.5rem; }

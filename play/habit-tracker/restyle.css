@@ -1,0 +1,36 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
+/* Restyle 2026-12 — daylight blue: navy ink, electric-blue actions, flame orange only for streaks. */
+@font-face { font-family: "Space Grotesk"; font-weight: 300 700; src: url(fonts/space-grotesk.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "DM Sans"; font-weight: 100 1000; src: url(fonts/dm-sans.woff2) format("woff2"); font-display: swap; }
+:root { --paper:#e6eefa; --paper2:#dbe6f6; --ink:#10223d; --mute:#5b6d88; --line:#c9d6ea; --card:#fff; --ember:#ff6a1a; --blue:#2f6bff;
+  --grad:linear-gradient(135deg,#2f6bff,#1f4fd6); --shadow:0 14px 28px -16px rgba(16,34,61,.5); --r:18px; }
+@media (prefers-color-scheme: dark){ :root{ --paper:#0c1424; --paper2:#101b30; --ink:#e8eefb; --mute:#8fa2c2; --line:#223356; --card:#15213a; --shadow:0 16px 34px -16px rgba(0,0,0,.8); } }
+body { font-family: "DM Sans", system-ui, sans-serif; background: linear-gradient(180deg, var(--paper), var(--paper2)); background-attachment: fixed; }
+h1,h2,h3,.disp,.big,.hname,.hstreak b,.stat b,.dayhead b,.empty strong,.ghost,.hstreak .fire { font-family: "Space Grotesk", "DM Sans", sans-serif; }
+.ico { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.topbar { background: linear-gradient(180deg, var(--paper) 65%, transparent); }
+.mark { background: var(--ink); color: var(--ember); border-radius: 14px; transform: none; box-shadow: none; }
+.mark .ico { width: 26px; height: 26px; fill: var(--ember); stroke: var(--ember); }
+.brand h1 { font-weight: 700; letter-spacing: -.5px; }
+/* hero: a streak ribbon of 7 ticks behind the number */
+.stat.hero { background: var(--ink); color: #fff; box-shadow: var(--shadow); border-radius: 20px; }
+.stat.hero::after { content: ""; position: absolute; right: 18px; bottom: 16px; width: 132px; height: 14px; border-radius: 7px; opacity: .9;
+  background: repeating-linear-gradient(90deg, var(--ember) 0 14px, transparent 14px 22px); transform: none; font-size: 0; filter: none; }
+@media (prefers-color-scheme: dark){ .stat.hero { background: #1b2c52; } }
+.stat.hero b { text-shadow: none; font-weight: 700; }
+.stat b .ico, .hstreak .fire .ico { color: var(--ember); fill: var(--ember); stroke: var(--ember); width: .9em; height: .9em; vertical-align: -.08em; margin-right: 2px; }
+.hstreak .fire { color: var(--ember); }
+.stat { border-radius: 16px; box-shadow: none; }
+.habit { border-radius: 16px; box-shadow: none; }
+.habit::before { width: 5px; }
+.hemoji { border-radius: 14px; color: var(--hc); }
+.hemoji .ico { width: 26px; height: 26px; }
+.emojibtn { color: var(--blue); } .emojibtn .ico { width: 30px; height: 30px; }
+.emojigrid button { color: var(--ink); display: grid; place-items: center; } .emojigrid button .ico { width: 24px; height: 24px; }
+.emojigrid button:active, .emojigrid button:hover { background: var(--line); }
+.empty { border-radius: 20px; }
+.empty-star { color: var(--ember); } .empty-star .ico { width: 54px; height: 54px; fill: var(--ember); stroke: var(--ember); }
+.ghost, .fab { background: var(--blue); color: #fff; box-shadow: 0 10px 20px -10px rgba(47,107,255,.7); }
+.fab { border-radius: 20px; }
+button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce){ .habit { animation: none; } }

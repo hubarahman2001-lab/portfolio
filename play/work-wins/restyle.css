@@ -1,0 +1,32 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
+/* Restyle 2026-12 — ticket stubs: light lilac, deep-indigo ink, mango accent, each win is a notched stub. */
+@font-face { font-family: Sora; font-weight: 100 800; src: url(fonts/sora.woff2) format("woff2"); font-display: swap; }
+:root { --bg:#eeebfb; --bg2:#e7e3f8; --panel:#fff; --panel2:#fff; --ivory:#1d1a4a; --mute:#5c5890; --faint:#7d79a8;
+  --gold:#b84e00; --brass:#e08a00; --wine:#c2185b; --rose:#c2185b; --line:#d3cdee; --goldline:#d3cdee;
+  --ggrad:linear-gradient(135deg,#ffb52e,#ff8a1f); --shadow:0 16px 34px -20px rgba(29,26,74,.45); --r:16px; }
+body { font-family: Sora, system-ui, sans-serif; background: var(--bg); color: var(--ivory); }
+.disp,h1,.win h3,.mhead b,.stat b,.empty strong,.dlg-serif,.sheet-head b { font-family: Sora, system-ui, sans-serif; font-variation-settings: normal; }
+.wimpact b { font-family: Sora, sans-serif; }
+.topbar { background: linear-gradient(180deg, var(--bg) 60%, transparent); }
+.brand h1 { font-weight: 800; letter-spacing: -.6px; font-size: 25px; }
+.mark { border-radius: 12px; transform: rotate(-8deg); color: #3a1c00; box-shadow: 0 8px 16px -8px rgba(255,138,31,.7); }
+.stats { background: none; border: 0; gap: 10px; }
+.stat { border: 1.5px dashed var(--line); border-radius: 14px; background: var(--panel); }
+.stat b { font-weight: 800; color: var(--ivory); }
+.tabs, .icon-btn { background: var(--panel); }
+.tab.on { background: var(--ivory); color: #fff; }
+.mhead span { color: var(--gold); }
+.win { overflow: visible; background: var(--panel); border: 1.5px solid var(--line); border-radius: 14px; box-shadow: none; }
+.win.star { background: #fff6e6; border-color: #ffb52e; }
+.win::before, .win::after { content: ""; position: absolute; bottom: auto; box-shadow: none; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--line); }
+.win.star::before { background: var(--bg); }
+.win::before { left: -10px; clip-path: inset(0 0 0 50%); }
+.win::after { right: -10px; clip-path: inset(0 50% 0 0); }
+.win h3 { font-weight: 700; font-size: 17px; letter-spacing: -.2px; }
+.star-i, .empty-star { filter: none; color: #ff8a1f; }
+.empty { background: var(--panel); border-color: var(--line); }
+.ghost, .fab { background: var(--ggrad); color: #3a1c00; box-shadow: 0 10px 20px -10px rgba(255,138,31,.8); }
+.fab { border-radius: 18px; }
+.fchip, .schip, .cchip, .menu-item, .outtext, .hint { background: var(--panel); }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #5b4bff; outline-offset: 2px; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: light; } }

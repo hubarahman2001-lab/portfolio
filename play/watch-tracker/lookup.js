@@ -87,7 +87,7 @@ async function pickResult(i) {
   }
   if (r.genres && r.genres.length) form.genres.value = r.genres.join(', ');
   form.source.value = JSON.stringify(r.source);
-  form.details.value = JSON.stringify({ seasonCount: null, seasonEps: [], volumes: r.volumes || null });
+  form.details.value = JSON.stringify({ seasonCount: null, seasonEps: [], volumes: r.volumes || null, synopsis: r.synopsis || '' });
   updateFormForType();
   renderTagSuggestions();
   resetLookup();
