@@ -27,7 +27,7 @@ h1,h2,h3,.disp,.big,.hname,.hstreak b,.stat b,.dayhead b,.empty strong,.ghost,.h
 .hemoji .ico { width: 26px; height: 26px; }
 .emojibtn { color: var(--blue); } .emojibtn .ico { width: 30px; height: 30px; }
 .emojigrid button { color: var(--ink); display: grid; place-items: center; } .emojigrid button .ico { width: 24px; height: 24px; }
-.emojigrid button:active, .emojigrid button:hover { background: var(--line); }
+.emojigrid button:active{ background: var(--line); }@media (hover:hover) and (pointer:fine){.emojigrid button:hover{ background: var(--line); }}
 .empty { border-radius: 20px; }
 .empty-star { color: var(--ember); } .empty-star .ico { width: 54px; height: 54px; fill: var(--ember); stroke: var(--ember); }
 .ghost, .fab { background: var(--blue); color: #fff; box-shadow: 0 10px 20px -10px rgba(47,107,255,.7); }

@@ -31,8 +31,11 @@ h1, h2, h4, .topbar h1, .pcard-info h3, .detail-top-info h3, .empty strong, .she
 .card, .tile, .hero { border: 2px solid var(--ink); box-shadow: var(--shadow); }
 .hero { border-radius: 14px; box-shadow: 5px 5px 0 var(--ink); }
 .pcard-poster { border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
-.pcard-bar span { background: var(--accent); }
-.pcard-plus:hover, .pcard-plus:active { background: var(--accent); }
+.pcard-bar span { background: var(--accent); } .pcard-plus:active { background: var(--accent); }@media (hover:hover) and (pointer:fine){.pcard-plus:hover{ background: var(--accent); }}
 input, select, textarea { border: 2px solid var(--ink); border-radius: 8px; }
 button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+/* tool-book floors (Charles design principles): 44px touch targets, 12px text, 16px inputs */
+button.tab.on{min-height:44px;}
+button.tab{min-height:44px;}

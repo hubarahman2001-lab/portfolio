@@ -55,8 +55,7 @@
   background: #fff; padding: 2.4%; border-radius: 2px;
   box-shadow: 0 6px 14px rgba(50,30,15,.28), 0 1px 2px rgba(0,0,0,.18);
 }
-.theme-scrapbook .photos figure img { width: 100%; height: 100%; object-fit: cover; border-radius: 1px; }
-.theme-scrapbook .photos figure:hover { z-index: 5; }
+.theme-scrapbook .photos figure img { width: 100%; height: 100%; object-fit: cover; border-radius: 1px; }@media (hover:hover) and (pointer:fine){.theme-scrapbook .photos figure:hover{ z-index: 5; }}
 
 /* box positions: left, top, width, height, tilt */
 .theme-scrapbook .photos figure:nth-child(1) { --l: 6%;  --t: 2%;  --w: 86%; --h: 94%; --r: -2deg; }

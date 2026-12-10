@@ -102,7 +102,7 @@ h1,h2,h3,.disp,.big,.hname,.hstreak b{font-family:'Baloo 2','Baloo',cursive}
   box-shadow:0 16px 30px -10px rgba(255,90,31,.7);z-index:20;display:grid;place-items:center;
   animation:fabin .5s .3s both}
 .fab:active{transform:scale(.9)}
-@keyframes fabin{from{transform:scale(0) rotate(-90deg)}to{transform:none}}
+@keyframes fabin{from{transform:scale(.4) rotate(-90deg);opacity:0}to{transform:none}}
 
 /* bottom sheets */
 dialog.sheet{border:none;padding:0;width:100%;max-width:460px;left:0;right:0;margin-inline:auto;
