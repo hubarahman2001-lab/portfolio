@@ -271,7 +271,7 @@ main{max-width:1440px;margin:0 auto;padding:0 max(3vw,18px) 120px}
 .pagehead .ghost{position:absolute;right:0;top:30px;font:400 clamp(90px,16vw,230px)/1 var(--df);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);pointer-events:none;text-transform:uppercase}
 /* journey orbit: cards scatter → circle → rainbow arc as you scroll (idea from Scroll Morph Hero, rebuilt in plain JS) */
 .orbit{position:relative;height:420vh;margin:6px 0 50px}
-.ostage{position:sticky;top:70px;height:calc(100vh - 86px);min-height:460px;overflow:hidden}
+.ostage{position:sticky;top:70px;height:calc(100vh - 86px);min-height:460px;overflow:hidden;width:100vw;margin-left:calc(50% - 50vw)}
 .ocards{position:absolute;inset:0}
 .oc{position:absolute;left:0;top:0;width:var(--w);height:calc(var(--w)*.66);padding:0;border:1px solid rgba(255,255,255,.2);border-radius:10px;overflow:hidden;background:#0b1230;cursor:pointer;box-shadow:0 16px 30px -14px rgba(0,0,0,.8),0 0 24px -8px var(--c);will-change:transform,opacity;transition:box-shadow .3s}
 .oc img,.oc svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none}
@@ -865,8 +865,8 @@ document.getElementById('toolkit').innerHTML=TKG.map(([g,c,a])=>`<div class="tkg
  const draw=()=>{queued=false;if(!sec.offsetParent)return;
   const r=sec.getBoundingClientRect(),W=stage.clientWidth,H=stage.clientHeight,run=Math.max(1,r.height-stage.offsetHeight);
   const p=cl((70-r.top)/run),a=ez(cl(p/.22)),b=ez(cl((p-.3)/.2)),f=cl((p-.45)/.53)*(n-1);
-  const w=W<640?70:Math.round(Math.min(130,Math.max(84,W/11)));stage.style.setProperty('--w',w+'px');
-  const sm=W<640,cr=Math.min(W,H)*.36,spin=p*2.4,R=sm?Math.min(H*.62,W*.95):Math.min(H*.86,W*.62),cx=W/2,cy=sm?H+R*.02:H+R*.18,step=Math.min(12,150/Math.min(n,13));
+  const w=W<640?70:Math.round(Math.min(220,Math.max(100,W/8.5)));stage.style.setProperty('--w',w+'px');
+  const sm=W<640,cr=Math.min(W,H)*.36,spin=p*2.4,R=sm?Math.min(H*.62,W*.95):Math.max(W*.6,H*.9),cx=W/2,cy=sm?H+R*.02:H*.24+R,step=Math.min(12,150/Math.min(n,13));
   const act=Math.round(f);
   C.forEach((el,i)=>{
    const s=S[i],sx=s.x*W,sy=s.y*H;
@@ -874,9 +874,9 @@ document.getElementById('toolkit').innerHTML=TKG.map(([g,c,a])=>`<div class="tkg
    const ad=-90+(i-f)*step,ar=ad*Math.PI/180,ax=cx+Math.cos(ar)*R,ay=cy+Math.sin(ar)*R;
    const on=b>.6&&i===act,far=Math.abs(i-f)*step;
    const x=lp(lp(sx,ccx,a),ax,b),y=lp(lp(sy,ccy,a),ay,b),rot=lp(lp(s.r,crot,a),ad+90,b);
-   const sc=lp(lp(.85,.72,a),on?1.55:1-Math.min(.35,far/300),b),op=b>0?lp(1,cl(1.15-far/95),b):1;
+   const sc=lp(lp(.85,.72,a),on?(sm?1.55:1.4):1-Math.min(.3,far/360),b),op=b>0?lp(1,sm?cl(1.15-far/95):cl(1.6-far/110),b):1;
    el.style.transform=`translate(${x-w/2}px,${y-w*.33}px) rotate(${rot}deg) scale(${sc})`;el.style.opacity=op;el.style.zIndex=on?50:Math.round(40-far/4);el.classList.toggle('on',on);el.tabIndex=op<.2?-1:0});
-  oc.style.top=lp(50,sm?30:H<560?58:62,b)+'%';oh.style.opacity=b>.6?0:1;ob.style.width=(cl((p-.45)/.53)*100)+'%';
+  oc.style.top=lp(50,sm?30:H<560?62:60,b)+'%';oh.style.opacity=b>.6?0:1;ob.style.width=(cl((p-.45)/.53)*100)+'%';
   if(b>.6){if(act!==last){last=act;const q=L[act];oy.textContent=yr(q);ot.innerHTML=`${esc(q.title)}<small>${esc(orgOf(q))} · tap the card to open it</small>`}}
   else if(last!==-1){last=-1;oy.textContent='2021–26';ot.innerHTML='Every role, every build<small>From a salary calculator to VR games</small>'}};
  const req=()=>{if(!queued){queued=true;requestAnimationFrame(draw)}};
