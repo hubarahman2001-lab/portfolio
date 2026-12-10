@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // Screens and buttons. Uses the data helpers from storage.js.
 
 const $ = (sel) => document.querySelector(sel);

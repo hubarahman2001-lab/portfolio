@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // editor.js — the "Edit book" screen: add photos, choose page layouts,
 // write captions and dates, reorder or delete pages, delete the book.
 'use strict';

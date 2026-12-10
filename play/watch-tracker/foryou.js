@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // "For you": personal recommendations for whoever is using this phone.
 // 1. Learn their taste from their own list: titles rated highly (or finished)
 //    count for their genres; dropped or low-rated titles count against.

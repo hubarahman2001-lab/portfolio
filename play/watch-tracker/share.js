@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // Sharing with private groups: invite codes, everyone's lists, and comments.
 // Stored in the owner's free Firebase project. No accounts: each phone gets a
 // hidden ID (Firebase "anonymous" sign-in). Firebase is only downloaded when

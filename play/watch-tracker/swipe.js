@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // Swipe deck: go through popular titles and sort them with one swipe.
 //   right = watched/read it (Completed)     left = not seen (skip)
 //   up    = dropped it                      down = stopped: season ended or still coming out (On hold)

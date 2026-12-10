@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // app.js — screens and shared helpers: the bookshelf, the cover & title
 // form, pop-up menus, and moving between screens.
 'use strict';

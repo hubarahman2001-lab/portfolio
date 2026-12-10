@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // Friends screen: your groups, the people in a group, their lists, and comments.
 // Uses share.js for everything online.
 

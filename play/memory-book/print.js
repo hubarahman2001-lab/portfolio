@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // print.js — lays the book out one page per sheet of paper, so the
 // browser's Print dialog can print it or "Save as PDF".
 'use strict';

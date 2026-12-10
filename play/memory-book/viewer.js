@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // viewer.js — tap a photo in the reader to see it full screen.
 // Pinch, double-tap, double-click or the mouse wheel to zoom; drag to move around.
 // Swipe down, tap ✕ or press Esc to close. Arrows move between photos on the same page.

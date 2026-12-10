@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // "Look up" in the add/edit form, and the Settings screen (TMDB key).
 // Adding by hand always keeps working, even when a lookup finds nothing.
 

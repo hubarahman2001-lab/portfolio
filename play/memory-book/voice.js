@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // voice.js — a short voice note for each page.
 // Recorded in the browser (the microphone is only used while recording), saved on this
 // device with the photos, played back in the reader, and included in backups.

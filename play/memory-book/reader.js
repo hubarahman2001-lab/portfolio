@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // reader.js — full-screen reading view. Swipe, tap the edges, or use the
 // arrow keys to turn pages, with a soft page-turn animation.
 'use strict';

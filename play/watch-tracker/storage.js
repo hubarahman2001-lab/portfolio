@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // Data layer: the list of titles, saving to this device, and backup files.
 // Everything stays in the browser's localStorage. Nothing is sent anywhere.
 

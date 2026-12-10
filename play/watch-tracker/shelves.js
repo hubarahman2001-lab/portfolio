@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // Shelves: all titles grouped by status or by genre, each shelf folds open.
 // Uses titles, persist, render, openForm (app.js) and updateTitleInfo (menu.js).
 

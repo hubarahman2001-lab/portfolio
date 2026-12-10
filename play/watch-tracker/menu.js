@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // Stats and Backup screens (opened from Menu). Uses titles, persist, render from app.js.
 
 // ---------- Stats ----------

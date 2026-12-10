@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // "Popular in this group": everyone's lists in a group added together.
 // For each title: how many people watched/read it, and the average rating.
 // "Watched" = any status except Plan to start (so dropped counts too, with its rating).

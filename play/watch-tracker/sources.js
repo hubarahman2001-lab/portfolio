@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // Talks to free public databases to look titles up and find suggestions.
 // Only the words you search for are sent. Your list never leaves the device.
 //   AniList  - anime, manga, manhwa, webtoon (free, no key)

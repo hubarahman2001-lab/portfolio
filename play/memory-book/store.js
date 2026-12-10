@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // store.js — where everything is saved, on this device only.
 // Book details (titles, captions, page order) live in localStorage.
 // Photos live in IndexedDB, resized so storage does not fill up.

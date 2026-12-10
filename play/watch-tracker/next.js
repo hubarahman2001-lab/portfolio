@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // "For you" screen: personal recommendations (foryou.js) and a random pick
 // from Plan to start. Uses titles, persist, render from app.js.
 
