@@ -1214,6 +1214,10 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
   let surf=null,tgt=null,sq=0,bounced=false,hard=false,exprEnd=0,after=null,platT=performance.now()+7000,hoverT=0,attendT=performance.now()+9000,lookFlip=0;
   let drag=false,gx=0,gy=0,lx=0,ly=0,mvx=0,mvy=0,moved=0,downT=0,mission=false,missionT=performance.now()+22000,hangT=0,fromWall=false,forced=false,lpT=0,lastTs=0;
   const mouse={x:-999,y:-999,t:0};
+  // the journey timeline bar is a treadmill: she runs on it while you scroll
+  const obar=document.getElementById('obar'),osec=document.getElementById('orbit');let sv=0,ssv=0,sdir=1,lastSY=scrollY,lastScrollT=0,tjy=0,tvy=0;
+  addEventListener('scroll',()=>{const d=scrollY-lastSY;lastSY=scrollY;if(d){sv=d;sdir=d>0?1:-1;lastScrollT=performance.now();}},{passive:true});
+  const treadOn=()=>{if(!obar||!osec||!osec.offsetParent)return null;const s=osec.getBoundingClientRect();if(s.top>80||s.bottom<H)return null;const r=obar.parentElement.getBoundingClientRect();return r.width>0&&r.top>H*.4&&r.top<H?r:null;};
   addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouse.x=e.clientX;mouse.y=e.clientY;mouse.t=performance.now();}},{passive:true});
   const m=()=>M[pose],WF=['walk1','walk2','walk3','walk4','walk5','walk6','walk7','walk8'];
   const floorY=()=>{const r=nav&&nav.getBoundingClientRect();return r&&r.top>H*0.6?r.top:H-4;};
@@ -1274,6 +1278,8 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
     if(!modal&&st==='card'){st='fall';surf=null;vx=vy=spin=0;w.style.zIndex='';}
     // a quick reaction when the cursor pokes her
     if(!drag&&ts>hoverT&&(st==='walk'||st==='look'||st==='sit')&&ts-mouse.t<400){const mm=m(),bx=bodyX(),by=y+(mm[2]+mm[3])/2*ch;if(Math.abs(mouse.x-bx)<cw*.3&&Math.abs(mouse.y-by)<ch*.35){hoverT=ts+9000;face=mouse.x<bx?-1:1;express(Math.random()<.5?14:7,1300);}}
+    const tr=!drag&&!modal?treadOn():null;
+    if(tr&&st!=='tread'&&st!=='card'&&st!=='perch'&&!forced){st='tread';tjy=0;tvy=0;rc&&rc.classList.remove('show');}
     if(drag){if(ts-frT>150){fr=(fr+1)%4;frT=ts;}setimg('held'+(fr%4+1));draw(Math.sin(ts/500)*3+Math.max(-8,Math.min(8,mvx*.4)));}
     else{
       let mm;
@@ -1310,6 +1316,18 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
         }
         if(st==='walk'||st==='attend'){clampx();}
         if(st!=='jump')draw(0);
+      }else if(st==='tread'){
+        if(!tr){st='fall';surf=null;vx=0;vy=0;bounced=true;hard=false;draw(0);}
+        else{
+          const fw=obar.getBoundingClientRect().width,hx=Math.max(tr.left+cw*.35,Math.min(tr.right-cw*.35,tr.left+fw));
+          ssv=ssv+(Math.abs(sv)-ssv)*.15;sv*=Math.pow(.8,k);
+          const running=ts-lastScrollT<260;
+          if(running){const iv=ssv>28?42:ssv>9?62:88;if(ts-frT>iv){fr=(fr+1)%8;frT=ts;}setimg(WF[fr]);face=sdir;if(ssv>40&&tjy===0&&Math.random()<.04*k)tvy=-8.5;}
+          else setimg('stand');
+          if(tvy!==0||tjy<0){tvy+=.7*k;tjy+=tvy*k;if(tjy>=0){tjy=0;tvy=0;sq=.5;}}
+          if(tjy<0)setimg('grab');
+          setBodyX(hx);standOn(tr.top);draw(0,tjy);
+        }
       }else if(st==='gaze'){
         setimg('stand');mm=m();const sY=surfY();if(sY!==null)standOn(sY);face=mouse.x<bodyX()?-1:1;
         if(ts>next)express(Math.random()<.6?9:0,2000);
