@@ -39,3 +39,5 @@ Built as one HTML page with plain JavaScript, GSAP and ECharts. Screenshots of w
 © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell.
 
 This is not open source. See [LICENSE](LICENSE).
+
+GSAP (in `vendor/`) is by GreenSock and is used under its free standard licence: https://gsap.com/standard-license
