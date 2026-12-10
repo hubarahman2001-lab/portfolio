@@ -488,6 +488,14 @@ video.clip.on{opacity:1}
  .grid{grid-template-columns:1fr}
  .veil{padding:0;align-items:flex-end}.sheet{border-radius:22px 22px 0 0;max-height:94vh}
 }
+
+/* project marquee: idea from Magic UI marquee (MIT), plain CSS */
+.mq{--gap:16px;--dur:48s;overflow:hidden;display:flex;gap:var(--gap);padding:8px 0 28px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-t{display:flex;flex:none;gap:var(--gap);animation:mq var(--dur) linear infinite}
+.mq img{display:block;width:260px;height:146px;object-fit:cover;border-radius:14px;border:1px solid var(--line);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+@keyframes mq{to{transform:translateX(calc(-100% - var(--gap)))}}
+@media (hover:hover) and (pointer:fine){.mq:hover .mq-t{animation-play-state:paused}}
+@media(prefers-reduced-motion:reduce){.mq{overflow-x:auto}.mq-t[aria-hidden]{display:none}.mq-t{animation:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero h1 .ln>span{transform:none}.rv{opacity:1;transform:none}}
 @media(max-width:640px){.scene{margin-bottom:34px}}@media(max-width:360px){.hero h1{font-size:clamp(30px,11.5vw,44px)}}.launchf .vp video{width:100%;height:100%;object-fit:cover;display:block;background:#000}.lv{background:var(--c,#e11d48);color:#fff;border-radius:999px;padding:2px 9px;font-weight:700;font-size:.85em;letter-spacing:.02em}</style>
 </head>
@@ -522,6 +530,7 @@ video.clip.on{opacity:1}
       <div class="yr">2026</div>
     </div>
   </div>
+  <div class="mq" aria-label="A few things I have built"><div class="mq-t"><img src="images/detective-game.jpg" alt="" loading="lazy" width="260" height="146"><img src="images/desk-buddy.jpg" alt="" loading="lazy" width="260" height="146"><img src="images/gesture-studio.jpg" alt="" loading="lazy" width="260" height="146"><img src="images/face-puppet.jpg" alt="" loading="lazy" width="260" height="146"><img src="images/couch-games.jpg" alt="" loading="lazy" width="260" height="146"><img src="images/habit-tracker.jpg" alt="" loading="lazy" width="260" height="146"><img src="images/gym-coach.jpg" alt="" loading="lazy" width="260" height="146"><img src="images/hand-games.jpg" alt="" loading="lazy" width="260" height="146"><img src="images/pdf-library.jpg" alt="" loading="lazy" width="260" height="146"><img src="images/phone-party.jpg" alt="" loading="lazy" width="260" height="146"></div><div class="mq-t" aria-hidden="true"><img src="images/detective-game.jpg" alt="" loading="lazy" width="260" height="146"><img src="images/desk-buddy.jpg" alt="" loading="lazy" width="260" height="146"><img src="images/gesture-studio.jpg" alt="" loading="lazy" width="260" height="146"><img src="images/face-puppet.jpg" alt="" loading="lazy" width="260" height="146"><img src="images/couch-games.jpg" alt="" loading="lazy" width="260" height="146"><img src="images/habit-tracker.jpg" alt="" loading="lazy" width="260" height="146"><img src="images/gym-coach.jpg" alt="" loading="lazy" width="260" height="146"><img src="images/hand-games.jpg" alt="" loading="lazy" width="260" height="146"><img src="images/pdf-library.jpg" alt="" loading="lazy" width="260" height="146"><img src="images/phone-party.jpg" alt="" loading="lazy" width="260" height="146"></div></div>
   <section class="do" id="do" aria-labelledby="doh"><div class="sechead rv"><div><div class="eyebrow">What I do</div><h2 class="d" id="doh">Three things, <em class="acc">done well</em></h2></div></div>
    <div class="pillars">
     <button class="pil rv" data-c="apps" style="--c:#7b5cff"><span class="pn">01</span><h3>Power Platform apps &amp; automations</h3><p>Power Apps, Power Automate flows and Power BI dashboards that replace spreadsheets and manual email chasing.</p><span class="ex">Course tracking apps · request trackers · live inbox reports</span><span class="go">See these projects →</span></button>

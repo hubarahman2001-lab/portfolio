@@ -44,3 +44,5 @@ This is not open source. See [LICENSE](LICENSE).
 
 GSAP (in `vendor/`) is by GreenSock and is used under its free standard licence: https://gsap.com/standard-license
 Apache ECharts (in `vendor/`) is used under the Apache 2.0 licence.
+
+- Magic UI (MIT, source code read): the infinite marquee idea (duplicate track + translateX loop, pause on hover) used as the project strip on the home page, rewritten in plain CSS with reduced-motion fallback.
