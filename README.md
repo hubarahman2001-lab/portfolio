@@ -36,10 +36,6 @@ Nothing is recorded or uploaded: camera and voice games run entirely in your bro
 
 Built as one HTML page with plain JavaScript, GSAP and ECharts. Screenshots of work tools use sample data only.
 
-## Design resources used
-
-- Magic UI (MIT, source code read): the infinite marquee idea (duplicate track, translateX loop, pause on hover), rewritten in plain CSS with a reduced-motion fallback, used as the project strip on the home page.
-
 ## Copyright
 
 © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell.
