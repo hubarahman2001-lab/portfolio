@@ -41,3 +41,4 @@ Built as one HTML page with plain JavaScript, GSAP and ECharts. Screenshots of w
 This is not open source. See [LICENSE](LICENSE).
 
 GSAP (in `vendor/`) is by GreenSock and is used under its free standard licence: https://gsap.com/standard-license
+Apache ECharts (in `vendor/`) is used under the Apache 2.0 licence.
