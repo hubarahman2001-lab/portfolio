@@ -876,7 +876,7 @@ document.getElementById('toolkit').innerHTML=TKG.map(([g,c,a])=>`<div class="tkg
    const x=lp(lp(sx,ccx,a),ax,b),y=lp(lp(sy,ccy,a),ay,b),rot=lp(lp(s.r,crot,a),ad+90,b);
    const sc=lp(lp(.85,.72,a),on?(sm?1.55:1.4):1-Math.min(.3,far/360),b),op=b>0?lp(1,sm?cl(1.15-far/95):cl(1.6-far/110),b):1;
    el.style.transform=`translate(${x-w/2}px,${y-w*.33}px) rotate(${rot}deg) scale(${sc})`;el.style.opacity=op;el.style.zIndex=on?50:Math.round(40-far/4);el.classList.toggle('on',on);el.tabIndex=op<.2?-1:0});
-  oc.style.top=lp(50,sm?30:H<560?62:60,b)+'%';oh.style.opacity=b>.6?0:1;ob.style.width=(cl((p-.45)/.53)*100)+'%';
+  oc.style.top=lp(50,sm?30:H<560?62:60,b)+'%';oh.style.opacity=b>.6?0:1;ob.style.width=(cl((p-.45)/.53)*100)+'%';const hs=w*.33*lp(.72,sm?1.55:1.4,b);window.GBSPOT=a>.9?{x:cx,y:lp(H*.5+cr,cy-R,b)-hs}:null;
   if(b>.6){if(act!==last){last=act;const q=L[act];oy.textContent=yr(q);ot.innerHTML=`${esc(q.title)}<small>${esc(orgOf(q))} · tap the card to open it</small>`}}
   else if(last!==-1){last=-1;oy.textContent='2026–21';ot.innerHTML='Every role, every build<small>From a salary calculator to VR games</small>'}};
  const req=()=>{if(!queued){queued=true;requestAnimationFrame(draw)}};
@@ -1214,10 +1214,10 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
   let surf=null,tgt=null,sq=0,bounced=false,hard=false,exprEnd=0,after=null,platT=performance.now()+7000,hoverT=0,attendT=performance.now()+9000,lookFlip=0;
   let drag=false,gx=0,gy=0,lx=0,ly=0,mvx=0,mvy=0,moved=0,downT=0,mission=false,missionT=performance.now()+22000,hangT=0,fromWall=false,forced=false,lpT=0,lastTs=0;
   const mouse={x:-999,y:-999,t:0};
-  // the journey timeline bar is a treadmill: she runs on it while you scroll
-  const obar=document.getElementById('obar'),osec=document.getElementById('orbit');let sv=0,ssv=0,sdir=1,lastSY=scrollY,lastScrollT=0,tjy=0,tvy=0;
+  // the journey ring/arc is a treadmill: she runs on it while you scroll
+  const osec=document.getElementById('orbit');let sv=0,ssv=0,sdir=1,lastSY=scrollY,lastScrollT=0,tjy=0,tvy=0;
   addEventListener('scroll',()=>{const d=scrollY-lastSY;lastSY=scrollY;if(d){sv=d;sdir=d>0?1:-1;lastScrollT=performance.now();}},{passive:true});
-  const treadOn=()=>{if(!obar||!osec||!osec.offsetParent)return null;const s=osec.getBoundingClientRect();if(s.top>80||s.bottom<H)return null;const r=obar.parentElement.getBoundingClientRect();return r.width>0&&r.top>H*.4&&r.top<H?r:null;};
+  const treadOn=()=>{const g=window.GBSPOT;if(!g||!osec||!osec.offsetParent)return null;const s=osec.getBoundingClientRect();if(s.top>80||s.bottom<H)return null;const r=document.getElementById('ostage').getBoundingClientRect();return {x:r.left+g.x,y:r.top+g.y};};
   addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouse.x=e.clientX;mouse.y=e.clientY;mouse.t=performance.now();}},{passive:true});
   const m=()=>M[pose],WF=['walk1','walk2','walk3','walk4','walk5','walk6','walk7','walk8'];
   const floorY=()=>{const r=nav&&nav.getBoundingClientRect();return r&&r.top>H*0.6?r.top:H-4;};
@@ -1319,14 +1319,13 @@ document.querySelectorAll('.pil').forEach(b=>b.addEventListener('click',()=>{loc
       }else if(st==='tread'){
         if(!tr){st='fall';surf=null;vx=0;vy=0;bounced=true;hard=false;draw(0);}
         else{
-          const fw=obar.getBoundingClientRect().width,hx=Math.max(tr.left+cw*.35,Math.min(tr.right-cw*.35,tr.left+fw));
           ssv=ssv+(Math.abs(sv)-ssv)*.15;sv*=Math.pow(.8,k);
           const running=ts-lastScrollT<260;
           if(running){const iv=ssv>28?42:ssv>9?62:88;if(ts-frT>iv){fr=(fr+1)%8;frT=ts;}setimg(WF[fr]);face=sdir;if(ssv>40&&tjy===0&&Math.random()<.04*k)tvy=-8.5;}
           else setimg('stand');
           if(tvy!==0||tjy<0){tvy+=.7*k;tjy+=tvy*k;if(tjy>=0){tjy=0;tvy=0;sq=.5;}}
           if(tjy<0)setimg('grab');
-          setBodyX(hx);standOn(tr.top);draw(0,tjy);
+          setBodyX(tr.x);standOn(tr.y);draw(0,tjy);
         }
       }else if(st==='gaze'){
         setimg('stand');mm=m();const sY=surfY();if(sY!==null)standOn(sY);face=mouse.x<bodyX()?-1:1;
