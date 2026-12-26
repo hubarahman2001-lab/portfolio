@@ -1,0 +1,12 @@
+© 2026 Huba Rahman. All rights reserved.
+
+Do not copy, reuse or sell. No part of this project may be copied, modified, distributed or sold without written permission from the owner.
+
+Third-party files that stay under their own licences:
+- PDF.js (vendor/pdf.min.js, vendor/pdf.worker.min.js): Apache License 2.0, Mozilla and contributors.
+- Instrument Serif and Barlow fonts: SIL Open Font License 1.1.
+- JSZip (vendor/jszip.min.js): MIT, see vendor/LICENSE-jszip.txt.
+
+Also not the owner's work, and not covered by the line at the top:
+- The book texts in books/: public-domain works by their named authors. Whether a book is free to use depends on the country.
+- The illustrated covers in covers/: by the artists named in README.md, CC BY-NC 4.0 (credit required, no commercial use).
