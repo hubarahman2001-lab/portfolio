@@ -1,0 +1,67 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
+@font-face { font-family: "Caveat Brush"; src: url(../fonts/caveat-brush.woff2) format("woff2"); font-display: block; }
+:root { --m: #f7b500; --k: #17130f; --w: #fffdf6; --st: env(safe-area-inset-top, 0px); --sb: env(safe-area-inset-bottom, 0px); --bar: 88px; }
+* { box-sizing: border-box; scrollbar-width: none; -webkit-tap-highlight-color: transparent; }
+*::-webkit-scrollbar { display: none; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+body { background: var(--m) url(../art/wall.webp) center / cover no-repeat; color: var(--k); font: 20px/1.1 "Caveat Brush", "Marker Felt", cursive; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; margin: 0; cursor: pointer; touch-action: manipulation; }
+button:focus-visible, #c:focus-visible { outline: 4px solid var(--k); outline-offset: 2px; border-radius: 6px; }
+#file { position: fixed; left: -99px; width: 1px; height: 1px; opacity: 0; }
+#app { position: fixed; inset: 0; }
+#print { position: absolute; left: 16px; right: 16px; top: 40px; height: 70vh; background: var(--w); padding: 7px; box-shadow: 0 1px 0 #fff inset, 0 2px 3px rgba(70, 35, 0, .35), 0 14px 26px -6px rgba(70, 35, 0, .5); }
+#c { display: block; width: 100%; height: 100%; touch-action: none; cursor: pointer; opacity: 0; transition: opacity .3s; } #c.up { opacity: 1; }
+#print.boot { background: url(../art/coffee/photo.webp) center / cover no-repeat content-box, var(--w); }
+#over { position: absolute; left: 0; top: 0; width: 100%; height: 100%; padding: inherit; pointer-events: none; }
+.flash { position: absolute; inset: 0; background: #fff; pointer-events: none; animation: flash .45s ease-out forwards; } @keyframes flash { to { opacity: 0; } }
+.beat { animation: beat 1s ease-in-out infinite; } @keyframes beat { 50% { transform: rotate(var(--r, 0deg)) translateY(-7px) scale(1.09); } }
+.demo { background: #000; } .demo .tape, .demo .mini, .demo .row { display: none !important; } .demo #print { box-shadow: none; }
+.tape { position: absolute; width: 104px; height: 36px; background: url(../art/tape-1.webp) center / 100% 100% no-repeat; pointer-events: none; }
+.t1 { left: -26px; top: -11px; transform: rotate(-34deg); } .t2 { right: -26px; top: -11px; transform: rotate(33deg); background-image: url(../art/tape-2.webp); }
+#hint { position: absolute; left: calc(50% - 24px); bottom: 16px; margin: 0; padding: 10px 20px 11px; max-width: calc(100% - 92px); width: max-content; text-align: center; text-wrap: balance; font-size: 20px; background: url(../art/tape-2.webp) center / 100% 118% no-repeat; pointer-events: none; opacity: 0; transform: translate(-50%, 14px) rotate(-1.2deg); transition: opacity .25s, transform .25s; }
+#hint.on { opacity: 1; transform: translate(-50%, 0) rotate(-1.2deg); }
+#hint.top { bottom: auto; top: 16px; left: 50%; }
+.low #hint, .low #hint.top { top: auto; bottom: -70px; left: 50%; max-width: 100%; }
+.mini { position: absolute; right: 8px; bottom: 8px; width: 48px; height: 48px; display: grid; place-items: center; background: url(../art/note-white.webp) center / 124% 128% no-repeat; transform: rotate(4deg); }
+.mini svg { width: 26px; height: 26px; }
+svg { fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+svg .f { fill: currentColor; stroke: none; } svg .y { fill: var(--m); } svg .o { fill: var(--w); } svg [stroke="none"] { stroke: none; }
+.row { position: absolute; left: 0; right: 0; bottom: calc(6px + var(--sb)); height: var(--bar); display: flex; justify-content: center; align-items: center; gap: 4px; visibility: hidden; transform: translateY(130%) rotate(2deg); transition: transform .28s cubic-bezier(.3, 1.35, .5, 1), visibility 0s .28s; }
+.row-shots #shots, .row-tools #tools, .row-trace #trace, .row-bag #bag { visibility: visible; transform: none; transition-delay: 0s; }
+.note { position: relative; flex: 0 1 72px; height: 76px; min-width: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 17px; line-height: 1; background: url(../art/note-yellow.webp) center 46% / 124% 122% no-repeat; transform: rotate(var(--r, 0deg)); transition: transform .16s cubic-bezier(.3, 1.6, .5, 1), filter .16s; }
+.note svg { width: 34px; height: 34px; }
+.note.w { background-image: url(../art/note-white.webp); } .note.k { background-image: url(../art/note-black.webp); color: var(--w); } .note.g { background-image: url(../art/note-gold.webp); }
+.note.k svg .y { stroke: var(--w); } .note.k svg .o { fill: var(--k); }
+.note:active { transform: rotate(var(--r, 0deg)) scale(.93); }
+.note.on { transform: rotate(0deg) translateY(-9px) scale(1.06); filter: drop-shadow(0 7px 4px rgba(70, 35, 0, .4)); }
+.note.on::after { content: ""; position: absolute; left: 22%; right: 20%; bottom: 7px; height: 4px; border-radius: 3px; background: currentColor; transform: rotate(-1.5deg); }
+#bag .note { flex-basis: 52px; } #bag .note svg { width: 34px; height: 34px; } #bag .note canvas { width: 40px; height: 40px; pointer-events: none; }
+.shot { position: relative; flex: 0 1 60px; height: 80px; min-width: 44px; padding: 4px 4px 9px; background: var(--w); box-shadow: 0 1px 2px rgba(70, 35, 0, .4), 0 7px 11px -4px rgba(70, 35, 0, .5); transform: rotate(var(--r, 0deg)); transition: transform .16s cubic-bezier(.3, 1.6, .5, 1); }
+.shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; pointer-events: none; }
+.shot::before { content: ""; position: absolute; left: 50%; top: -9px; width: 38px; height: 15px; margin-left: -19px; background: url(../art/tape-1.webp) center / 100% 100%; transform: rotate(-4deg); }
+.shot.on { transform: rotate(0deg) translateY(-8px) scale(1.06); } .shot:active { transform: scale(.95); }
+#shots .note { flex-basis: 84px; height: 84px; } #shots .note svg { width: 38px; height: 38px; }
+.title { display: none; margin: 0; font-weight: 400; color: var(--k); }
+@media (max-width: 899px), (max-height: 519px) { .roomy .title { display: block; position: fixed; left: 0; right: 0; top: var(--ty, 10px); text-align: center; font-size: 47px; line-height: 1; transform: rotate(-2deg); pointer-events: none; } }
+#rec { position: absolute; left: 14px; right: 14px; top: 14px; height: 44px; display: flex; align-items: center; gap: 10px; }
+#rec b { width: 17px; height: 17px; border-radius: 50%; background: #e2261c; box-shadow: 0 0 0 3px var(--w); animation: blink 1s infinite; } @keyframes blink { 50% { opacity: .35; } }
+#recbar { flex: 1; height: 12px; border-radius: 7px; background: rgba(255, 253, 246, .75); overflow: hidden; } #recbar i { display: block; height: 100%; width: 0; background: var(--k); border-radius: 7px; }
+#stop { min-width: 66px; height: 44px; font-size: 20px; background: url(../art/note-white.webp) center / 116% 150% no-repeat; }
+.filming .row { visibility: hidden !important; transform: translateY(130%) !important; transition-delay: 0s !important; } .filming #mute { display: none; }
+#result { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(60, 30, 0, .55); padding: calc(10px + var(--st)) 10px calc(10px + var(--sb)); z-index: 5; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 6px; max-height: 100%; animation: drop .4s cubic-bezier(.3, 1.4, .5, 1); } @keyframes drop { from { transform: translateY(-60px) rotate(-7deg); opacity: 0; } }
+#media { background: var(--w); padding: 9px 9px 14px; box-shadow: 0 18px 40px -8px rgba(30, 12, 0, .8); line-height: 0; transform: rotate(-.8deg); } #media video { aspect-ratio: 9 / 16; width: min(88vw, 560px, calc((100dvh - 190px - var(--sb) - var(--st)) * .5625)); background: #1b1410; }
+#media > * { display: block; max-width: min(88vw, 560px); max-height: calc(100vh - 190px - var(--sb) - var(--st)); max-height: calc(100dvh - 190px - var(--sb) - var(--st)); -webkit-touch-callout: default; -webkit-user-select: auto; user-select: auto; }
+#saved { margin: 4px 0 0; min-height: 24px; font-size: 21px; color: var(--w); text-align: center; } .acts { display: flex; gap: 8px; } .acts .note { flex-basis: 86px; width: 86px; height: 86px; font-size: 19px; }
+@media (min-width: 900px) and (min-height: 520px) {
+.row { visibility: visible; transform: none; height: auto; bottom: auto; transition: none; flex-wrap: wrap; gap: 14px 16px; align-content: flex-start; justify-content: flex-start; }
+#shots { left: var(--lx, 40px); width: var(--lw, 300px); right: auto; top: 30px; gap: 30px 22px; } .title { display: block; width: 100%; font-size: clamp(46px, 5.6vw, 88px); line-height: .84; transform: rotate(-3deg); } .title span { display: block; }
+.shot { flex: 0 0 calc(50% - 14px); height: calc(var(--lw, 300px) * .60); max-height: 25vh; padding: 7px 7px 16px; } .shot::before { width: 66px; margin-left: -33px; height: 25px; top: -14px; }
+#shots .note { flex: 0 0 100%; height: 112px; order: 9; flex-direction: row; gap: 14px; font-size: 27px; background-size: 112% 128%; } #shots .note svg { width: 48px; height: 48px; }
+#tools, #trace, #bag { left: auto; right: var(--rx, 40px); width: var(--rw, 260px); top: 44px; } #trace { display: none; } #bag { top: 206px; } .note { flex: 0 0 calc(33.3% - 11px); height: 108px; font-size: 21px; } .note svg { width: 46px; height: 46px; } #bag .note { flex: 0 0 calc(33.3% - 11px); height: 112px; } #tools .bagbtn { display: none; } #bag .note canvas { width: 62px; height: 62px; } #bag .back { display: none; } #tools .photos { display: none; }
+.row-trace #tools, .row-trace #bag { display: none; } .row-trace #trace { display: flex; } .filming .row { opacity: .25; pointer-events: none; visibility: visible !important; transform: none !important; }
+#hint { font-size: 25px; } .tape { width: 150px; height: 52px; } .t1 { left: -46px; top: -18px; } .t2 { right: -46px; top: -18px; }
+}
+@media (max-width: 899px) and (max-height: 660px) { :root { --bar: 76px; } .note { height: 68px; font-size: 16px; } .note svg { width: 28px; height: 28px; } #shots .note { height: 74px; } .shot { height: 70px; } }
+@media (prefers-reduced-motion: reduce) { .row, .note, .shot, #hint, .card { transition: none; animation: none; } #rec b { animation: none; } }
