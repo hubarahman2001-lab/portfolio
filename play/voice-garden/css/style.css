@@ -69,3 +69,4 @@ body:not([data-screen=home]) #title{opacity:0;transform:translateY(-14px);pointe
 }
 @media (hover:hover){.tag:hover,.small:hover,.big:hover,.act:hover{transform:rotate(-1.5deg) scale(1.03)}.stamp:hover{transform:rotate(-.5deg) scale(1.015)}#horn:hover{animation:none;transform:scale(1.05)}#sheet .row:hover{color:var(--rose)}}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition-duration:.01s!important}}
+.nodraw #title p,.nodraw #dock{display:none}.nodraw #say{top:48vh}
