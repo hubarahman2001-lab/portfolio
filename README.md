@@ -13,6 +13,7 @@ I'm an Application & Infrastructure Advisor in Dubai, with a background in HR an
 - **Learning games:** escape rooms (including a VR version for Meta Quest), a game-show quiz, phishing-awareness games and arcade-style course games
 - **Power Platform:** Power Apps, Power Automate flows and Power BI dashboards (shown with sample data only)
 - **Personal builds:** webcam hand-tracking games, a voice-controlled runner, Gym Coach (gym app with AI machine scan and camera rep counting, coming soon), trackers and study tools
+- **Studio Hubbi:** the website of my small studio, a paper house with rooms for art, games, apps and learning: [hubbistudio.pages.dev](https://hubbistudio.pages.dev/)
 - **Earlier roles:** HR trackers, reports and tools from my time in talent acquisition and HR operations
 
 ## The games (not open to play right now, the site shows clips)
